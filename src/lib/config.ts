@@ -44,5 +44,5 @@ export const BRANDS: { name: string; line?: string; logo?: string; logoBg?: stri
   { name: "Maxell", line: "Accesorios originales", logo: "/marcas/maxell.png", logoBg: "#ffffff" },
   { name: "Soul", line: "Accesorios", logo: "/marcas/soul.webp", logoBg: "linear-gradient(90deg,#0a0a0a,#952383 50%,#e5018a)" },
   { name: "Waterdog", line: "Termos y vasos térmicos", logo: "/marcas/waterdog.png", logoBg: "#ffffff" },
-  { name: "IEY", line: "Accesorios", logo: "/marcas/iey.png", logoBg: "#ffffff" },
+  { name: "IEY", line: "Marca #1 en Accesorios MagSafe en Argentina", logo: "/marcas/iey.png", logoBg: "#ffffff" },
 ];
