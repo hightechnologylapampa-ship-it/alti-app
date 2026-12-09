@@ -2,13 +2,14 @@ import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import { BottomNav } from "@/components/bottom-nav";
 import { SWRegister } from "@/components/sw-register";
-import { STORE } from "@/lib/config";
+import { SITE_URL, STORE } from "@/lib/config";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-geist-sans", subsets: ["latin"] });
 const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"] });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: `${STORE.name} · ${STORE.city}`, template: `%s · ${STORE.name}` },
   description: "Tecnología y accesorios junto a la Axion de General Acha. Sumá puntos, dejá tu reseña y encontrá todo para seguir viaje.",
   applicationName: STORE.name,
