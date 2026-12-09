@@ -9,8 +9,8 @@ export const STORE = {
   address: "Ruta N°152 KM 24 · Local 1 - Estación Axion, General Acha, La Pampa",
   lat: -37.3662602,
   lng: -64.6006391,
-  whatsapp: "5492954675642", // 2954 675642 en formato internacional (54 9 + característica + número)
-  whatsappDisplay: "2954 675642",
+  whatsapp: "5492954524991", // 2954-524991 en formato internacional (54 9 + característica + número)
+  whatsappDisplay: "2954 524991",
   instagram: "alti.tecnologia",
   mapsUrl: "https://maps.app.goo.gl/itout2mjyr8nEB9W8", // ficha oficial en Google Maps
   hours: [
