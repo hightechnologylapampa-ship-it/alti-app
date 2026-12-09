@@ -289,6 +289,17 @@ alter table public.rewards        enable row level security;
 alter table public.redemptions    enable row level security;
 alter table public.pois           enable row level security;
 
+-- Permisos base explícitos (las políticas RLS de abajo deciden qué filas)
+grant usage on schema public to anon, authenticated;
+grant select on all tables in schema public to anon, authenticated;
+grant usage, select on all sequences in schema public to authenticated;
+grant insert, delete on public.post_likes to authenticated;
+grant delete, update on public.posts to authenticated;
+grant update on public.reviews to authenticated;
+grant insert, update, delete on public.news, public.rewards, public.pois to authenticated;
+grant execute on function public.is_staff(), public.create_purchase_code(numeric), public.claim_purchase_code(text),
+  public.submit_review(text, int, int, text), public.redeem_reward(bigint), public.deliver_redemption(text) to authenticated;
+
 -- Lectura pública
 create policy "perfiles visibles"   on public.profiles for select using (true);
 create policy "reseñas visibles"    on public.reviews  for select using (not hidden or is_staff());
