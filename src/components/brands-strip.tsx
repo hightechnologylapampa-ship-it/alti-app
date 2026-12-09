@@ -1,32 +1,36 @@
 import { BRANDS } from "@/lib/config";
 
+/** Grilla "Marcas que comercializamos": logo (o nombre) + línea de producto. */
 export function BrandsStrip() {
   if (!BRANDS.length) return null;
   return (
-    <ul className="grid grid-cols-3 gap-2">
+    <ul className="grid grid-cols-3 gap-x-2 gap-y-3">
       {BRANDS.map((b) => {
-        const inner = b.logo ? (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img src={b.logo} alt={b.name} loading="lazy" className="max-h-8 w-auto max-w-full object-contain" />
+        const tile = b.logo ? (
+          <div
+            className={`flex h-16 items-center justify-center overflow-hidden rounded-2xl ${b.cover ? "" : "px-3 py-2"}`}
+            style={{ background: b.logoBg ?? "var(--color-surface)" }}
+          >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={b.logo}
+              alt={b.name}
+              loading="lazy"
+              className={b.cover ? "h-full w-full object-cover" : "max-h-full w-auto max-w-full object-contain"}
+            />
+          </div>
         ) : (
-          <span className="text-lg font-bold tracking-wide text-offwhite">{b.name}</span>
+          <div className="flex h-16 items-center justify-center rounded-2xl border border-line bg-surface px-2">
+            <span className="text-lg font-bold tracking-wide text-offwhite">{b.name}</span>
+          </div>
         );
-        const content = (
+        const body = (
           <>
-            {inner}
-            {b.line && <span className="mt-0.5 text-center text-[10px] leading-tight text-cloud">{b.line}</span>}
+            {tile}
+            {b.line && <p className="mt-1 text-center text-[10px] leading-tight text-cloud">{b.line}</p>}
           </>
         );
-        const cls = "flex h-20 flex-col items-center justify-center rounded-2xl border border-line bg-surface px-2";
-        return (
-          <li key={b.name}>
-            {b.url ? (
-              <a href={b.url} target="_blank" rel="noopener" className={cls}>{content}</a>
-            ) : (
-              <div className={cls}>{content}</div>
-            )}
-          </li>
-        );
+        return <li key={b.name}>{b.url ? <a href={b.url} target="_blank" rel="noopener">{body}</a> : body}</li>;
       })}
     </ul>
   );

@@ -34,14 +34,15 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://alti-app-dr
 /**
  * Marcas que comercializa Alti (sección del inicio).
  * Para mostrar el logo oficial: guardá el archivo en public/marcas/ (SVG o PNG)
- * y completá `logo`, ej: logo: "/marcas/iey.svg". Sin logo se muestra el nombre.
+ * y completá `logo` (+ `logoBg`: color de fondo del logo; `cover`: llenar el recuadro).
+ * Sin logo se muestra el nombre en texto.
  */
-export const BRANDS: { name: string; line?: string; logo?: string; url?: string }[] = [
-  { name: "JBL", line: "Audio premium" },
+export const BRANDS: { name: string; line?: string; logo?: string; logoBg?: string; cover?: boolean; url?: string }[] = [
+  { name: "JBL", line: "Audio premium", logo: "/marcas/jbl.png", logoBg: "#ff6600", cover: true },
   { name: "Samsung", line: "Accesorios originales" },
   { name: "Motorola", line: "Accesorios originales" },
   { name: "Maxell", line: "Accesorios originales" },
-  { name: "Soul", line: "Accesorios" },
-  { name: "Waterdog", line: "Termos y vasos térmicos" },
-  { name: "IEY" },
+  { name: "Soul", line: "Accesorios", logo: "/marcas/soul.webp", logoBg: "linear-gradient(90deg,#0a0a0a,#952383 50%,#e5018a)" },
+  { name: "Waterdog", line: "Termos y vasos térmicos", logo: "/marcas/waterdog.png", logoBg: "#ffffff" },
+  { name: "IEY", line: "Accesorios", logo: "/marcas/iey.png", logoBg: "#ffffff" },
 ];
