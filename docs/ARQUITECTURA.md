@@ -26,6 +26,7 @@ ya tiene un motivo para crearla (sumar los puntos de la compra que acaba de hace
 | `/resenas` | Reseñas verificadas | Promedio atención/producto, listado, formulario sólo con compra propia |
 | `/puntos` | Alti Puntos | Saldo, nivel y progreso, catálogo de canjes, historial, perfil |
 | `/novedades` | Novedades | Beneficios, lanzamientos, exclusivos para miembros |
+| `/aliados` | Comercios aliados | Perfiles de comercios de la zona con badge "Aliado verificado" (publicidad local) |
 | `/canjear?code=` | Sumar compra | Destino del QR del ticket |
 | `/ingresar` | Login | Enlace mágico por email |
 | `/mostrador` | Panel staff | Generar QR de venta, entregar canjes, publicar novedades |
@@ -76,7 +77,15 @@ Supabase (Postgres + Auth + RLS)
 Vercel Hobby + Supabase Free + OpenStreetMap = **$0**. Escala a Supabase Pro (USD 25/mes) recién con miles de usuarios activos.
 Nota: Vercel Hobby es para uso no comercial; para el local conviene Vercel Pro o alternativas como Netlify/Cloudflare Pages.
 
-## 6. Roadmap sugerido
+## 6. Publicidad para comercios locales (modelo de ingresos)
+| Producto | Dónde se ve | Cómo se activa |
+|---|---|---|
+| Perfil de aliado | `/aliados` | Fila en `comercios_aliados` con `activo = true` |
+| Spot destacado en el mapa | Pin con logo y aro Mango en `/mapa` + lista "Comercios aliados" | `destacado_mapa = true` (requiere lat/lng) |
+| Novedad patrocinada | Badge "Patrocinado · Comercio" en Novedades e Inicio | `news.aliado_id` |
+| Premio de un aliado | "Canjeable en Comercio" en Puntos | `rewards.aliado_id` |
+
+## 7. Roadmap sugerido
 1. **MVP (este código):** todo lo anterior.
 2. Notificaciones push (Web Push) para beneficios relámpago.
 3. Fotos en reseñas (Supabase Storage) y respuesta del local.
@@ -84,7 +93,7 @@ Nota: Vercel Hobby es para uso no comercial; para el local conviene Vercel Pro o
 5. Catálogo con stock y reserva para retirar al pasar.
 6. Panel de métricas para el dueño (escaneos de QR, conversiones, nivel promedio).
 
-## 7. Pendientes para confirmar
+## 8. Pendientes para confirmar
 - Coordenadas exactas del local (hoy son aproximadas al centro de General Acha).
 - WhatsApp, Instagram y horarios reales.
 - Puntos de interés reales (cajero, hospital, gomería, alojamiento, comida).

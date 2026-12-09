@@ -83,3 +83,16 @@ const fmtLong = new Intl.DateTimeFormat("es-AR", { day: "numeric", month: "short
 export function longDate(iso: string) {
   return fmtLong.format(new Date(iso));
 }
+
+/** Badge para contenido pago de un comercio aliado. */
+export function SponsoredBadge({ nombre, onLight = false }: { nombre: string; onLight?: boolean }) {
+  return (
+    <span
+      className={`inline-flex max-w-full items-center gap-1 truncate rounded-full border px-2 py-0.5 text-[11px] font-bold ${
+        onLight ? "border-black/20 text-zeus" : "border-mango/50 text-mango"
+      }`}
+    >
+      Patrocinado · {nombre}
+    </span>
+  );
+}

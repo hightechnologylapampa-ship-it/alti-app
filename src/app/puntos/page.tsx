@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { LogOut, QrCode, Store, Trophy } from "lucide-react";
+import { BadgeCheck, LogOut, QrCode, Store, Trophy } from "lucide-react";
 import { getRewards } from "@/lib/data";
 import { getCurrentProfile, getMyLedger, getMyRedemptions } from "@/lib/auth";
 import { signOut } from "@/lib/actions";
@@ -9,7 +9,7 @@ import { LEVELS, POINT_RULES, levelFor } from "@/lib/gamification";
 import { Card, PageHeader, Pill, SectionTitle, Skeleton, shortDate } from "@/components/ui";
 import { RedeemButton } from "./redeem-button";
 import { ProfileForm } from "./profile-form";
-import type { Profile } from "@/lib/types";
+import type { Profile, Reward } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Mis puntos" };
 
@@ -147,7 +147,7 @@ function PointsCard({ profile }: { profile: Profile }) {
   );
 }
 
-function RewardsList({ rewards, balance }: { rewards: { id: number; title: string; description: string | null; cost: number; stock: number | null }[]; balance: number | null }) {
+function RewardsList({ rewards, balance }: { rewards: Reward[]; balance: number | null }) {
   return (
     <>
       <SectionTitle title="Canjeá tus puntos" />
@@ -157,6 +157,11 @@ function RewardsList({ rewards, balance }: { rewards: { id: number; title: strin
             <div className="min-w-0 flex-1">
               <p className="text-sm font-bold">{r.title}</p>
               <p className="text-xs text-muted">{r.description}</p>
+              {r.aliado && (
+                <Link href={`/aliados#aliado-${r.aliado.id}`} className="mt-1 inline-flex items-center gap-1 text-[11px] font-bold text-mango">
+                  <BadgeCheck className="size-3" /> Canjeable en {r.aliado.nombre}
+                </Link>
+              )}
               {r.stock !== null && <p className="mt-0.5 text-[11px] text-muted">Quedan {r.stock}</p>}
             </div>
             {balance === null ? (

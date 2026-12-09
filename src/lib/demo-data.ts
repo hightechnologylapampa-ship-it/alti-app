@@ -1,10 +1,11 @@
-import type { News, Poi, Post, Review, ReviewStats, Reward } from "./types";
+import type { Aliado, News, Poi, Post, Review, ReviewStats, Reward } from "./types";
 
 /** Datos de ejemplo para el "modo demo" (sin Supabase configurado). */
 export const demoNews: News[] = [
-  { id: 1, kind: "beneficio", title: "Viajero: 15% OFF en cargadores para auto", body: "Mostrá la app en caja y llevate tu cargador USB-C para auto con descuento.", image_url: null, highlight: "-15%", members_only: true, published_at: "2026-12-08T12:00:00Z" },
-  { id: 2, kind: "lanzamiento", title: "Llegaron auriculares con cancelación de ruido", body: "Ideales para el viaje largo. Probalos en el local mientras cargás combustible.", image_url: null, highlight: "NUEVO", members_only: false, published_at: "2026-12-06T12:00:00Z" },
-  { id: 3, kind: "novedad", title: "Vidrio templado colocado en 5 minutos", body: "Lo hacemos mientras cargás nafta. Sin turno.", image_url: null, highlight: null, members_only: false, published_at: "2026-12-02T12:00:00Z" },
+  { id: 4, kind: "beneficio", title: "Mostrando la app: 10% OFF en tu almuerzo", body: "Beneficio de un comercio aliado de ejemplo. Así se ve una novedad patrocinada.", image_url: null, highlight: "-10%", members_only: false, published_at: "2026-12-09T10:00:00Z", aliado: { id: 1, nombre: "Parador (ejemplo)" } },
+  { id: 1, kind: "beneficio", title: "Viajero: 15% OFF en cargadores para auto", body: "Mostrá la app en caja y llevate tu cargador USB-C para auto con descuento.", image_url: null, highlight: "-15%", members_only: true, published_at: "2026-12-08T12:00:00Z", aliado: null },
+  { id: 2, kind: "lanzamiento", title: "Llegaron auriculares con cancelación de ruido", body: "Ideales para el viaje largo. Probalos en el local mientras cargás combustible.", image_url: null, highlight: "NUEVO", members_only: false, published_at: "2026-12-06T12:00:00Z", aliado: null },
+  { id: 3, kind: "novedad", title: "Vidrio templado colocado en 5 minutos", body: "Lo hacemos mientras cargás nafta. Sin turno.", image_url: null, highlight: null, members_only: false, published_at: "2026-12-02T12:00:00Z", aliado: null },
 ];
 
 export const demoReviews: Review[] = []; // Las reseñas reales vienen de Google (src/data/googleReviews.ts)
@@ -18,10 +19,11 @@ export const demoPosts: Post[] = [
 ];
 
 export const demoRewards: Reward[] = [
-  { id: 2, title: "Colocación de vidrio templado", description: "Mano de obra sin cargo (vidrio aparte).", cost: 250, stock: null },
-  { id: 3, title: "10% OFF en accesorios", description: "Un uso, sobre el total de accesorios.", cost: 300, stock: null },
-  { id: 1, title: "Cable USB-C reforzado", description: "Cable de 1 m, carga rápida.", cost: 400, stock: 20 },
-  { id: 4, title: "Soporte de celular para auto", description: "Soporte magnético para rejilla.", cost: 900, stock: 10 },
+  { id: 5, title: "Café gratis", description: "Un café chico al pasar.", cost: 150, stock: null, aliado: { id: 1, nombre: "Parador (ejemplo)" } },
+  { id: 2, title: "Colocación de vidrio templado", description: "Mano de obra sin cargo (vidrio aparte).", cost: 250, stock: null, aliado: null },
+  { id: 3, title: "10% OFF en accesorios", description: "Un uso, sobre el total de accesorios.", cost: 300, stock: null, aliado: null },
+  { id: 1, title: "Cable USB-C reforzado", description: "Cable de 1 m, carga rápida.", cost: 400, stock: 20, aliado: null },
+  { id: 4, title: "Soporte de celular para auto", description: "Soporte magnético para rejilla.", cost: 900, stock: 10, aliado: null },
 ];
 
 export const demoPois: Poi[] = [
@@ -31,4 +33,10 @@ export const demoPois: Poi[] = [
   { id: 4, name: "Hospital", category: "salud", description: "Ubicación de ejemplo: editala en Supabase.", lat: -37.36866, lng: -64.59674, phone: null },
   { id: 5, name: "Gomería", category: "auto", description: "Ubicación de ejemplo: editala en Supabase.", lat: -37.36566, lng: -64.60274, phone: null },
   { id: 6, name: "Alojamiento", category: "alojamiento", description: "Ubicación de ejemplo: editala en Supabase.", lat: -37.36766, lng: -64.60124, phone: null },
+];
+
+/** Aliados de EJEMPLO para ver el diseño. En producción se cargan en Supabase. */
+export const demoAliados: Aliado[] = [
+  { id: 1, nombre: "Parador (ejemplo)", rubro: "gastronomía", logo_url: null, descripcion: "Comida al paso, café y baños para viajeros. Ejemplo de comercio aliado con spot destacado en el mapa.", whatsapp: null, horarios: "Todos los días 7 a 23", link: null, direccion: "Ruta 152, General Acha", lat: -37.3672, lng: -64.5985, destacado_mapa: true },
+  { id: 2, nombre: "Gomería (ejemplo)", rubro: "auto", logo_url: null, descripcion: "Reparación de cubiertas y auxilio. Ejemplo de comercio aliado sin spot en el mapa.", whatsapp: null, horarios: "Lun a Sáb 8 a 20", link: null, direccion: "General Acha", lat: null, lng: null, destacado_mapa: false },
 ];

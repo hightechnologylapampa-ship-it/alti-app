@@ -1,12 +1,12 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { AtSign, BatteryCharging, Car, Gift, MessageCircle, Navigation, QrCode, ShieldCheck, Sparkles } from "lucide-react";
+import { AtSign, BatteryCharging, Car, Gift, MessageCircle, Navigation, QrCode, ShieldCheck, Sparkles, Store } from "lucide-react";
 import { getNews } from "@/lib/data";
 import { getGoogleReviews } from "@/lib/google-reviews";
 import { GoogleRatingSummary } from "@/components/google-reviews";
 import { links, STORE } from "@/lib/config";
 import { isDemo } from "@/lib/supabase/env";
-import { Card, DemoNotice, Pill, SectionTitle, Skeleton } from "@/components/ui";
+import { Card, DemoNotice, Pill, SectionTitle, Skeleton, SponsoredBadge } from "@/components/ui";
 import { OpenStatus } from "@/components/open-status";
 import { BrandLockup } from "@/components/logo";
 import { InstallPrompt } from "@/components/install-prompt";
@@ -47,7 +47,7 @@ export default function Home() {
         <QuickAction href="/novedades" icon={<Gift className="size-5" />} title="Beneficios" desc="Descuentos de hoy" tone="points" />
         <QuickAction href="/canjear" icon={<QrCode className="size-5" />} title="Sumar puntos" desc="Escaneá tu ticket" tone="brand" />
         <QuickAction href={links.whatsapp} external icon={<MessageCircle className="size-5" />} title="Consultar" desc="Por WhatsApp" tone="ok" />
-        <QuickAction href="/mapa" icon={<Navigation className="size-5" />} title="Cerca tuyo" desc="Mapa útil" tone="brand" />
+        <QuickAction href="/aliados" icon={<Store className="size-5" />} title="Aliados" desc="Comercios de la ruta" tone="brand" />
       </section>
 
       <section className="mt-5">
@@ -143,6 +143,11 @@ async function NewsStrip() {
             </Pill>
             {n.highlight && <span className="ml-auto text-lg font-bold text-mango">{n.highlight}</span>}
           </div>
+          {n.aliado && (
+            <div className="mt-2">
+              <SponsoredBadge nombre={n.aliado.nombre} onLight />
+            </div>
+          )}
           <p className="mt-3 line-clamp-2 font-bold leading-snug">{n.title}</p>
           <p className="mt-1 line-clamp-2 text-xs text-zeus/70">{n.body}</p>
           {n.members_only && (

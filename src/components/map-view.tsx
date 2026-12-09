@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import type { Poi } from "@/lib/types";
+import type { Aliado, Poi } from "@/lib/types";
 import "leaflet/dist/leaflet.css";
 
 const COLORS: Record<string, string> = {
@@ -10,7 +10,7 @@ const COLORS: Record<string, string> = {
 };
 
 /** Mapa Leaflet + OpenStreetMap (gratis, sin API key). Se carga sólo en /mapa. */
-export default function MapView({ store, pois }: { store: { lat: number; lng: number; name: string }; pois: Poi[] }) {
+export default function MapView({ store, pois, aliados = [] }: { store: { lat: number; lng: number; name: string }; pois: Poi[]; aliados?: Aliado[] }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -53,12 +53,34 @@ export default function MapView({ store, pois }: { store: { lat: number; lng: nu
         (el.querySelector("span") as HTMLElement).textContent = p.description ?? "";
         L.marker([p.lat, p.lng], { icon }).addTo(map!).bindPopup(el);
       });
+
+      // Spots destacados de comercios aliados: logo + aro Mango
+      aliados.forEach((a) => {
+        if (a.lat === null || a.lng === null) return;
+        const inner = a.logo_url
+          ? `<img src="${encodeURI(a.logo_url)}" alt="" style="width:100%;height:100%;object-fit:contain;border-radius:9999px;background:#fdfdfd"/>`
+          : `<span style="display:grid;place-items:center;width:100%;height:100%;border-radius:9999px;background:#ff8f15;color:#000;font-weight:700;font-size:14px"></span>`;
+        const icon = L.divIcon({
+          className: "",
+          html: `<div style="width:38px;height:38px;padding:3px;border-radius:9999px;background:#000;box-shadow:0 0 0 2px #ff8f15">${inner}</div>`,
+          iconSize: [38, 38],
+          iconAnchor: [19, 19],
+        });
+        const marker = L.marker([a.lat, a.lng], { icon, zIndexOffset: 500 }).addTo(map!);
+        const initial = marker.getElement()?.querySelector("span");
+        if (initial) initial.textContent = a.nombre.trim()[0]?.toUpperCase() ?? "";
+        const el = document.createElement("div");
+        el.innerHTML = `<b></b><br/><span style="color:#ff8f15;font-size:11px">Aliado verificado</span><br/><a style="color:#ff8f15">Ver perfil →</a>`;
+        (el.querySelector("b") as HTMLElement).textContent = a.nombre;
+        (el.querySelector("a") as HTMLAnchorElement).href = `/aliados#aliado-${a.id}`;
+        marker.bindPopup(el);
+      });
     });
     return () => {
       cancelled = true;
       map?.remove();
     };
-  }, [store, pois]);
+  }, [store, pois, aliados]);
 
   return <div ref={ref} className="h-full w-full" role="application" aria-label="Mapa de la zona" />;
 }

@@ -3,7 +3,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { publicClient } from "./supabase/public";
 import { isDemo } from "./supabase/env";
 import * as demo from "./demo-data";
-import type { News, Poi, Post, Review, ReviewStats, Reward } from "./types";
+import type { Aliado, News, Poi, Post, Review, ReviewStats, Reward } from "./types";
 
 /**
  * Capa de datos PÚBLICOS. Todo se cachea en el servidor ("use cache") con
@@ -18,10 +18,10 @@ export async function getNews(limit = 20): Promise<News[]> {
   if (isDemo) return demo.demoNews.slice(0, limit);
   const { data } = await publicClient()
     .from("news")
-    .select("id,kind,title,body,image_url,highlight,members_only,published_at")
+    .select("id,kind,title,body,image_url,highlight,members_only,published_at,aliado:comercios_aliados(id,nombre)")
     .order("published_at", { ascending: false })
     .limit(limit);
-  return (data as News[]) ?? [];
+  return (data as unknown as News[]) ?? [];
 }
 
 export async function getReviews(limit = 20): Promise<Review[]> {
@@ -66,10 +66,10 @@ export async function getRewards(): Promise<Reward[]> {
   if (isDemo) return demo.demoRewards;
   const { data } = await publicClient()
     .from("rewards")
-    .select("id,title,description,cost,stock")
+    .select("id,title,description,cost,stock,aliado:comercios_aliados(id,nombre)")
     .eq("active", true)
     .order("cost");
-  return (data as Reward[]) ?? [];
+  return (data as unknown as Reward[]) ?? [];
 }
 
 export async function getPois(): Promise<Poi[]> {
@@ -82,4 +82,18 @@ export async function getPois(): Promise<Poi[]> {
     .select("id,name,category,description,lat,lng,phone")
     .order("sort");
   return (data as Poi[]) ?? [];
+}
+
+export async function getAliados(): Promise<Aliado[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("aliados");
+  if (isDemo) return demo.demoAliados;
+  const { data } = await publicClient()
+    .from("comercios_aliados")
+    .select("id,nombre,rubro,logo_url,descripcion,whatsapp,horarios,link,direccion,lat,lng,destacado_mapa")
+    .eq("activo", true)
+    .order("destacado_mapa", { ascending: false })
+    .order("orden");
+  return (data as Aliado[]) ?? [];
 }

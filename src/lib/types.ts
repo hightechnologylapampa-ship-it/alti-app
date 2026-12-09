@@ -10,6 +10,7 @@ export interface News {
   highlight: string | null;
   members_only: boolean;
   published_at: string;
+  aliado: { id: number; nombre: string } | null;
 }
 export interface Review {
   id: number;
@@ -38,6 +39,21 @@ export interface Reward {
   description: string | null;
   cost: number;
   stock: number | null;
+  aliado: { id: number; nombre: string } | null;
+}
+export interface Aliado {
+  id: number;
+  nombre: string;
+  rubro: string;
+  logo_url: string | null;
+  descripcion: string | null;
+  whatsapp: string | null;
+  horarios: string | null;
+  link: string | null;
+  direccion: string | null;
+  lat: number | null;
+  lng: number | null;
+  destacado_mapa: boolean;
 }
 export interface Poi {
   id: number;

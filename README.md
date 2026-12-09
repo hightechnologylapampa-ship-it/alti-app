@@ -15,7 +15,7 @@ Sin variables de entorno la app corre en **modo demo** con datos de ejemplo: sir
 ## Conectar Supabase (plan gratuito)
 
 1. Crear proyecto en https://supabase.com (región São Paulo, la más cercana).
-2. **SQL Editor** → pegar y ejecutar `supabase/migrations/0001_init.sql` y luego `supabase/seed.sql`.
+2. **SQL Editor** → pegar y ejecutar `supabase/migrations/0001_init.sql`, luego `supabase/seed.sql` y luego `supabase/migrations/0002_comercios_aliados.sql`.
 3. **Authentication → URL Configuration**: Site URL = tu dominio; agregar `https://TU-DOMINIO/auth/callback` (y `http://localhost:3000/auth/callback`) en Redirect URLs.
 4. Copiar `.env.example` a `.env.local` y completar URL + anon key (Project Settings → API).
 5. Ingresar en la app con tu email y, en **SQL Editor**, convertirte en staff:
@@ -37,6 +37,7 @@ Imprimí un QR grande que apunte a `https://TU-DOMINIO/` para pegar en el surtid
 | Horarios del indicador "Abierto ahora" | `src/components/open-status.tsx` |
 | Puntos del mapa, premios, novedades | Supabase → Table Editor (`pois`, `rewards`, `news`) |
 | Reglas de puntos | `supabase/migrations/0001_init.sql` (fuente de verdad) + `src/lib/gamification.ts` (textos) |
+| Comercios aliados, spots del mapa, novedades patrocinadas y premios de aliados | Supabase → `comercios_aliados`, `news.aliado_id`, `rewards.aliado_id` (ver ejemplos en `0002_comercios_aliados.sql`) |
 | Reseñas de Google (carga manual) | `src/data/googleReviews.ts` |
 | Reseñas de Google (automático) | Variables `NEXT_PUBLIC_GOOGLE_PLACE_ID` y `GOOGLE_PLACES_API_KEY` en Vercel |
 | Colores y tipografía del Brandbook | `src/app/globals.css` y `src/app/layout.tsx` |
