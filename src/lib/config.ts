@@ -13,8 +13,8 @@ export const STORE = {
   instagram: "alti.tecno",
   mapsUrl: "https://maps.app.goo.gl/itout2mjyr8nEB9W8", // ficha oficial en Google Maps
   hours: [
-    { days: "Lun a Sáb", time: "8:00 – 21:00" },
-    { days: "Dom y feriados", time: "9:00 – 13:00 · 17:00 – 21:00" },
+    { days: "Lun a Sáb", time: "9:00 – 00:00" },
+    { days: "Domingo", time: "Cerrado" },
   ],
 } as const;
 

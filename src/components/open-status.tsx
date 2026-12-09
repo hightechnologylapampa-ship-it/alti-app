@@ -7,8 +7,8 @@ import { useEffect, useState } from "react";
  * Ajustá los horarios en OPEN_HOURS (0 = domingo).
  */
 const OPEN_HOURS: Record<number, [number, number][]> = {
-  0: [[9, 13], [17, 21]],
-  1: [[8, 21]], 2: [[8, 21]], 3: [[8, 21]], 4: [[8, 21]], 5: [[8, 21]], 6: [[8, 21]],
+  0: [], // domingo cerrado
+  1: [[9, 24]], 2: [[9, 24]], 3: [[9, 24]], 4: [[9, 24]], 5: [[9, 24]], 6: [[9, 24]],
 };
 
 function isOpenNow() {
