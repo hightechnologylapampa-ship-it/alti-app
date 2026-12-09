@@ -1,0 +1,85 @@
+import "server-only";
+import { cacheLife, cacheTag } from "next/cache";
+import { publicClient } from "./supabase/public";
+import { isDemo } from "./supabase/env";
+import * as demo from "./demo-data";
+import type { News, Poi, Post, Review, ReviewStats, Reward } from "./types";
+
+/**
+ * Capa de datos PÚBLICOS. Todo se cachea en el servidor ("use cache") con
+ * etiquetas, así la home del viajero sale del caché en milisegundos y las
+ * Server Actions invalidan sólo lo que cambió (updateTag).
+ */
+
+export async function getNews(limit = 20): Promise<News[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("news");
+  if (isDemo) return demo.demoNews.slice(0, limit);
+  const { data } = await publicClient()
+    .from("news")
+    .select("id,kind,title,body,image_url,highlight,members_only,published_at")
+    .order("published_at", { ascending: false })
+    .limit(limit);
+  return (data as News[]) ?? [];
+}
+
+export async function getReviews(limit = 20): Promise<Review[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("reviews");
+  if (isDemo) return demo.demoReviews.slice(0, limit);
+  const { data } = await publicClient()
+    .from("reviews")
+    .select("id,rating_service,rating_product,comment,created_at,author:profiles(display_name,kind)")
+    .order("created_at", { ascending: false })
+    .limit(limit);
+  return (data as unknown as Review[]) ?? [];
+}
+
+export async function getReviewStats(): Promise<ReviewStats> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("reviews");
+  if (isDemo) return demo.demoStats;
+  const { data } = await publicClient().from("review_stats").select("*").single();
+  return (data as ReviewStats) ?? { total: 0, avg_service: null, avg_product: null };
+}
+
+export async function getPosts(limit = 30): Promise<Post[]> {
+  "use cache";
+  cacheLife("seconds");
+  cacheTag("posts");
+  if (isDemo) return demo.demoPosts.slice(0, limit);
+  const { data } = await publicClient()
+    .from("posts")
+    .select("id,kind,body,likes,created_at,author:profiles(display_name,kind,lifetime_points)")
+    .order("created_at", { ascending: false })
+    .limit(limit);
+  return (data as unknown as Post[]) ?? [];
+}
+
+export async function getRewards(): Promise<Reward[]> {
+  "use cache";
+  cacheLife("hours");
+  cacheTag("rewards");
+  if (isDemo) return demo.demoRewards;
+  const { data } = await publicClient()
+    .from("rewards")
+    .select("id,title,description,cost,stock")
+    .eq("active", true)
+    .order("cost");
+  return (data as Reward[]) ?? [];
+}
+
+export async function getPois(): Promise<Poi[]> {
+  "use cache";
+  cacheLife("days");
+  cacheTag("pois");
+  if (isDemo) return demo.demoPois;
+  const { data } = await publicClient()
+    .from("pois")
+    .select("id,name,category,description,lat,lng,phone")
+    .order("sort");
+  return (data as Poi[]) ?? [];
+}

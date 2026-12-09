@@ -1,36 +1,42 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Alti Tecnología · PWA "Comunidad y Ruta"
 
-## Getting Started
+App web instalable para el local de tecnología junto a la Axion de General Acha (La Pampa).
+Stack: **Next.js 16 (App Router, Cache Components) + Tailwind CSS 4 + Supabase**.
 
-First, run the development server:
+## Arrancar en 1 minuto (modo demo)
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Sin variables de entorno la app corre en **modo demo** con datos de ejemplo: sirve para ver el diseño y el flujo.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Conectar Supabase (plan gratuito)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Crear proyecto en https://supabase.com (región São Paulo, la más cercana).
+2. **SQL Editor** → pegar y ejecutar `supabase/migrations/0001_init.sql` y luego `supabase/seed.sql`.
+3. **Authentication → URL Configuration**: Site URL = tu dominio; agregar `https://TU-DOMINIO/auth/callback` (y `http://localhost:3000/auth/callback`) en Redirect URLs.
+4. Copiar `.env.example` a `.env.local` y completar URL + anon key (Project Settings → API).
+5. Ingresar en la app con tu email y, en **SQL Editor**, convertirte en staff:
+   ```sql
+   update profiles set role = 'admin' where id = (select id from auth.users where email = 'TU-EMAIL');
+   ```
+   Ahora en **Puntos** aparece el botón **Panel del mostrador** (`/mostrador`).
 
-## Learn More
+## Deploy (gratis)
 
-To learn more about Next.js, take a look at the following resources:
+Vercel → "Import project" → cargar las 3 variables de `.env.example` → Deploy.
+Imprimí un QR grande que apunte a `https://TU-DOMINIO/` para pegar en el surtidor, la puerta y el mostrador.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Qué editar primero
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Qué | Dónde |
+|---|---|
+| Coordenadas exactas, WhatsApp, Instagram, horarios | `src/lib/config.ts` |
+| Horarios del indicador "Abierto ahora" | `src/components/open-status.tsx` |
+| Puntos del mapa, premios, novedades | Supabase → Table Editor (`pois`, `rewards`, `news`) |
+| Reglas de puntos | `supabase/migrations/0001_init.sql` (fuente de verdad) + `src/lib/gamification.ts` (textos) |
+| Íconos | `scripts/make-icons.mjs` → `node scripts/make-icons.mjs` |
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Ver `docs/ARQUITECTURA.md` para el diseño completo.
