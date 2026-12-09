@@ -30,3 +30,12 @@ export const links = {
 };
 
 export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://alti-app-drab.vercel.app";
+
+/**
+ * Marcas que comercializa Alti (sección del inicio).
+ * Para mostrar el logo oficial: guardá el archivo en public/marcas/ (SVG o PNG)
+ * y completá `logo`, ej: logo: "/marcas/iey.svg". Sin logo se muestra el nombre.
+ */
+export const BRANDS: { name: string; logo?: string; url?: string }[] = [
+  { name: "IEY" },
+];

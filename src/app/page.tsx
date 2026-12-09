@@ -9,6 +9,7 @@ import { isDemo } from "@/lib/supabase/env";
 import { Card, DemoNotice, Pill, SectionTitle, Skeleton, SponsoredBadge } from "@/components/ui";
 import { OpenStatus } from "@/components/open-status";
 import { BrandLockup } from "@/components/logo";
+import { BrandsStrip } from "@/components/brands-strip";
 import { InstallPrompt } from "@/components/install-prompt";
 
 
@@ -58,6 +59,9 @@ export default function Home() {
       <Suspense fallback={<Skeleton className="h-28" />}>
         <NewsStrip />
       </Suspense>
+
+      <SectionTitle title="Marcas que comercializamos" />
+      <BrandsStrip />
 
       <SectionTitle title="Lo que dicen nuestros clientes" href="/resenas" cta="Ver reseñas" />
       <Suspense fallback={<Skeleton className="h-20" />}>
