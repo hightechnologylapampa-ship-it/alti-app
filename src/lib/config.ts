@@ -15,7 +15,7 @@ export const STORE = {
   mapsUrl: "https://maps.app.goo.gl/itout2mjyr8nEB9W8", // ficha oficial en Google Maps
   hours: [
     { days: "Lun a Sáb", time: "9:00 – 00:00" },
-    { days: "Domingo", time: "Cerrado" },
+    { days: "Domingo", time: "9:00 – 13:00 · 17:00 – 21:00" },
   ],
 } as const;
 
