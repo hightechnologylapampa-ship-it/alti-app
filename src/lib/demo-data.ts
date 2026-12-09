@@ -29,10 +29,10 @@ export const demoRewards: Reward[] = [
 ];
 
 export const demoPois: Poi[] = [
-  { id: 1, name: "Estación Axion (al lado)", category: "combustible", description: "Combustible, baños y café. Alti está al lado.", lat: -37.3768, lng: -64.6047, phone: null },
-  { id: 2, name: "Centro de General Acha", category: "turismo", description: "Plaza, comercios y bancos.", lat: -37.377, lng: -64.604, phone: null },
-  { id: 3, name: "Cajero automático", category: "dinero", description: "Ubicación de ejemplo: editala en Supabase.", lat: -37.3775, lng: -64.603, phone: null },
-  { id: 4, name: "Hospital", category: "salud", description: "Ubicación de ejemplo: editala en Supabase.", lat: -37.379, lng: -64.601, phone: null },
-  { id: 5, name: "Gomería", category: "auto", description: "Ubicación de ejemplo: editala en Supabase.", lat: -37.376, lng: -64.607, phone: null },
-  { id: 6, name: "Alojamiento", category: "alojamiento", description: "Ubicación de ejemplo: editala en Supabase.", lat: -37.378, lng: -64.6055, phone: null },
+  { id: 1, name: "Estación Axion (al lado)", category: "combustible", description: "Combustible, baños y café. Alti está al lado.", lat: -37.36646, lng: -64.60044, phone: null },
+  { id: 2, name: "Centro de General Acha", category: "turismo", description: "Plaza, comercios y bancos.", lat: -37.3770, lng: -64.6040, phone: null },
+  { id: 3, name: "Cajero automático", category: "dinero", description: "Ubicación de ejemplo: editala en Supabase.", lat: -37.36716, lng: -64.59874, phone: null },
+  { id: 4, name: "Hospital", category: "salud", description: "Ubicación de ejemplo: editala en Supabase.", lat: -37.36866, lng: -64.59674, phone: null },
+  { id: 5, name: "Gomería", category: "auto", description: "Ubicación de ejemplo: editala en Supabase.", lat: -37.36566, lng: -64.60274, phone: null },
+  { id: 6, name: "Alojamiento", category: "alojamiento", description: "Ubicación de ejemplo: editala en Supabase.", lat: -37.36766, lng: -64.60124, phone: null },
 ];

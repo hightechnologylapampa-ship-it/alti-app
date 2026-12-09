@@ -13,9 +13,9 @@ insert into public.rewards (title, description, cost, stock) values
 ('Soporte de celular para auto',  'Soporte magnético para rejilla.',           900,  10);
 
 insert into public.pois (name, category, description, lat, lng, sort) values
-('Estación Axion (al lado)', 'combustible', 'Combustible, baños y café. Alti está al lado.', -37.3768, -64.6047, 1),
+('Estación Axion (al lado)', 'combustible', 'Combustible, baños y café. Alti está al lado.', -37.36646, -64.60044, 1),
 ('Centro de General Acha',   'turismo',     'Plaza, comercios y bancos.',                     -37.3770, -64.6040, 2),
-('Cajero automático',        'dinero',      'Editá este punto con la ubicación real.',        -37.3775, -64.6030, 3),
-('Hospital',                 'salud',       'Editá este punto con la ubicación real.',        -37.3790, -64.6010, 4),
-('Gomería',                  'auto',        'Editá este punto con la ubicación real.',        -37.3760, -64.6070, 5),
-('Alojamiento',              'alojamiento', 'Editá este punto con la ubicación real.',        -37.3780, -64.6055, 6);
+('Cajero automático',        'dinero',      'Editá este punto con la ubicación real.',        -37.36716, -64.59874, 3),
+('Hospital',                 'salud',       'Editá este punto con la ubicación real.',        -37.36866, -64.59674, 4),
+('Gomería',                  'auto',        'Editá este punto con la ubicación real.',        -37.36566, -64.60274, 5),
+('Alojamiento',              'alojamiento', 'Editá este punto con la ubicación real.',        -37.36766, -64.60124, 6);
