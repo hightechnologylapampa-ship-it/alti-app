@@ -11,7 +11,7 @@ export const STORE = {
   lng: -64.6006391,
   whatsapp: "5492954524991", // 2954-524991 en formato internacional (54 9 + característica + número)
   whatsappDisplay: "2954 524991",
-  instagram: "alti.tecnologia",
+  instagram: "alti.tecno",
   mapsUrl: "https://maps.app.goo.gl/itout2mjyr8nEB9W8", // ficha oficial en Google Maps
   hours: [
     { days: "Lun a Sáb", time: "9:00 – 00:00" },
