@@ -36,6 +36,12 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://alti-app-dr
  * Para mostrar el logo oficial: guardá el archivo en public/marcas/ (SVG o PNG)
  * y completá `logo`, ej: logo: "/marcas/iey.svg". Sin logo se muestra el nombre.
  */
-export const BRANDS: { name: string; logo?: string; url?: string }[] = [
+export const BRANDS: { name: string; line?: string; logo?: string; url?: string }[] = [
+  { name: "JBL", line: "Audio premium" },
+  { name: "Samsung", line: "Accesorios originales" },
+  { name: "Motorola", line: "Accesorios originales" },
+  { name: "Maxell", line: "Accesorios originales" },
+  { name: "Soul", line: "Accesorios" },
+  { name: "Waterdog", line: "Termos y vasos térmicos" },
   { name: "IEY" },
 ];
