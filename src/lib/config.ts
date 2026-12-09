@@ -6,7 +6,7 @@ export const STORE = {
   name: "Alti Tecnología",
   tagline: "Tecnología para seguir",
   city: "General Acha, La Pampa",
-  address: "Ruta N°152 KM 24 · Local 1 - Estación Axion, General Acha, La Pampa",
+  address: "Ruta N°152 KM 28.5 · Local 1 - Estación Axion, General Acha, La Pampa",
   lat: -37.3662602,
   lng: -64.6006391,
   whatsapp: "5492954524991", // 2954-524991 en formato internacional (54 9 + característica + número)

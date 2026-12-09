@@ -38,7 +38,7 @@ export default function MapView({ store, pois, aliados = [] }: { store: { lat: n
       });
       L.marker([store.lat, store.lng], { icon: storeIcon, zIndexOffset: 1000 })
         .addTo(map)
-        .bindPopup(`<b>${store.name}</b><br/>Ruta 152 KM 24 · Estación Axion`);
+        .bindPopup(`<b>${store.name}</b><br/>Ruta 152 KM 28.5 · Estación Axion`);
 
       pois.forEach((p) => {
         const icon = L.divIcon({
