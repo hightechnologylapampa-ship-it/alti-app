@@ -124,6 +124,10 @@ async function Account() {
           <LogOut className="size-4" /> Cerrar sesión
         </button>
       </form>
+      <p className="text-center text-xs text-muted">
+        <Link href="/privacidad" className="underline underline-offset-4">Privacidad</Link> ·{" "}
+        <Link href="/privacidad#eliminar-cuenta" className="underline underline-offset-4">Eliminar mi cuenta</Link>
+      </p>
     </>
   );
 }

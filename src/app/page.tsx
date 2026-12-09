@@ -95,6 +95,10 @@ export default function Home() {
           <p><span className="font-bold">Garantía real</span><br /><span className="text-muted">Productos con factura y respaldo.</span></p>
         </Card>
       </section>
+
+      <p className="mt-6 text-center text-xs text-muted">
+        <Link href="/privacidad" className="underline underline-offset-4">Política de privacidad</Link>
+      </p>
     </>
   );
 }

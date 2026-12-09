@@ -1,27 +1,75 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
+import Link from "next/link";
 import { MailCheck } from "lucide-react";
-import { signInWithEmail, type ActionState } from "@/lib/actions";
+import { signInWithEmail, verifyEmailCode, type ActionState } from "@/lib/actions";
 import { FormMessage, SubmitButton, inputCls } from "@/components/form-bits";
 
-export function LoginForm({ next }: { next: string }) {
-  const [state, action] = useActionState<ActionState, FormData>(signInWithEmail, null);
-  if (state?.ok) {
+export function LoginForm({ next, error }: { next: string; error?: string }) {
+  const [sent, send] = useActionState<ActionState, FormData>(signInWithEmail, null);
+  const [verified, verify] = useActionState<ActionState, FormData>(verifyEmailCode, null);
+  const [restart, setRestart] = useState(0);
+  const email = sent?.ok && typeof sent.data?.email === "string" ? sent.data.email : null;
+
+  if (email && restart === 0) {
     return (
-      <div className="rounded-2xl border border-ok/30 bg-ok/10 p-5 text-center">
-        <MailCheck className="mx-auto size-10 text-ok" />
-        <p className="mt-3 text-sm">{state.message}</p>
+      <div className="space-y-4">
+        <div className="rounded-2xl border border-ok/30 bg-ok/10 p-4 text-center">
+          <MailCheck className="mx-auto size-9 text-ok" />
+          <p className="mt-2 text-sm">
+            Te mandamos un código a <b className="break-all">{email}</b>.
+          </p>
+          <p className="mt-1 text-xs text-muted">Puede tardar un minuto. Revisá también Spam o Promociones.</p>
+        </div>
+        <form action={verify} className="space-y-3">
+          <input type="hidden" name="email" value={email} />
+          <input type="hidden" name="next" value={next} />
+          <label htmlFor="token" className="block text-sm font-semibold">
+            Código de verificación
+          </label>
+          <input
+            id="token"
+            name="token"
+            type="text"
+            inputMode="numeric"
+            autoComplete="one-time-code"
+            pattern="[0-9 ]{6,10}"
+            maxLength={10}
+            required
+            autoFocus
+            placeholder="123456"
+            className={`${inputCls} text-center font-mono text-2xl tracking-[0.4em]`}
+          />
+          <SubmitButton>Entrar</SubmitButton>
+          <FormMessage state={verified} />
+        </form>
+        <button
+          type="button"
+          onClick={() => setRestart(1)}
+          className="w-full text-center text-xs text-muted underline underline-offset-4"
+        >
+          ¿No llegó o te equivocaste de email? Pedir otro código
+        </button>
       </div>
     );
   }
+
   return (
-    <form action={action} className="space-y-3">
+    <form action={(fd) => { setRestart(0); send(fd); }} className="space-y-3">
       <input type="hidden" name="next" value={next} />
-      <input name="email" type="email" inputMode="email" autoComplete="email" required placeholder="tu@email.com" className={inputCls} />
-      <SubmitButton>Enviarme el enlace</SubmitButton>
-      <FormMessage state={state} />
-      <p className="text-center text-xs text-muted">Al ingresar sumás 50 puntos de bienvenida.</p>
+      <input name="email" type="email" inputMode="email" autoComplete="email" required placeholder="tu@email.com" defaultValue={email ?? undefined} className={inputCls} />
+      <SubmitButton>Enviarme el código</SubmitButton>
+      <FormMessage state={sent?.ok ? null : sent} />
+      {error && !sent && (
+        <p role="status" className="text-sm text-danger">
+          El enlace no se pudo abrir en este navegador. Pedí un código nuevo y escribilo acá.
+        </p>
+      )}
+      <p className="text-center text-xs text-muted">
+        Al ingresar sumás 50 puntos de bienvenida y aceptás la{" "}
+        <Link href="/privacidad" className="underline underline-offset-4">política de privacidad</Link>.
+      </p>
     </form>
   );
 }

@@ -32,7 +32,29 @@ export async function signInWithEmail(_: ActionState, form: FormData): Promise<A
     options: { emailRedirectTo: `${SITE_URL}/auth/callback?next=${encodeURIComponent(next)}` },
   });
   if (error) return fail(error);
-  return { ok: true, message: "¡Listo! Revisá tu email y tocá el enlace para entrar." };
+  return {
+    ok: true,
+    message: "Te mandamos un código a tu email. Escribilo acá abajo para entrar.",
+    data: { email },
+  };
+}
+
+/** Ingreso con el código del email: la sesión queda en la app desde donde se pidió (ideal para la PWA instalada). */
+export async function verifyEmailCode(_: ActionState, form: FormData): Promise<ActionState> {
+  if (isDemo) return DEMO;
+  const email = String(form.get("email") ?? "").trim();
+  const token = String(form.get("token") ?? "").replace(/\D/g, "");
+  const next = String(form.get("next") ?? "/puntos");
+  const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/puntos";
+  if (!email) return { ok: false, message: "Volvé a pedir el código" };
+  if (token.length < 6) return { ok: false, message: "El código tiene 6 números" };
+  const supabase = await serverClient();
+  const { error } = await supabase.auth.verifyOtp({ email, token, type: "email" });
+  if (error) {
+    const expired = /expired|invalid/i.test(error.message);
+    return { ok: false, message: expired ? "Código incorrecto o vencido. Revisá el último email o pedí uno nuevo." : error.message };
+  }
+  redirect(safeNext);
 }
 
 export async function signOut() {

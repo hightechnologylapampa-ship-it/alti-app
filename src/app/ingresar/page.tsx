@@ -9,7 +9,7 @@ export default function IngresarPage({ searchParams }: PageProps<"/ingresar">) {
   return (
     <>
       <PageHeader eyebrow="Tu cuenta" title="Entrá sin contraseña">
-        Te mandamos un enlace a tu email. Un toque y listo: ideal para cuando estás en ruta.
+        Te mandamos un código a tu email y lo escribís acá. Funciona igual desde la app instalada.
       </PageHeader>
       <Suspense fallback={<Skeleton className="h-32" />}>
         <WithNext searchParams={searchParams} />
@@ -21,5 +21,6 @@ export default function IngresarPage({ searchParams }: PageProps<"/ingresar">) {
 async function WithNext({ searchParams }: { searchParams: PageProps<"/ingresar">["searchParams"] }) {
   const sp = await searchParams;
   const next = typeof sp.next === "string" && sp.next.startsWith("/") ? sp.next : "/puntos";
-  return <LoginForm next={next} />;
+  const error = typeof sp.error === "string" ? sp.error : undefined;
+  return <LoginForm next={next} error={error} />;
 }

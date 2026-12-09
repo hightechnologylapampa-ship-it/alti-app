@@ -4,7 +4,7 @@
  * - Íconos/imágenes: stale-while-revalidate
  * - Nunca cachea Supabase, auth ni Server Actions (POST).
  */
-const VERSION = "alti-v3";
+const VERSION = "alti-v4";
 const PRECACHE = ["/offline.html", "/brand/logo-blanco.svg", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -24,7 +24,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return; // Supabase, tiles, etc.
-  if (url.pathname.startsWith("/auth/") || url.pathname.startsWith("/mostrador")) return;
+  if (url.pathname.startsWith("/auth/") || url.pathname.startsWith("/mostrador") || url.pathname.startsWith("/.well-known/")) return;
 
   if (req.mode === "navigate") {
     event.respondWith(
