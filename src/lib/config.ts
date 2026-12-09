@@ -39,9 +39,9 @@ export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://alti-app-dr
  */
 export const BRANDS: { name: string; line?: string; logo?: string; logoBg?: string; cover?: boolean; url?: string }[] = [
   { name: "JBL", line: "Audio premium", logo: "/marcas/jbl.png", logoBg: "#ff6600", cover: true },
-  { name: "Samsung", line: "Accesorios originales" },
-  { name: "Motorola", line: "Accesorios originales" },
-  { name: "Maxell", line: "Accesorios originales" },
+  { name: "Samsung", line: "Accesorios originales", logo: "/marcas/samsung.png", logoBg: "#ffffff" },
+  { name: "Motorola", line: "Accesorios originales", logo: "/marcas/motorola.png", logoBg: "#ffffff" },
+  { name: "Maxell", line: "Accesorios originales", logo: "/marcas/maxell.png", logoBg: "#ffffff" },
   { name: "Soul", line: "Accesorios", logo: "/marcas/soul.webp", logoBg: "linear-gradient(90deg,#0a0a0a,#952383 50%,#e5018a)" },
   { name: "Waterdog", line: "Termos y vasos térmicos", logo: "/marcas/waterdog.png", logoBg: "#ffffff" },
   { name: "IEY", line: "Accesorios", logo: "/marcas/iey.png", logoBg: "#ffffff" },
