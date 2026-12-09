@@ -39,7 +39,7 @@ async function Claim({ searchParams }: { searchParams: PageProps<"/canjear">["se
           </p>
         )}
         <p className="text-sm text-muted">Ingresá con tu email (sin contraseña) para guardarlo. Además ganás <b className="text-points">+50 pts</b> de bienvenida.</p>
-        <Link href={`/ingresar?next=${encodeURIComponent(next)}`} className="flex h-12 items-center justify-center rounded-xl bg-gradient-to-r from-brand to-brand-2 font-semibold text-bg">
+        <Link href={`/ingresar?next=${encodeURIComponent(next)}`} className="flex h-12 items-center justify-center rounded-xl bg-brand font-bold text-bg">
           Ingresar y sumar
         </Link>
       </Card>

@@ -33,10 +33,10 @@ export default function MapaPage() {
       </PageHeader>
 
       <div className="grid grid-cols-2 gap-2">
-        <a href={links.googleMaps} target="_blank" rel="noopener" className="flex h-12 items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand to-brand-2 text-sm font-semibold text-bg">
+        <a href={links.googleMaps} target="_blank" rel="noopener" className="flex h-12 items-center justify-center gap-2 rounded-xl bg-brand text-sm font-bold text-bg">
           <Navigation className="size-4" /> Google Maps
         </a>
-        <a href={links.waze} target="_blank" rel="noopener" className="flex h-12 items-center justify-center gap-2 rounded-xl border border-line bg-surface-2 text-sm font-semibold">
+        <a href={links.waze} target="_blank" rel="noopener" className="flex h-12 items-center justify-center gap-2 rounded-xl border border-line bg-surface-2 text-sm font-bold">
           <Car className="size-4 text-brand" /> Abrir en Waze
         </a>
       </div>
@@ -57,14 +57,14 @@ async function MapAndList() {
         <MapLoader store={{ lat: STORE.lat, lng: STORE.lng, name: STORE.name }} pois={pois} />
       </div>
 
-      <h2 className="mt-6 mb-3 text-base font-semibold">Cerca tuyo</h2>
+      <h2 className="mt-6 mb-3 text-base font-bold">Cerca tuyo</h2>
       <ul className="space-y-2">
         {sorted.map((p) => (
           <PoiRow key={p.id} poi={p} />
         ))}
       </ul>
       <Card className="mt-4 text-xs text-muted">
-        ¿Emergencia en ruta? Llamá al <a className="font-semibold text-ink" href="tel:911">911</a> · Policía Vial / asistencia mecánica: consultanos en el local.
+        ¿Emergencia en ruta? Llamá al <a className="font-bold text-ink" href="tel:911">911</a> · Policía Vial / asistencia mecánica: consultanos en el local.
       </Card>
     </>
   );
@@ -78,7 +78,7 @@ function PoiRow({ poi }: { poi: Poi }) {
         <Icon className="size-5" />
       </span>
       <div className="min-w-0 flex-1">
-        <p className="truncate text-sm font-semibold">{poi.name}</p>
+        <p className="truncate text-sm font-bold">{poi.name}</p>
         <p className="truncate text-xs text-muted">
           {fmtDist(distanceKm(STORE, poi))} · {poi.description}
         </p>

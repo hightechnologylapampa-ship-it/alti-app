@@ -11,7 +11,7 @@ export function SubmitButton({ children, className = "" }: { children: ReactNode
     <button
       type="submit"
       disabled={pending}
-      className={`inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-brand to-brand-2 font-semibold text-bg transition active:scale-[0.98] disabled:opacity-60 ${className}`}
+      className={`inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-brand font-bold text-bg transition active:scale-[0.98] disabled:opacity-60 ${className}`}
     >
       {pending && <Loader2 className="size-4 animate-spin" />}
       {children}

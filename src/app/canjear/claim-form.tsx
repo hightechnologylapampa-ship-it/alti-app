@@ -12,9 +12,9 @@ export function ClaimForm({ initialCode }: { initialCode: string }) {
     return (
       <div className="rounded-2xl border border-ok/30 bg-ok/10 p-5 text-center">
         <PartyPopper className="mx-auto size-10 text-points" />
-        <p className="mt-3 text-3xl font-black text-points">+{state.data?.points}</p>
+        <p className="mt-3 text-3xl font-bold text-points">+{state.data?.points}</p>
         <p className="mt-1 text-sm">{state.message}</p>
-        <div className="mt-4 grid grid-cols-2 gap-2 text-sm font-semibold">
+        <div className="mt-4 grid grid-cols-2 gap-2 text-sm font-bold">
           <Link href="/resenas" className="rounded-xl bg-surface-2 py-3">Dejar reseña</Link>
           <Link href="/puntos" className="rounded-xl bg-surface-2 py-3">Ver mis puntos</Link>
         </div>

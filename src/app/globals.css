@@ -2,19 +2,27 @@
 
 /* ===== Sistema visual Alti: oscuro, técnico, alto contraste al sol ===== */
 @theme inline {
-  --color-bg: #070b12;
-  --color-surface: #0e1522;
-  --color-surface-2: #141d2e;
-  --color-line: #1f2a3d;
-  --color-ink: #e8eef8;
-  --color-muted: #8a97ad;
-  --color-brand: #22d3ee;
-  --color-brand-2: #3b82f6;
-  --color-points: #fbbf24;
-  --color-ok: #34d399;
+  /* Brandbook Alti Tecnología */
+  --color-mango: #ff8f15;
+  --color-black: #000000;
+  --color-zeus: #262422;
+  --color-cloud: #ccc4b9;
+  --color-offwhite: #fdfdfd;
+
+  /* Tokens semánticos (usados en toda la UI) */
+  --color-bg: #000000;          /* Black: fondo principal y header */
+  --color-surface: #262422;     /* Zeus: tarjetas, nav inferior */
+  --color-surface-2: #312e2b;   /* Zeus elevado: inputs, chips */
+  --color-line: #3d3934;        /* divisor sutil (Cloud sobre Zeus) */
+  --color-ink: #fdfdfd;         /* Off White: texto principal */
+  --color-muted: #ccc4b9;       /* Cloud: texto secundario */
+  --color-brand: #ff8f15;       /* Mango: acción primaria */
+  --color-brand-2: #ff8f15;
+  --color-points: #ff8f15;      /* Mango: puntos e insignias */
+  --color-ok: #34d399;          /* estados funcionales */
   --color-danger: #f87171;
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-space-grotesk);
+  --font-mono: var(--font-space-grotesk);
 }
 
 html {
@@ -31,17 +39,14 @@ body {
 /* Rejilla sutil de fondo: estética "tech" sin imágenes pesadas */
 .bg-grid {
   background-image:
-    radial-gradient(ellipse 80% 50% at 50% -10%, rgb(34 211 238 / 0.18), transparent 70%),
-    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
-    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgb(255 143 21 / 0.14), transparent 70%),
+    linear-gradient(rgb(253 253 253 / 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(253 253 253 / 0.03) 1px, transparent 1px);
   background-size: auto, 28px 28px, 28px 28px;
 }
 
 .text-gradient {
-  background: linear-gradient(90deg, var(--color-brand), var(--color-brand-2));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--color-mango);
 }
 
 .pb-safe {

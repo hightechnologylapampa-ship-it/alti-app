@@ -28,7 +28,7 @@ export function ReviewForm({ purchases }: { purchases: { code: string; claimed_a
   if (state?.ok) return <p className="mt-4 rounded-2xl border border-ok/30 bg-ok/10 p-4 text-sm text-ok">{state.message}</p>;
   return (
     <form action={action} className="mt-4 space-y-3 rounded-2xl border border-brand/30 bg-brand/5 p-4">
-      <p className="font-semibold">Contanos cómo te fue <span className="text-points">+30 pts</span></p>
+      <p className="font-bold">Contanos cómo te fue <span className="text-points">+30 pts</span></p>
       <select name="code" className="h-11 w-full rounded-xl border border-line bg-surface-2 px-3 text-sm">
         {purchases.map((p) => (
           <option key={p.code} value={p.code}>

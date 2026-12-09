@@ -36,7 +36,7 @@ export function OpenStatus() {
   if (open === null) return <span className="inline-block h-6 w-24 rounded-full bg-surface-2" />;
   return (
     <span
-      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold ${
+      className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-bold ${
         open ? "bg-ok/15 text-ok" : "bg-danger/15 text-danger"
       }`}
     >

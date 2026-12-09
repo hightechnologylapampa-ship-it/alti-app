@@ -24,22 +24,22 @@ async function NewsList() {
   return (
     <ul className="space-y-3">
       {news.map((n) => (
-        <li key={n.id} id={`n-${n.id}`} className="scroll-mt-4 rounded-2xl border border-line bg-surface/90 p-4">
+        <li key={n.id} id={`n-${n.id}`} className="scroll-mt-4 rounded-2xl bg-offwhite p-4 text-black">
           <div className="flex items-center gap-2">
-            <Pill tone={n.kind === "beneficio" ? "points" : "brand"}>
+            <Pill tone={n.kind === "beneficio" ? "points" : "dark"}>
               {n.kind === "beneficio" ? "Beneficio" : n.kind === "lanzamiento" ? "Lanzamiento" : "Novedad"}
             </Pill>
-            <span className="text-xs text-muted">{shortDate(n.published_at)}</span>
-            {n.highlight && <span className="ml-auto text-xl font-black text-points">{n.highlight}</span>}
+            <span className="text-xs text-zeus/60">{shortDate(n.published_at)}</span>
+            {n.highlight && <span className="ml-auto text-xl font-bold text-mango">{n.highlight}</span>}
           </div>
           {n.image_url && (
             // eslint-disable-next-line @next/next/no-img-element
             <img src={n.image_url} alt="" loading="lazy" className="mt-3 aspect-video w-full rounded-xl object-cover" />
           )}
-          <h2 className="mt-3 font-semibold leading-snug">{n.title}</h2>
-          <p className="mt-1 text-sm text-muted">{n.body}</p>
+          <h2 className="mt-3 font-bold leading-snug">{n.title}</h2>
+          <p className="mt-1 text-sm text-zeus/80">{n.body}</p>
           {n.members_only && (
-            <p className="mt-3 flex items-center gap-1.5 text-xs font-medium text-points">
+            <p className="mt-3 flex items-center gap-1.5 text-xs font-bold text-[#c25f00]">
               <Sparkles className="size-3.5" /> Exclusivo para miembros de la app
             </p>
           )}

@@ -30,7 +30,7 @@ export default function PuntosPage() {
         {POINT_RULES.map((r) => (
           <div key={r.action} className="flex items-center justify-between px-4 py-3 text-sm">
             <span>{r.action}</span>
-            <span className="font-semibold text-points">{r.points}</span>
+            <span className="font-bold text-points">{r.points}</span>
           </div>
         ))}
       </Card>
@@ -40,7 +40,7 @@ export default function PuntosPage() {
         {LEVELS.map((l, i) => (
           <li key={l.name} className="rounded-2xl border border-line bg-surface/90 p-3">
             <p className="text-[11px] text-muted">Nivel {i + 1} · {l.min} pts</p>
-            <p className="font-semibold">{l.name}</p>
+            <p className="font-bold">{l.name}</p>
             <p className="mt-1 text-xs text-muted">{l.perk}</p>
           </li>
         ))}
@@ -57,9 +57,9 @@ async function Account() {
       <>
         <Card className="text-center">
           <Trophy className="mx-auto size-10 text-points" />
-          <p className="mt-3 font-semibold">Creá tu cuenta y arrancá con 50 puntos</p>
+          <p className="mt-3 font-bold">Creá tu cuenta y arrancá con 50 puntos</p>
           <p className="mt-1 text-sm text-muted">Sin contraseña, sólo tu email.</p>
-          <Link href="/ingresar?next=/puntos" className="mt-4 flex h-12 items-center justify-center rounded-xl bg-gradient-to-r from-brand to-brand-2 font-semibold text-bg">
+          <Link href="/ingresar?next=/puntos" className="mt-4 flex h-12 items-center justify-center rounded-xl bg-brand font-bold text-bg">
             Ingresar
           </Link>
         </Card>
@@ -71,11 +71,11 @@ async function Account() {
   return (
     <>
       <PointsCard profile={profile} />
-      <Link href="/canjear" className="mt-3 flex h-12 items-center justify-center gap-2 rounded-xl border border-brand/40 bg-brand/10 font-semibold text-brand">
+      <Link href="/canjear" className="mt-3 flex h-12 items-center justify-center gap-2 rounded-xl border border-brand/40 bg-brand/10 font-bold text-brand">
         <QrCode className="size-5" /> Sumar una compra
       </Link>
       {(profile.role === "staff" || profile.role === "admin") && (
-        <Link href="/mostrador" className="mt-2 flex h-12 items-center justify-center gap-2 rounded-xl bg-surface-2 font-semibold">
+        <Link href="/mostrador" className="mt-2 flex h-12 items-center justify-center gap-2 rounded-xl bg-surface-2 font-bold">
           <Store className="size-5" /> Panel del mostrador
         </Link>
       )}
@@ -87,7 +87,7 @@ async function Account() {
             {redemptions.map((r) => (
               <li key={r.code} className="flex items-center justify-between rounded-2xl border border-line bg-surface/90 p-3 text-sm">
                 <div>
-                  <p className="font-semibold">{r.reward?.title}</p>
+                  <p className="font-bold">{r.reward?.title}</p>
                   <p className="font-mono text-xs text-brand">{r.code}</p>
                 </div>
                 <Pill tone={r.status === "entregado" ? "ok" : "points"}>{r.status}</Pill>
@@ -108,7 +108,7 @@ async function Account() {
                 <span>
                   {REASON[e.reason] ?? e.reason} <span className="text-xs text-muted">· {shortDate(e.created_at)}</span>
                 </span>
-                <span className={`font-semibold ${e.delta >= 0 ? "text-ok" : "text-danger"}`}>
+                <span className={`font-bold ${e.delta >= 0 ? "text-ok" : "text-danger"}`}>
                   {e.delta >= 0 ? "+" : ""}{e.delta}
                 </span>
               </div>
@@ -131,17 +131,17 @@ async function Account() {
 function PointsCard({ profile }: { profile: Profile }) {
   const { current, next, progress } = levelFor(profile.lifetime_points);
   return (
-    <div className="relative overflow-hidden rounded-3xl border border-brand/30 bg-gradient-to-br from-surface-2 via-surface to-bg p-5">
-      <div className="absolute -top-16 -right-16 size-48 rounded-full bg-brand/20 blur-3xl" />
+    <div className="relative overflow-hidden rounded-3xl border border-mango/40 bg-zeus p-5">
+      <div className="absolute -top-16 -right-16 size-48 rounded-full bg-mango/20 blur-3xl" />
       <p className="text-sm text-muted">Hola, {profile.display_name}</p>
-      <p className="mt-2 text-5xl font-black tracking-tight text-points">{profile.points.toLocaleString("es-AR")}</p>
+      <p className="mt-2 text-5xl font-bold tracking-tight text-mango">{profile.points.toLocaleString("es-AR")}</p>
       <p className="text-xs text-muted">puntos disponibles</p>
       <div className="mt-4 flex items-center justify-between text-xs">
-        <span className="font-semibold text-brand">{current.name}</span>
+        <span className="font-bold text-brand">{current.name}</span>
         {next && <span className="text-muted">{next.min - profile.lifetime_points} pts para {next.name}</span>}
       </div>
       <div className="mt-2 h-2 overflow-hidden rounded-full bg-line">
-        <div className="h-full rounded-full bg-gradient-to-r from-brand to-brand-2" style={{ width: `${Math.round(progress * 100)}%` }} />
+        <div className="h-full rounded-full bg-brand" style={{ width: `${Math.round(progress * 100)}%` }} />
       </div>
     </div>
   );
@@ -155,7 +155,7 @@ function RewardsList({ rewards, balance }: { rewards: { id: number; title: strin
         {rewards.map((r) => (
           <li key={r.id} className="flex items-center gap-3 rounded-2xl border border-line bg-surface/90 p-3">
             <div className="min-w-0 flex-1">
-              <p className="text-sm font-semibold">{r.title}</p>
+              <p className="text-sm font-bold">{r.title}</p>
               <p className="text-xs text-muted">{r.description}</p>
               {r.stock !== null && <p className="mt-0.5 text-[11px] text-muted">Quedan {r.stock}</p>}
             </div>

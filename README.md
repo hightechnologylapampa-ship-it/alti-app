@@ -37,6 +37,10 @@ Imprimí un QR grande que apunte a `https://TU-DOMINIO/` para pegar en el surtid
 | Horarios del indicador "Abierto ahora" | `src/components/open-status.tsx` |
 | Puntos del mapa, premios, novedades | Supabase → Table Editor (`pois`, `rewards`, `news`) |
 | Reglas de puntos | `supabase/migrations/0001_init.sql` (fuente de verdad) + `src/lib/gamification.ts` (textos) |
+| Reseñas de Google (carga manual) | `src/data/googleReviews.ts` |
+| Reseñas de Google (automático) | Variables `NEXT_PUBLIC_GOOGLE_PLACE_ID` y `GOOGLE_PLACES_API_KEY` en Vercel |
+| Colores y tipografía del Brandbook | `src/app/globals.css` y `src/app/layout.tsx` |
+| Isotipo | `src/components/logo.tsx` y `public/brand/isotipo.svg` |
 | Íconos | `scripts/make-icons.mjs` → `node scripts/make-icons.mjs` |
 
 Ver `docs/ARQUITECTURA.md` para el diseño completo.

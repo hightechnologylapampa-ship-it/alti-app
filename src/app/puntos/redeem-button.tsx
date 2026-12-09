@@ -7,7 +7,7 @@ export function RedeemButton({ rewardId, cost, disabled }: { rewardId: number; c
   const [state, action, pending] = useActionState<ActionState, FormData>(redeemReward, null);
   if (state?.ok) {
     return (
-      <span className="rounded-xl bg-ok/15 px-3 py-2 text-center text-xs font-semibold text-ok">
+      <span className="rounded-xl bg-ok/15 px-3 py-2 text-center text-xs font-bold text-ok">
         Código<br />
         <span className="font-mono text-base">{state.data?.code}</span>
       </span>

@@ -1,11 +1,14 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { BatteryCharging, Car, ChevronRight, Gift, MessageCircle, Navigation, QrCode, ShieldCheck, Sparkles } from "lucide-react";
-import { getNews, getReviewStats } from "@/lib/data";
+import { AtSign, BatteryCharging, Car, Gift, MessageCircle, Navigation, QrCode, ShieldCheck, Sparkles } from "lucide-react";
+import { getNews } from "@/lib/data";
+import { getGoogleReviews } from "@/lib/google-reviews";
+import { GoogleRatingSummary } from "@/components/google-reviews";
 import { links, STORE } from "@/lib/config";
 import { isDemo } from "@/lib/supabase/env";
-import { Card, DemoNotice, Pill, SectionTitle, Skeleton, Stars } from "@/components/ui";
+import { Card, DemoNotice, Pill, SectionTitle, Skeleton } from "@/components/ui";
 import { OpenStatus } from "@/components/open-status";
+import { BrandLockup } from "@/components/logo";
 import { InstallPrompt } from "@/components/install-prompt";
 
 
@@ -17,16 +20,8 @@ import { InstallPrompt } from "@/components/install-prompt";
 export default function Home() {
   return (
     <>
-      <header className="flex items-center justify-between">
-        <div className="flex items-center gap-2.5">
-          <div className="grid size-10 place-items-center rounded-xl bg-gradient-to-br from-brand to-brand-2 font-black text-bg">
-            A
-          </div>
-          <div className="leading-tight">
-            <p className="font-bold tracking-tight">{STORE.name}</p>
-            <p className="text-xs text-muted">{STORE.city}</p>
-          </div>
-        </div>
+      <header className="-mx-4 -mt-4 flex items-center justify-between border-b border-zeus bg-black px-4 pt-[max(env(safe-area-inset-top),1rem)] pb-4">
+        <BrandLockup />
         <OpenStatus />
       </header>
 
@@ -37,7 +32,7 @@ export default function Home() {
           <span className="text-gradient">Llevate todo para seguir viaje.</span>
         </h1>
         <p className="mt-2 text-sm text-muted">
-          Estamos al lado de la Axion. Cargadores, cables, fundas, audio y soporte técnico en minutos.
+          Estamos en la Estación Axion de Ruta 152. Cargadores, cables, fundas, audio y soporte técnico en minutos.
         </p>
       </section>
 
@@ -64,7 +59,7 @@ export default function Home() {
         <NewsStrip />
       </Suspense>
 
-      <SectionTitle title="Lo que dicen los viajeros" href="/resenas" cta="Reseñas" />
+      <SectionTitle title="Lo que dicen nuestros clientes" href="/resenas" cta="Ver reseñas" />
       <Suspense fallback={<Skeleton className="h-20" />}>
         <RatingSummary />
       </Suspense>
@@ -73,11 +68,19 @@ export default function Home() {
       <Card className="space-y-3">
         <p className="text-sm text-muted">{STORE.address}</p>
         <div className="grid grid-cols-2 gap-2">
-          <a href={links.googleMaps} target="_blank" rel="noopener" className="flex h-12 items-center justify-center gap-2 rounded-xl bg-surface-2 text-sm font-semibold">
+          <a href={links.googleMaps} target="_blank" rel="noopener" className="flex h-12 items-center justify-center gap-2 rounded-xl bg-surface-2 text-sm font-bold">
             <Navigation className="size-4 text-brand" /> Google Maps
           </a>
-          <a href={links.waze} target="_blank" rel="noopener" className="flex h-12 items-center justify-center gap-2 rounded-xl bg-surface-2 text-sm font-semibold">
+          <a href={links.waze} target="_blank" rel="noopener" className="flex h-12 items-center justify-center gap-2 rounded-xl bg-surface-2 text-sm font-bold">
             <Car className="size-4 text-brand" /> Waze
+          </a>
+        </div>
+        <div className="grid grid-cols-2 gap-2 text-sm">
+          <a href={links.whatsapp} target="_blank" rel="noopener" className="flex items-center gap-2 rounded-xl bg-surface-2 px-3 py-2.5">
+            <MessageCircle className="size-4 text-brand" /> {STORE.whatsappDisplay}
+          </a>
+          <a href={links.instagram} target="_blank" rel="noopener" className="flex items-center gap-2 truncate rounded-xl bg-surface-2 px-3 py-2.5">
+            <AtSign className="size-4 shrink-0 text-brand" /> {STORE.instagram}
           </a>
         </div>
         <ul className="divide-y divide-line text-sm">
@@ -93,11 +96,11 @@ export default function Home() {
       <section className="mt-6 grid grid-cols-2 gap-3 text-sm">
         <Card className="flex items-start gap-2">
           <BatteryCharging className="mt-0.5 size-5 shrink-0 text-brand" />
-          <p><span className="font-semibold">Carga rápida</span><br /><span className="text-muted">Te prestamos enchufe mientras esperás.</span></p>
+          <p><span className="font-bold">Carga rápida</span><br /><span className="text-muted">Te prestamos enchufe mientras esperás.</span></p>
         </Card>
         <Card className="flex items-start gap-2">
           <ShieldCheck className="mt-0.5 size-5 shrink-0 text-ok" />
-          <p><span className="font-semibold">Garantía real</span><br /><span className="text-muted">Productos con factura y respaldo.</span></p>
+          <p><span className="font-bold">Garantía real</span><br /><span className="text-muted">Productos con factura y respaldo.</span></p>
         </Card>
       </section>
     </>
@@ -111,7 +114,7 @@ function QuickAction({ href, icon, title, desc, tone, external }: {
   const inner = (
     <>
       <span className={`grid size-10 place-items-center rounded-xl ${tones[tone]}`}>{icon}</span>
-      <span className="mt-3 block font-semibold">{title}</span>
+      <span className="mt-3 block font-bold">{title}</span>
       <span className="block text-xs text-muted">{desc}</span>
     </>
   );
@@ -132,18 +135,18 @@ async function NewsStrip() {
         <Link
           key={n.id}
           href={`/novedades#n-${n.id}`}
-          className="w-[78%] shrink-0 snap-start rounded-2xl border border-line bg-gradient-to-br from-surface-2 to-surface p-4"
+          className="w-[78%] shrink-0 snap-start rounded-2xl bg-offwhite p-4 text-black"
         >
           <div className="flex items-center gap-2">
-            <Pill tone={n.kind === "beneficio" ? "points" : "brand"}>
+            <Pill tone={n.kind === "beneficio" ? "points" : "dark"}>
               {n.kind === "beneficio" ? "Beneficio" : n.kind === "lanzamiento" ? "Lanzamiento" : "Novedad"}
             </Pill>
-            {n.highlight && <span className="ml-auto text-lg font-black text-points">{n.highlight}</span>}
+            {n.highlight && <span className="ml-auto text-lg font-bold text-mango">{n.highlight}</span>}
           </div>
-          <p className="mt-3 line-clamp-2 font-semibold leading-snug">{n.title}</p>
-          <p className="mt-1 line-clamp-2 text-xs text-muted">{n.body}</p>
+          <p className="mt-3 line-clamp-2 font-bold leading-snug">{n.title}</p>
+          <p className="mt-1 line-clamp-2 text-xs text-zeus/70">{n.body}</p>
           {n.members_only && (
-            <p className="mt-2 flex items-center gap-1 text-[11px] text-points">
+            <p className="mt-2 flex items-center gap-1 text-[11px] font-medium text-[#c25f00]">
               <Sparkles className="size-3" /> Exclusivo miembros
             </p>
           )}
@@ -154,15 +157,10 @@ async function NewsStrip() {
 }
 
 async function RatingSummary() {
-  const s = await getReviewStats();
+  const data = await getGoogleReviews();
   return (
-    <Link href="/resenas" className="flex items-center gap-4 rounded-2xl border border-line bg-surface/90 p-4">
-      <p className="text-4xl font-black tracking-tight">{s.avg_service ?? "–"}</p>
-      <div className="flex-1 text-sm">
-        <Stars value={Number(s.avg_service ?? 0)} />
-        <p className="mt-1 text-muted">{s.total} reseñas verificadas de compras reales</p>
-      </div>
-      <ChevronRight className="size-5 text-muted" />
+    <Link href="/resenas" className="block">
+      <GoogleRatingSummary data={data} />
     </Link>
   );
 }

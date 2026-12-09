@@ -25,7 +25,7 @@ async function Gate() {
     return (
       <Card className="text-sm text-muted">
         Esta sección es para el personal de Alti.{" "}
-        <Link href="/ingresar?next=/mostrador" className="font-semibold text-brand">Ingresar</Link>
+        <Link href="/ingresar?next=/mostrador" className="font-bold text-brand">Ingresar</Link>
       </Card>
     );
   }

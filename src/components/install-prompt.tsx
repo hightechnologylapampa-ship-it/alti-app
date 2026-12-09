@@ -46,7 +46,7 @@ export function InstallPrompt() {
         <Download className="size-5" />
       </div>
       <div className="min-w-0 flex-1 text-sm">
-        <p className="font-semibold">Llevá Alti en tu celu</p>
+        <p className="font-bold">Llevá Alti en tu celu</p>
         {ios ? (
           <p className="text-muted">
             Tocá <Share className="inline size-3.5" /> y luego “Agregar a inicio”.
@@ -61,7 +61,7 @@ export function InstallPrompt() {
             await evt.prompt();
             dismiss();
           }}
-          className="rounded-xl bg-brand px-3 py-2 text-sm font-semibold text-bg"
+          className="rounded-xl bg-brand px-3 py-2 text-sm font-bold text-bg"
         >
           Instalar
         </button>

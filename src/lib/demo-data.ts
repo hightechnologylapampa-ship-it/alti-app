@@ -7,13 +7,9 @@ export const demoNews: News[] = [
   { id: 3, kind: "novedad", title: "Vidrio templado colocado en 5 minutos", body: "Lo hacemos mientras cargás nafta. Sin turno.", image_url: null, highlight: null, members_only: false, published_at: "2026-12-02T12:00:00Z" },
 ];
 
-export const demoReviews: Review[] = [
-  { id: 1, rating_service: 5, rating_product: 5, comment: "Paré a cargar nafta y me solucionaron el cargador del auto en 5 minutos. Impecable.", created_at: "2026-12-07T15:00:00Z", author: { display_name: "Martín", kind: "viajero" } },
-  { id: 2, rating_service: 5, rating_product: 4, comment: "Siempre atentos. Buen stock de fundas y cables.", created_at: "2026-12-03T18:30:00Z", author: { display_name: "Lucía", kind: "local" } },
-  { id: 3, rating_service: 4, rating_product: 5, comment: "Me colocaron el vidrio templado rapidísimo antes de seguir viaje.", created_at: "2026-11-28T10:10:00Z", author: { display_name: "Pablo", kind: "viajero" } },
-];
+export const demoReviews: Review[] = []; // Las reseñas reales vienen de Google (src/data/googleReviews.ts)
 
-export const demoStats: ReviewStats = { total: 3, avg_service: 4.7, avg_product: 4.7 };
+export const demoStats: ReviewStats = { total: 0, avg_service: null, avg_product: null };
 
 export const demoPosts: Post[] = [
   { id: 1, kind: "ruta", body: "Viento fuerte de costado saliendo hacia el sur. Ojo con los camiones.", likes: 12, created_at: "2026-12-09T09:00:00Z", author: { display_name: "Caro", kind: "viajero", lifetime_points: 1200 } },

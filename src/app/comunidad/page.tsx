@@ -39,9 +39,9 @@ async function Composer() {
   if (!profile) {
     return (
       <Card className="text-sm">
-        <p className="font-semibold">Sumate a la conversación</p>
+        <p className="font-bold">Sumate a la conversación</p>
         <p className="mt-1 text-muted">Ingresá con tu email para publicar y ganar puntos.</p>
-        <Link href="/ingresar?next=/comunidad" className="mt-3 inline-block font-semibold text-brand">Ingresar →</Link>
+        <Link href="/ingresar?next=/comunidad" className="mt-3 inline-block font-bold text-brand">Ingresar →</Link>
       </Card>
     );
   }
@@ -58,11 +58,11 @@ async function Feed() {
         return (
           <li key={p.id} className="rounded-2xl border border-line bg-surface/90 p-4">
             <div className="flex items-center gap-2">
-              <span className="grid size-8 place-items-center rounded-full bg-gradient-to-br from-brand/40 to-brand-2/40 text-sm font-bold">
+              <span className="grid size-8 place-items-center rounded-full bg-brand/25 text-brand text-sm font-bold">
                 {p.author?.display_name?.[0]?.toUpperCase() ?? "?"}
               </span>
               <div className="min-w-0 flex-1 leading-tight">
-                <p className="text-sm font-semibold">{p.author?.display_name ?? "Anónimo"}</p>
+                <p className="text-sm font-bold">{p.author?.display_name ?? "Anónimo"}</p>
                 <p className="text-[11px] text-muted">
                   {p.author?.kind === "local" ? "Local" : "Viajero"} · {lvl} · {shortDate(p.created_at)}
                 </p>
