@@ -1,15 +1,16 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { AtSign, BatteryCharging, Car, Gift, MessageCircle, Navigation, QrCode, ShieldCheck, Sparkles, Store } from "lucide-react";
+import { BatteryCharging, Gift, MessageCircle, QrCode, ShieldCheck, Sparkles, Store } from "lucide-react";
 import { getNews } from "@/lib/data";
 import { getGoogleReviews } from "@/lib/google-reviews";
 import { GoogleRatingSummary } from "@/components/google-reviews";
-import { links, STORE } from "@/lib/config";
+import { links } from "@/lib/config";
 import { isDemo } from "@/lib/supabase/env";
 import { Card, DemoNotice, Pill, SectionTitle, Skeleton, SponsoredBadge } from "@/components/ui";
 import { OpenStatus } from "@/components/open-status";
 import { BrandLockup } from "@/components/logo";
 import { BrandsStrip } from "@/components/brands-strip";
+import { StoreInfo } from "@/components/store-info";
 import { InstallPrompt } from "@/components/install-prompt";
 
 
@@ -51,6 +52,19 @@ export default function Home() {
         <QuickAction href="/aliados" icon={<Store className="size-5" />} title="Aliados" desc="Comercios de la ruta" tone="brand" />
       </section>
 
+      <Link href="/conocenos" className="relative mt-3 flex h-28 items-end overflow-hidden rounded-2xl border border-line">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/conocenos/fachada-600.webp" alt="" className="absolute inset-0 size-full object-cover object-[50%_30%]" />
+        <span className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+        <span className="relative flex w-full items-center justify-between p-4">
+          <span>
+            <span className="block font-bold">Conocé el local</span>
+            <span className="block text-xs text-cloud">Fotos, marcas y cómo encontrarnos</span>
+          </span>
+          <span className="rounded-full bg-mango px-3 py-1.5 text-xs font-bold text-black">Ver</span>
+        </span>
+      </Link>
+
       <section className="mt-5">
         <InstallPrompt />
       </section>
@@ -69,33 +83,7 @@ export default function Home() {
       </Suspense>
 
       <SectionTitle title="Seguí tu ruta" />
-      <Card className="space-y-3">
-        <p className="text-sm text-muted">{STORE.address}</p>
-        <div className="grid grid-cols-2 gap-2">
-          <a href={links.googleMaps} target="_blank" rel="noopener" className="flex h-12 items-center justify-center gap-2 rounded-xl bg-surface-2 text-sm font-bold">
-            <Navigation className="size-4 text-brand" /> Google Maps
-          </a>
-          <a href={links.waze} target="_blank" rel="noopener" className="flex h-12 items-center justify-center gap-2 rounded-xl bg-surface-2 text-sm font-bold">
-            <Car className="size-4 text-brand" /> Waze
-          </a>
-        </div>
-        <div className="grid grid-cols-2 gap-2 text-sm">
-          <a href={links.whatsapp} target="_blank" rel="noopener" className="flex items-center gap-2 rounded-xl bg-surface-2 px-3 py-2.5">
-            <MessageCircle className="size-4 text-brand" /> {STORE.whatsappDisplay}
-          </a>
-          <a href={links.instagram} target="_blank" rel="noopener" className="flex items-center gap-2 truncate rounded-xl bg-surface-2 px-3 py-2.5">
-            <AtSign className="size-4 shrink-0 text-brand" /> {STORE.instagram}
-          </a>
-        </div>
-        <ul className="divide-y divide-line text-sm">
-          {STORE.hours.map((h) => (
-            <li key={h.days} className="flex justify-between py-2">
-              <span className="text-muted">{h.days}</span>
-              <span className="font-medium">{h.time}</span>
-            </li>
-          ))}
-        </ul>
-      </Card>
+      <StoreInfo />
 
       <section className="mt-6 grid grid-cols-2 gap-3 text-sm">
         <Card className="flex items-start gap-2">
