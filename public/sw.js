@@ -4,8 +4,8 @@
  * - Íconos/imágenes: stale-while-revalidate
  * - Nunca cachea Supabase, auth ni Server Actions (POST).
  */
-const VERSION = "alti-v2";
-const PRECACHE = ["/offline.html", "/brand/isotipo.svg", "/icons/icon-192.png", "/icons/icon-512.png"];
+const VERSION = "alti-v3";
+const PRECACHE = ["/offline.html", "/brand/logo-blanco.svg", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(caches.open(VERSION).then((c) => c.addAll(PRECACHE)));

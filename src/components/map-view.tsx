@@ -29,8 +29,8 @@ export default function MapView({ store, pois }: { store: { lat: number; lng: nu
         className: "",
         html: `<div style="position:relative;width:44px;height:44px">
           <span style="position:absolute;inset:0;border-radius:9999px;background:rgb(255 143 21 / .3);animation:ping 1.6s infinite"></span>
-          <span style="position:absolute;inset:6px;border-radius:10px;background:#262422;display:grid;place-items:center;box-shadow:0 0 18px #ff8f15">
-            <svg viewBox="0 0 48 48" width="28" height="28"><path d="M13 38c0-11 9-15 9-28" stroke="#FDFDFD" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M25 38c0-11 9-15 9-28" stroke="#FF8F15" stroke-width="5" stroke-linecap="round" fill="none"/></svg>
+          <span style="position:absolute;inset:6px;border-radius:10px;background:#000;display:grid;place-items:center;box-shadow:0 0 18px #ff8f15">
+            <svg viewBox="0 0 243.77 185.84" width="22" height="17"><g fill="#FF8F15"><path d="M 136.22 47.23 L 189.85 47.23 L 162.93 1.26 L 162.2 0 L 108.83 0 L 108.7 0.21 L 81.18 47.23 L 53.52 94.45 L 27.23 139.34 L -0 185.84 L 54.86 185.84 L 82.09 139.34 L 108.39 94.45 L 136.04 47.23 Z M 136.22 47.23"/><path d="M 217.5 94.45 L 162.62 94.45 L 136.36 139.34 L 109.12 185.84 L 162.72 185.84 L 189.96 139.34 L 243.77 139.34 Z M 217.5 94.45"/></g></svg>
           </span>
         </div><style>@keyframes ping{75%,100%{transform:scale(1.8);opacity:0}}</style>`,
         iconSize: [44, 44],
