@@ -1,29 +1,31 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Download, Share, X } from "lucide-react";
+import { Download, X } from "lucide-react";
+import { detectIosInstall, openIosGuide } from "@/lib/ios-install";
 
 type BIPEvent = Event & { prompt: () => Promise<void>; userChoice: Promise<{ outcome: string }> };
 
 /** Botón "Instalar app": Android/Chrome usa el prompt nativo; iOS muestra cómo hacerlo. */
 export function InstallPrompt() {
   const [evt, setEvt] = useState<BIPEvent | null>(null);
-  const [ios, setIos] = useState(false);
+  const [ios, setIos] = useState<null | "safari" | "other">(null);
   const [hidden, setHidden] = useState(true);
 
   useEffect(() => {
     const standalone = window.matchMedia("(display-mode: standalone)").matches;
     if (standalone || localStorage.getItem("alti-install-dismissed")) return;
-    const isIos = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    const iosState = detectIosInstall();
+    if (iosState.kind === "standalone") return;
     const onPrompt = (e: Event) => {
       e.preventDefault();
       setEvt(e as BIPEvent);
       setHidden(false);
     };
     window.addEventListener("beforeinstallprompt", onPrompt);
-    const t = isIos
+    const t = iosState.kind === "ios-safari" || iosState.kind === "ios-other"
       ? setTimeout(() => {
-          setIos(true);
+          setIos(iosState.kind === "ios-safari" ? "safari" : "other");
           setHidden(false);
         }, 0)
       : undefined;
@@ -49,7 +51,7 @@ export function InstallPrompt() {
         <p className="font-bold">Llevá Alti en tu celu</p>
         {ios ? (
           <p className="text-muted">
-            Tocá <Share className="inline size-3.5" /> y luego “Agregar a inicio”.
+            {ios === "safari" ? "Instalala en 3 toques desde Safari." : "Abrila en Safari para instalarla."}
           </p>
         ) : (
           <p className="text-muted">Sin tienda, sin ocupar espacio.</p>
@@ -64,6 +66,11 @@ export function InstallPrompt() {
           className="rounded-xl bg-brand px-3 py-2 text-sm font-bold text-bg"
         >
           Instalar
+        </button>
+      )}
+      {ios && (
+        <button onClick={openIosGuide} className="rounded-xl bg-brand px-3 py-2 text-sm font-bold text-bg">
+          Ver cómo
         </button>
       )}
       <button onClick={dismiss} aria-label="Cerrar" className="p-1 text-muted">

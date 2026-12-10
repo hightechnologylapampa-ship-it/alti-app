@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Space_Grotesk } from "next/font/google";
 import { BottomNav } from "@/components/bottom-nav";
 import { SWRegister } from "@/components/sw-register";
+import { IosInstallGuide } from "@/components/ios-install-guide";
 import { SITE_URL, STORE } from "@/lib/config";
 import "./globals.css";
 
@@ -42,6 +43,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </div>
         <BottomNav />
         <SWRegister />
+        <IosInstallGuide />
       </body>
     </html>
   );
