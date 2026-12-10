@@ -79,3 +79,9 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .anim-pop, .anim-shake, .anim-in, .anim-float { animation: none; }
 }
+
+/* Instructivo de instalación iOS: entrada del bottom sheet */
+@keyframes ios-sheet {
+  from { transform: translateY(100%); }
+  to { transform: translateY(0); }
+}
