@@ -16,7 +16,7 @@ import type { Profile, Reward } from "@/lib/types";
 export const metadata: Metadata = { title: "Mis puntos" };
 
 const REASON: Record<string, string> = {
-  registro: "Bienvenida", compra: "Compra verificada", resena: "Reseña", comunidad: "Bitácora", pulso: "Pulso de la Ruta", trivia: "Trivia Rutera", pasaporte: "Pasaporte de Viajero", canje: "Canje", ajuste: "Ajuste",
+  registro: "Bienvenida", compra: "Compra verificada", resena: "Reseña", comunidad: "Bitácora", pulso: "Pulso de la Ruta", trivia: "Trivia Rutera", pasaporte: "Pasaporte de Viajero", playlist: "Playlist de la 152", tips: "Tips de Viajeros", canje: "Canje", ajuste: "Ajuste",
 };
 
 export default function PuntosPage() {

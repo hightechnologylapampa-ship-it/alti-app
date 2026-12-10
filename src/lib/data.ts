@@ -5,6 +5,7 @@ import { isDemo } from "./supabase/env";
 import * as demo from "./demo-data";
 import type { Aliado, News, Poi, Post, Review, ReviewStats, Reward, RouteAlert } from "./types";
 import type { TriviaRankRow } from "./trivia";
+import type { PlaylistTrack, RouteTip } from "./playlist";
 import { mesActual, type KmMes, type MuroEntry, type RutaMes } from "./pasaporte";
 
 /**
@@ -157,4 +158,28 @@ export async function getRutasMes(): Promise<RutaMes[]> {
   if (isDemo) return demo.demoRutasMes;
   const { data } = await publicClient().rpc("pasaporte_rutas_mes", { p_offset: 0 });
   return (data as RutaMes[]) ?? [];
+}
+
+// ---------------- Playlist de la 152 ----------------
+
+/** Temas con los votos de la semana (0 = actual, 1 = la anterior). El podio son los 3 primeros. */
+export async function getPlaylistSemana(weekOffset = 0): Promise<PlaylistTrack[]> {
+  "use cache";
+  cacheLife("seconds");
+  cacheTag("playlist");
+  if (isDemo) return weekOffset === 0 ? demo.demoPlaylist() : [];
+  const { data } = await publicClient().rpc("playlist_semana", { p_week_offset: weekOffset, p_limit: 40 });
+  return (data as PlaylistTrack[]) ?? [];
+}
+
+// ---------------- Tips de Viajeros ----------------
+
+/** Tips visibles, ordenados por calificación promedio del lugar. */
+export async function getRouteTips(): Promise<RouteTip[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("tips");
+  if (isDemo) return demo.demoTips();
+  const { data } = await publicClient().rpc("route_tips_publicos", { p_limit: 120 });
+  return (data as RouteTip[]) ?? [];
 }

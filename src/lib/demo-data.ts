@@ -1,5 +1,6 @@
 import type { Aliado, News, Poi, Post, Review, ReviewStats, Reward, RouteAlert } from "./types";
 import type { TriviaRankRow } from "./trivia";
+import type { PlaylistTrack, RouteTip } from "./playlist";
 import { CIUDAD, kmViaje, type InsigniaId, type KmMes, type MuroEntry, type RutaMes } from "./pasaporte";
 
 /** Datos de ejemplo para el "modo demo" (sin Supabase configurado). */
@@ -95,3 +96,37 @@ export const demoKmMes: Omit<KmMes, "mes"> = {
   checkins: demoRutasMes.reduce((s, r) => s + r.viajes, 0),
   viajeros: 41,
 };
+
+/** Playlist de la 152: temas de EJEMPLO. */
+export function demoPlaylist(): PlaylistTrack[] {
+  const now = Date.now();
+  const t = (id: number, titulo: string, artista: string, votos: number, h: number, display_name: string, kind: "local" | "viajero"): PlaylistTrack => ({
+    id, titulo, artista, spotify_track_id: null, created_at: new Date(now - h * 3_600_000).toISOString(), display_name, kind, votos,
+  });
+  return [
+    t(1, "Mil horas", "Los Abuelos de la Nada", 9, 30, "Caro de Neuquén", "viajero"),
+    t(2, "Ji ji ji", "Patricio Rey y sus Redonditos de Ricota", 7, 52, "Tomi", "local"),
+    t(3, "Costumbres argentinas", "Los Abuelos de la Nada", 5, 20, "Lucía M.", "viajero"),
+    t(4, "Rutas argentinas", "Los Gardelitos", 3, 6, "Nacho A.", "local"),
+    t(5, "Zamba de mi esperanza", "Soledad", 2, 3, "Familia Ríos", "viajero"),
+    t(6, "Seguir viviendo sin tu amor", "Luis Alberto Spinetta", 0, 1, "Sofi", "viajero"),
+  ];
+}
+
+/** Tips de Viajeros: recomendaciones de EJEMPLO. */
+export function demoTips(): RouteTip[] {
+  const now = Date.now();
+  const raw: Omit<RouteTip, "lugar_promedio" | "lugar_tips">[] = [
+    { id: 1, categoria: "comida", lugar: "Parrilla de la terminal", texto: "El vacío a la parrilla, una locura. Porciones enormes, pedí media.", estrellas: 5, created_at: "", display_name: "Diego", kind: "local", utiles: 6 },
+    { id: 2, categoria: "comida", lugar: "Parrilla de la terminal", texto: "Rápido y rico. Ideal si venís con chicos.", estrellas: 4, created_at: "", display_name: "Caro de Neuquén", kind: "viajero", utiles: 2 },
+    { id: 3, categoria: "banos", lugar: "Parador El Carancho", texto: "Baños limpios a cualquier hora, hay cambiador para bebés.", estrellas: 5, created_at: "", display_name: "Familia Ríos", kind: "viajero", utiles: 8 },
+    { id: 4, categoria: "almacen", lugar: "Panadería de la avenida", texto: "Las facturas de dulce de leche para el mate son lo más. Abre temprano.", estrellas: 5, created_at: "", display_name: "Lucía M.", kind: "viajero", utiles: 4 },
+    { id: 5, categoria: "descanso", lugar: "Plaza principal de Gral. Acha", texto: "Sombra, bancos y juegos para que los chicos estiren las piernas.", estrellas: 4, created_at: "", display_name: "Tomi", kind: "local", utiles: 1 },
+  ];
+  const tips = raw.map((t, i) => ({ ...t, created_at: new Date(now - (i + 1) * 5 * 3_600_000).toISOString() }));
+  const stats = (r: (typeof tips)[number]) => {
+    const same = tips.filter((x) => x.categoria === r.categoria && x.lugar === r.lugar);
+    return { lugar_promedio: Math.round((same.reduce((s, x) => s + x.estrellas, 0) / same.length) * 10) / 10, lugar_tips: same.length };
+  };
+  return tips.map((t) => ({ ...t, ...stats(t) })).sort((a, b) => b.lugar_promedio - a.lugar_promedio || b.lugar_tips - a.lugar_tips || b.utiles - a.utiles);
+}

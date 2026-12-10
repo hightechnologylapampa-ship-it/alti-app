@@ -8,6 +8,7 @@ import { serverClient } from "./supabase/server";
 import { isDemo } from "./supabase/env";
 import { SITE_URL } from "./config";
 import { CIUDAD, CLIMA_ACHA, esLluvia } from "./pasaporte";
+import { spotifyTrackId, TIP_CATEGORIA, TIP_MAX } from "./playlist";
 
 export type ActionState = { ok: boolean; message: string; data?: Record<string, string | number> } | null;
 
@@ -323,4 +324,63 @@ export async function pasaporteCheckin(_: ActionState, form: FormData): Promise<
     message: `¡Pasaporte sellado! Sumaste ${r.km.toLocaleString("es-AR")} km al contador de la comunidad.${extra}`,
     data: { km: r.km, points: r.points, nuevas: (r.nuevas ?? []).join(",") },
   };
+}
+
+// ---------------- Playlist de la 152 ----------------
+
+export async function addPlaylistTrack(_: ActionState, form: FormData): Promise<ActionState> {
+  if (isDemo) return DEMO;
+  const titulo = String(form.get("titulo") ?? "").trim().slice(0, 80);
+  const artista = String(form.get("artista") ?? "").trim().slice(0, 80);
+  const link = String(form.get("link") ?? "").trim();
+  if (!titulo || !artista) return { ok: false, message: "Completá el tema y el artista" };
+  const sid = link ? spotifyTrackId(link) : null;
+  if (link && !sid) return { ok: false, message: "El link tiene que ser de un tema de Spotify (o dejalo vacío)" };
+  const supabase = await serverClient();
+  const { data, error } = await supabase.rpc("playlist_add_track", { p_titulo: titulo, p_artista: artista, p_spotify_id: sid });
+  if (error) return fail(error);
+  updateTag("playlist");
+  const r = data as { nuevo: boolean; points: number };
+  return r.nuevo
+    ? { ok: true, message: `¡Tema sumado! +${r.points} pts. Va a sonar en el local y entra en la votación de la semana.` }
+    : { ok: true, message: "Ese tema ya estaba en la lista: le sumamos tu voto 🎵" };
+}
+
+export async function togglePlaylistVote(trackId: number): Promise<ActionState> {
+  if (isDemo) return DEMO;
+  const supabase = await serverClient();
+  const { data, error } = await supabase.rpc("playlist_toggle_vote", { p_track: trackId });
+  if (error) return fail(error);
+  updateTag("playlist");
+  return { ok: true, message: data ? "Votado" : "Voto quitado" };
+}
+
+// ---------------- Tips de Viajeros ----------------
+
+export async function createRouteTip(_: ActionState, form: FormData): Promise<ActionState> {
+  if (isDemo) return DEMO;
+  const categoria = String(form.get("categoria") ?? "");
+  const lugar = String(form.get("lugar") ?? "").trim().slice(0, 80);
+  const texto = String(form.get("texto") ?? "").trim();
+  const estrellas = Number(form.get("estrellas"));
+  if (!(categoria in TIP_CATEGORIA)) return { ok: false, message: "Elegí una categoría" };
+  if (lugar.length < 2) return { ok: false, message: "Contanos qué lugar es" };
+  if (texto.length < 3) return { ok: false, message: "Escribí un poco más" };
+  if (texto.length > TIP_MAX) return { ok: false, message: `Máximo ${TIP_MAX} caracteres` };
+  if (!(estrellas >= 1 && estrellas <= 5)) return { ok: false, message: "Calificá de 1 a 5 estrellas" };
+  const supabase = await serverClient();
+  const { data, error } = await supabase.rpc("route_tip_create", { p_categoria: categoria, p_lugar: lugar, p_texto: texto, p_estrellas: Math.round(estrellas) });
+  if (error) return fail(error);
+  updateTag("tips");
+  const pts = (data as { points: number }).points;
+  return { ok: true, message: `¡Gracias por el dato!${pts ? ` +${pts} pts.` : ""} Ya lo ven los que vienen en camino.` };
+}
+
+export async function toggleTipUtil(tipId: number): Promise<ActionState> {
+  if (isDemo) return DEMO;
+  const supabase = await serverClient();
+  const { data, error } = await supabase.rpc("route_tip_toggle_util", { p_tip: tipId });
+  if (error) return fail(error);
+  updateTag("tips");
+  return { ok: true, message: data ? "Marcado como útil" : "Listo" };
 }
