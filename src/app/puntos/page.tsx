@@ -11,6 +11,7 @@ import { PULSO_RANKS, pulsoRankFor } from "@/lib/pulso";
 import { Card, PageHeader, Pill, SectionTitle, Skeleton, shortDate } from "@/components/ui";
 import { RedeemButton } from "./redeem-button";
 import { ProfileForm } from "./profile-form";
+import { CuponSection } from "./cupon";
 import type { Profile, Reward } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Mis puntos" };
@@ -26,6 +27,11 @@ export default function PuntosPage() {
       <Suspense fallback={<Skeleton className="h-44" />}>
         <Account />
       </Suspense>
+      <Link href="/ranking" className="mt-3 flex items-center gap-3 rounded-2xl border border-points/40 bg-surface p-4 text-sm transition active:scale-[0.98]">
+        <Trophy className="size-6 shrink-0 text-points" />
+        <span className="flex-1"><span className="font-bold">Ranking de Alti Puntos</span><br /><span className="text-muted">Mirá en qué puesto estás esta semana.</span></span>
+        <span className="font-bold text-points">Ver →</span>
+      </Link>
 
       <SectionTitle title="Cómo sumar" />
       <Card className="divide-y divide-line p-0">
@@ -84,6 +90,7 @@ async function Account() {
   return (
     <>
       <PointsCard profile={profile} />
+      <CuponSection profile={profile} />
       <Link href="/canjear" className="mt-3 flex h-12 items-center justify-center gap-2 rounded-xl border border-brand/40 bg-brand/10 font-bold text-brand">
         <QrCode className="size-5" /> Sumar una compra
       </Link>

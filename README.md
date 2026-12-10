@@ -15,7 +15,7 @@ Sin variables de entorno la app corre en **modo demo** con datos de ejemplo: sir
 ## Conectar Supabase (plan gratuito)
 
 1. Crear proyecto en https://supabase.com (región São Paulo, la más cercana).
-2. **SQL Editor** → pegar y ejecutar `supabase/migrations/0001_init.sql`, luego `supabase/seed.sql` y luego `supabase/migrations/0002_comercios_aliados.sql` y luego `supabase/migrations/0003_pulso_de_la_ruta.sql`, `supabase/migrations/0004_login_google.sql` `supabase/migrations/0005_trivia_rutera.sql`, `supabase/migrations/0006_pasaporte_viajero.sql`, `supabase/migrations/0007_playlist_tips.sql` `supabase/migrations/0008_rincon_mate.sql` y `supabase/migrations/0009_estado_ruta.sql`.
+2. **SQL Editor** → pegar y ejecutar `supabase/migrations/0001_init.sql`, luego `supabase/seed.sql` y luego `supabase/migrations/0002_comercios_aliados.sql` y luego `supabase/migrations/0003_pulso_de_la_ruta.sql`, `supabase/migrations/0004_login_google.sql` `supabase/migrations/0005_trivia_rutera.sql`, `supabase/migrations/0006_pasaporte_viajero.sql`, `supabase/migrations/0007_playlist_tips.sql` `supabase/migrations/0008_rincon_mate.sql`, `supabase/migrations/0009_estado_ruta.sql`, `supabase/migrations/0010_ranking.sql` y `supabase/migrations/0012_cupones.sql`.
 3. **Authentication → URL Configuration**: Site URL = tu dominio; agregar `https://TU-DOMINIO/auth/callback` (y `http://localhost:3000/auth/callback`) en Redirect URLs.
    - **Login con Google** (opcional, recomendado): seguir [docs/LOGIN-GOOGLE.md](docs/LOGIN-GOOGLE.md). El botón aparece solo cuando el proveedor está activo.
 4. Copiar `.env.example` a `.env.local` y completar URL + anon key (Project Settings → API).
@@ -50,6 +50,14 @@ Sin `SPOTIFY_CLIENT_ID`/`SECRET` la página vuelve al formulario manual (tema + 
 3. Redeploy. Los usuarios que eligieron "Soy de la zona" en su perfil ven el botón **Activar avisos** en `/rincon`. En iPhone, primero tienen que instalar la app en la pantalla de inicio.
 
 Sin esas variables el botón no aparece y la Red de auxilio funciona igual (sin avisos).
+
+## Cupones de descuento con Alti Puntos
+
+Con 100+ puntos el cliente genera en **Mis puntos** (`/puntos`, atajo `/mi-cuenta`) un cupón del **10%** con QR, válido 24 horas.
+
+1. Ejecutar `supabase/migrations/0012_cupones.sql` en el SQL Editor.
+2. Variable en Vercel: `CUPONES_SECRET` = una cadena larga al azar (ej. `openssl rand -base64 32`). Firma los QR para que no se puedan inventar. Si falta, se usa `SUPABASE_SERVICE_ROLE_KEY`; sin ninguna de las dos los cupones no se muestran.
+3. En el local, alguien con rol `staff`/`admin` escanea el QR con la cámara del celular → abre `/api/cupones/validar?code=…` → ve cliente, vencimiento y puntos → **Confirmar canje**. Ahí se descuentan los 100 puntos y el cupón queda usado. Abrir el link no canjea nada por sí solo.
 
 ## Qué editar primero
 

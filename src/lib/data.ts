@@ -5,6 +5,7 @@ import { isDemo } from "./supabase/env";
 import * as demo from "./demo-data";
 import type { Aliado, News, Poi, Post, Review, ReviewStats, Reward, RouteAlert } from "./types";
 import type { TriviaRankRow } from "./trivia";
+import { RANKING_RPC, type RankingPeriodo, type RankingRow } from "./ranking";
 import type { PlaylistTrack, RouteTip } from "./playlist";
 import { mesActual, type KmMes, type MuroEntry, type RutaMes } from "./pasaporte";
 import type { Postal, Pregunta, VisitasMes } from "./rincon";
@@ -127,6 +128,16 @@ export async function getTriviaRanking(weekOffset = 0, limit = 5): Promise<Trivi
   if (isDemo) return weekOffset === 0 ? demo.demoTriviaRanking.slice(0, limit) : [];
   const { data } = await publicClient().rpc("trivia_ranking", { p_week_offset: weekOffset, p_limit: limit });
   return ((data as TriviaRankRow[]) ?? []).filter((r) => r.pos <= limit);
+}
+
+/** Ranking de Alti Puntos (público, sin la fila propia: esa sale de getMyRanking). */
+export async function getRanking(periodo: RankingPeriodo, limit = 10): Promise<RankingRow[]> {
+  "use cache";
+  cacheLife("seconds");
+  cacheTag("ranking");
+  if (isDemo) return (periodo === "semana" ? demo.demoRankingSemana : demo.demoRankingTotal).slice(0, limit);
+  const { data } = await publicClient().rpc(RANKING_RPC[periodo], { p_limit: limit });
+  return ((data as RankingRow[]) ?? []).filter((r) => r.pos <= limit);
 }
 
 // ---------------- Pasaporte de Viajero ----------------

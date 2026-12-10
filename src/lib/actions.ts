@@ -1,6 +1,6 @@
 "use server";
 
-import { updateTag } from "next/cache";
+import { refresh, updateTag } from "next/cache";
 import { headers } from "next/headers";
 import { after } from "next/server";
 import { redirect } from "next/navigation";
@@ -13,6 +13,7 @@ import { spotifyTrackId, TIP_CATEGORIA, TIP_MAX } from "./playlist";
 import { FOTO_MAX_BYTES, ORIGEN_MAX, PREGUNTA_MAX, RESPUESTA_MAX, SALUDO_MAX } from "./rincon";
 import { avisarLocales } from "./push";
 import { NOTE_MAX } from "./pulso";
+import { CUPON_COSTO, verificarToken } from "./cupones";
 
 export type ActionState = { ok: boolean; message: string; data?: Record<string, string | number> } | null;
 
@@ -502,4 +503,29 @@ export async function borrarSuscripcionPush(endpoint: string): Promise<ActionSta
   const { error } = await supabase.rpc("push_desuscribir", { p_endpoint: String(endpoint).slice(0, 1000) });
   if (error) return fail(error);
   return { ok: true, message: "Avisos desactivados en este celular." };
+}
+
+// ---------------- Cupones de descuento (100 pts = 10% off) ----------------
+
+/** Cliente: genera (o recupera) su cupón vigente. La página se vuelve a dibujar con el QR. */
+// eslint-disable-next-line @typescript-eslint/no-unused-vars
+export async function generarCupon(_: ActionState): Promise<ActionState> {
+  if (isDemo) return DEMO;
+  const supabase = await serverClient();
+  const { error } = await supabase.rpc("crear_cupon");
+  if (error) return fail(error);
+  refresh();
+  return { ok: true, message: "¡Listo! Mostrá este QR en el mostrador de Alti." };
+}
+
+/** Staff: canjea un cupón escaneado. `token` es "CODIGO.FIRMA" (viene del QR). */
+export async function canjearCupon(_: ActionState, form: FormData): Promise<ActionState> {
+  if (isDemo) return DEMO;
+  const code = verificarToken(String(form.get("token") ?? ""));
+  if (!code) return { ok: false, message: "QR inválido o adulterado" };
+  const supabase = await serverClient();
+  const { data, error } = await supabase.rpc("canjear_cupon", { p_code: code });
+  if (error) return fail(error);
+  refresh();
+  return { ok: true, message: `Cupón canjeado: aplicá ${data}% de descuento. Se descontaron ${CUPON_COSTO} puntos al cliente.` };
 }

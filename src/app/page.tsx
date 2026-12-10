@@ -18,6 +18,7 @@ import { PlaylistBanner } from "@/components/playlist-banner";
 import { KmComunidad } from "@/components/km-comunidad";
 import { RutaBanner } from "@/components/ruta-banner";
 import { RinconContador } from "@/components/rincon-contador";
+import { RankingWidget } from "@/components/ranking-widget";
 
 
 /**
@@ -73,6 +74,9 @@ export default function Home() {
       </Suspense>
       <Suspense fallback={<Skeleton className="mt-3 h-[84px]" />}>
         <RinconContador className="mt-3" />
+      </Suspense>
+      <Suspense fallback={<Skeleton className="mt-3 h-[140px]" />}>
+        <RankingWidget className="mt-3" />
       </Suspense>
       <TriviaBanner className="mt-3" />
       <PlaylistBanner className="mt-3" />
