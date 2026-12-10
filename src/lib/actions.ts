@@ -248,3 +248,39 @@ export async function staffCreateNews(_: ActionState, form: FormData): Promise<A
   updateTag("news");
   return { ok: true, message: "Novedad publicada" };
 }
+
+// ---------------- Trivia Rutera ----------------
+
+export type TriviaFinishResult = {
+  ok: boolean;
+  message?: string;
+  score?: number;
+  correct?: number;
+  answered?: number;
+  points?: number;
+  daily_left?: number;
+  pos?: number | null;
+  best?: number | null;
+};
+
+/** Abre una partida en la base (sólo con sesión). Devuelve null si no hay sesión o en modo demo. */
+export async function startTrivia(): Promise<{ id: string | null; message?: string }> {
+  if (isDemo) return { id: null };
+  const supabase = await serverClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { id: null };
+  const { data, error } = await supabase.rpc("trivia_start");
+  if (error) return { id: null, message: error.message };
+  return { id: data as string };
+}
+
+/** Cierra la partida: la base recalcula el puntaje, suma Alti Puntos y devuelve tu puesto. */
+export async function finishTrivia(gameId: string, answers: { q: string; ok: boolean; ms: number }[]): Promise<TriviaFinishResult> {
+  if (isDemo) return { ok: false, message: "Modo demo: conectá Supabase para guardar puntajes." };
+  const clean = answers.slice(0, 30).map((a) => ({ q: String(a.q).slice(0, 10), ok: !!a.ok, ms: Math.round(Number(a.ms) || 0) }));
+  const supabase = await serverClient();
+  const { data, error } = await supabase.rpc("trivia_finish", { p_game: gameId, p_answers: clean });
+  if (error) return { ok: false, message: error.message };
+  updateTag("trivia");
+  return { ok: true, ...(data as Omit<TriviaFinishResult, "ok">) };
+}

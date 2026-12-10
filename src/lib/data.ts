@@ -4,6 +4,7 @@ import { publicClient } from "./supabase/public";
 import { isDemo } from "./supabase/env";
 import * as demo from "./demo-data";
 import type { Aliado, News, Poi, Post, Review, ReviewStats, Reward, RouteAlert } from "./types";
+import type { TriviaRankRow } from "./trivia";
 
 /**
  * Capa de datos PÚBLICOS. Todo se cachea en el servidor ("use cache") con
@@ -112,4 +113,14 @@ export async function getRouteAlerts(): Promise<RouteAlert[]> {
     .order("created_at", { ascending: false })
     .limit(30);
   return (data as unknown as RouteAlert[]) ?? [];
+}
+
+/** Trivia Rutera: podio de la semana (0 = actual, 1 = la anterior). */
+export async function getTriviaRanking(weekOffset = 0, limit = 5): Promise<TriviaRankRow[]> {
+  "use cache";
+  cacheLife("seconds");
+  cacheTag("trivia");
+  if (isDemo) return weekOffset === 0 ? demo.demoTriviaRanking.slice(0, limit) : [];
+  const { data } = await publicClient().rpc("trivia_ranking", { p_week_offset: weekOffset, p_limit: limit });
+  return ((data as TriviaRankRow[]) ?? []).filter((r) => r.pos <= limit);
 }

@@ -13,6 +13,7 @@ import { BrandsStrip } from "@/components/brands-strip";
 import { StoreInfo } from "@/components/store-info";
 import { InstallPrompt } from "@/components/install-prompt";
 import { TodayWeather } from "@/components/today-weather";
+import { TriviaBanner } from "@/components/trivia-banner";
 
 
 /**
@@ -56,6 +57,8 @@ export default function Home() {
         <QuickAction href={links.whatsapp} external icon={<MessageCircle className="size-5" />} title="Consultar" desc="Por WhatsApp" tone="ok" />
         <QuickAction href="/aliados" icon={<Store className="size-5" />} title="Aliados" desc="Comercios de la ruta" tone="brand" />
       </section>
+
+      <TriviaBanner className="mt-3" />
 
       <Link href="/conocenos" className="relative mt-3 flex h-28 items-end overflow-hidden rounded-2xl border border-line">
         {/* eslint-disable-next-line @next/next/no-img-element */}
