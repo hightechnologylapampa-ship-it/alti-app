@@ -1,4 +1,5 @@
 import type { Aliado, News, Poi, Post, Review, ReviewStats, Reward, RouteAlert } from "./types";
+import type { TriviaRankRow } from "./trivia";
 
 /** Datos de ejemplo para el "modo demo" (sin Supabase configurado). */
 export const demoNews: News[] = [
@@ -51,3 +52,11 @@ export function demoRouteAlerts(): RouteAlert[] {
     { id: 3, kind: "fila", tramo: "Gral. Acha · Estaciones de servicio", note: "Unos 15 min de espera", confirmations: 0, denials: 0, created_at: at(-8), expires_at: at(112), author: { display_name: "Sofi", kind: "viajero", pulso_validados: 0 } },
   ];
 }
+
+export const demoTriviaRanking: TriviaRankRow[] = [
+  { pos: 1, display_name: "Lucía M.", kind: "viajero", best_score: 2140, games: 6, is_me: false },
+  { pos: 2, display_name: "Tomi", kind: "local", best_score: 1985, games: 9, is_me: false },
+  { pos: 3, display_name: "Familia Ríos", kind: "viajero", best_score: 1720, games: 3, is_me: false },
+  { pos: 4, display_name: "Caro de Neuquén", kind: "viajero", best_score: 1410, games: 2, is_me: false },
+  { pos: 5, display_name: "Nacho A.", kind: "local", best_score: 1295, games: 4, is_me: false },
+];

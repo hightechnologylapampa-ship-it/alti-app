@@ -9,6 +9,7 @@ import { Card, DemoNotice, PageHeader, Pill, Skeleton, shortDate } from "@/compo
 import { PostComposer } from "./post-composer";
 import { LikeButton } from "./like-button";
 import { PulsoDeLaRuta } from "./pulso";
+import { TriviaBanner } from "@/components/trivia-banner";
 
 export const metadata: Metadata = { title: "Bitácora de ruta" };
 
@@ -28,6 +29,7 @@ export default function ComunidadPage() {
       <Suspense fallback={<Skeleton className="mb-6 h-96" />}>
         <PulsoDeLaRuta />
       </Suspense>
+      <TriviaBanner className="mb-6" />
       <h2 className="mb-3 text-base font-bold">Conversación de la ruta</h2>
       <Suspense fallback={<Skeleton className="h-24" />}>
         <Composer />
