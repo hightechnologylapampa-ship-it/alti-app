@@ -72,10 +72,22 @@ export interface Profile {
   role: "user" | "staff" | "admin";
   points: number;
   lifetime_points: number;
+  pulso_validados: number;
 }
 export interface LedgerEntry {
   id: number;
   delta: number;
   reason: string;
   created_at: string;
+}
+export interface RouteAlert {
+  id: number;
+  kind: import("./pulso").RouteAlertKind;
+  tramo: string;
+  note: string | null;
+  confirmations: number;
+  denials: number;
+  created_at: string;
+  expires_at: string;
+  author: { display_name: string; kind: "local" | "viajero"; pulso_validados: number } | null;
 }

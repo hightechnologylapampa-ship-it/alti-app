@@ -3,7 +3,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { publicClient } from "./supabase/public";
 import { isDemo } from "./supabase/env";
 import * as demo from "./demo-data";
-import type { Aliado, News, Poi, Post, Review, ReviewStats, Reward } from "./types";
+import type { Aliado, News, Poi, Post, Review, ReviewStats, Reward, RouteAlert } from "./types";
 
 /**
  * Capa de datos PÚBLICOS. Todo se cachea en el servidor ("use cache") con
@@ -96,4 +96,20 @@ export async function getAliados(): Promise<Aliado[]> {
     .order("destacado_mapa", { ascending: false })
     .order("orden");
   return (data as Aliado[]) ?? [];
+}
+
+/** Pulso de la Ruta: sólo alertas vigentes, las más confirmadas primero. */
+export async function getRouteAlerts(): Promise<RouteAlert[]> {
+  "use cache";
+  cacheLife("seconds");
+  cacheTag("pulso");
+  if (isDemo) return demo.demoRouteAlerts();
+  const { data } = await publicClient()
+    .from("route_alerts")
+    .select("id,kind,tramo,note,confirmations,denials,created_at,expires_at,author:profiles(display_name,kind,pulso_validados)")
+    .gt("expires_at", new Date().toISOString())
+    .order("confirmations", { ascending: false })
+    .order("created_at", { ascending: false })
+    .limit(30);
+  return (data as unknown as RouteAlert[]) ?? [];
 }

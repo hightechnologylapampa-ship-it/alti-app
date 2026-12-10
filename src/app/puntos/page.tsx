@@ -6,6 +6,7 @@ import { getRewards } from "@/lib/data";
 import { getCurrentProfile, getMyLedger, getMyRedemptions } from "@/lib/auth";
 import { signOut } from "@/lib/actions";
 import { LEVELS, POINT_RULES, levelFor } from "@/lib/gamification";
+import { PULSO_RANKS, pulsoRankFor } from "@/lib/pulso";
 import { Card, PageHeader, Pill, SectionTitle, Skeleton, shortDate } from "@/components/ui";
 import { RedeemButton } from "./redeem-button";
 import { ProfileForm } from "./profile-form";
@@ -14,7 +15,7 @@ import type { Profile, Reward } from "@/lib/types";
 export const metadata: Metadata = { title: "Mis puntos" };
 
 const REASON: Record<string, string> = {
-  registro: "Bienvenida", compra: "Compra verificada", resena: "Reseña", comunidad: "Bitácora", canje: "Canje", ajuste: "Ajuste",
+  registro: "Bienvenida", compra: "Compra verificada", resena: "Reseña", comunidad: "Bitácora", pulso: "Pulso de la Ruta", canje: "Canje", ajuste: "Ajuste",
 };
 
 export default function PuntosPage() {
@@ -42,6 +43,17 @@ export default function PuntosPage() {
             <p className="text-[11px] text-muted">Nivel {i + 1} · {l.min} pts</p>
             <p className="font-bold">{l.name}</p>
             <p className="mt-1 text-xs text-muted">{l.perk}</p>
+          </li>
+        ))}
+      </ol>
+
+      <SectionTitle title="Rangos del Pulso de la Ruta" href="/comunidad" cta="Ir al Pulso" />
+      <p className="-mt-1 mb-3 text-xs text-muted">Suben con tus alertas confirmadas por otros viajeros.</p>
+      <ol className="grid grid-cols-2 gap-2">
+        {PULSO_RANKS.map((r) => (
+          <li key={r.name} className="rounded-2xl border border-line bg-surface/90 p-3">
+            <p className="text-[11px] text-muted">{r.min === 0 ? "Al empezar" : `${r.min} alertas validadas`}</p>
+            <p className="font-bold">{r.name}</p>
           </li>
         ))}
       </ol>
@@ -147,6 +159,9 @@ function PointsCard({ profile }: { profile: Profile }) {
       <div className="mt-2 h-2 overflow-hidden rounded-full bg-line">
         <div className="h-full rounded-full bg-brand" style={{ width: `${Math.round(progress * 100)}%` }} />
       </div>
+      <p className="mt-3 text-xs text-muted">
+        Pulso de la Ruta: <span className="font-bold text-ink">{pulsoRankFor(profile.pulso_validados ?? 0).current.name}</span>
+      </p>
     </div>
   );
 }

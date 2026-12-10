@@ -1,0 +1,102 @@
+"use client";
+
+import { useActionState, useState } from "react";
+import Link from "next/link";
+import { X } from "lucide-react";
+import { reportRouteAlert, type ActionState } from "@/lib/actions";
+import { ALERT_GROUPS, ALERT_KIND, TRAMOS, type RouteAlertKind } from "@/lib/pulso";
+import { FormMessage, SubmitButton } from "@/components/form-bits";
+
+const LAST_TRAMO = "alti:pulso:tramo";
+
+export function PulsoReporter({ loggedIn }: { loggedIn: boolean }) {
+  const [kind, setKind] = useState<RouteAlertKind | null>(null);
+  const [tramo, setTramo] = useState<string>(TRAMOS[0]);
+  const [state, action] = useActionState<ActionState, FormData>(async (prev, fd) => {
+    const r = await reportRouteAlert(prev, fd);
+    if (r?.ok) setKind(null);
+    return r;
+  }, null);
+
+  const pickKind = (k: RouteAlertKind | null) => {
+    // Recordamos el último tramo usado: así reportar es casi siempre un solo toque + "Avisar".
+    if (k && !kind) setTramo(localStorage.getItem(LAST_TRAMO) ?? TRAMOS[0]);
+    setKind(k);
+  };
+
+  const pickTramo = (t: string) => {
+    setTramo(t);
+    localStorage.setItem(LAST_TRAMO, t);
+  };
+
+  return (
+    <div>
+      {ALERT_GROUPS.map((g) => (
+        <div key={g.title} className="mb-3 last:mb-0">
+          <p className="mb-1.5 text-[11px] font-bold tracking-wide text-muted uppercase">{g.title}</p>
+          <div className="grid grid-cols-4 gap-2">
+            {g.kinds.map((k) => {
+              const active = kind === k.kind;
+              const cls = `flex min-h-[72px] flex-col items-center justify-center gap-1 rounded-2xl border px-1 py-2 text-center text-[11px] leading-tight font-bold transition active:scale-95 ${
+                active ? "border-mango bg-mango text-black" : "border-line bg-surface-2 text-ink hover:border-mango/60"
+              }`;
+              const inner = (
+                <>
+                  <span className="text-2xl leading-none" aria-hidden>{k.emoji}</span>
+                  {k.label}
+                </>
+              );
+              return loggedIn ? (
+                <button key={k.kind} type="button" aria-pressed={active} onClick={() => pickKind(active ? null : k.kind)} className={cls}>
+                  {inner}
+                </button>
+              ) : (
+                <Link key={k.kind} href="/ingresar?next=/comunidad" className={cls}>
+                  {inner}
+                </Link>
+              );
+            })}
+          </div>
+        </div>
+      ))}
+
+      {kind && (
+        <form action={action} className="mt-3 space-y-3 rounded-2xl border border-mango/50 bg-black/50 p-3">
+          <input type="hidden" name="kind" value={kind} />
+          <input type="hidden" name="tramo" value={tramo} />
+          <div className="flex items-center justify-between">
+            <p className="text-sm font-bold">
+              {ALERT_KIND[kind].emoji} {ALERT_KIND[kind].label} · ¿dónde?
+            </p>
+            <button type="button" onClick={() => setKind(null)} aria-label="Cancelar" className="p-1 text-muted">
+              <X className="size-4" />
+            </button>
+          </div>
+          <div className="flex flex-wrap gap-1.5">
+            {TRAMOS.map((t) => (
+              <button
+                key={t}
+                type="button"
+                onClick={() => pickTramo(t)}
+                aria-pressed={tramo === t}
+                className={`rounded-full border px-3 py-1.5 text-xs ${
+                  tramo === t ? "border-mango bg-mango/15 font-bold text-mango" : "border-line text-muted"
+                }`}
+              >
+                {t}
+              </button>
+            ))}
+          </div>
+          <input
+            name="note"
+            maxLength={80}
+            placeholder="Detalle opcional (ej: km 12, mano a Acha)"
+            className="h-11 w-full rounded-xl border border-line bg-surface-2 px-3 text-base outline-none placeholder:text-muted/70 focus:border-mango"
+          />
+          <SubmitButton className="h-11">Avisar a la ruta</SubmitButton>
+        </form>
+      )}
+      <FormMessage state={state} />
+    </div>
+  );
+}
