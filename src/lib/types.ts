@@ -73,6 +73,8 @@ export interface Profile {
   points: number;
   lifetime_points: number;
   pulso_validados: number;
+  /** Vecino de General Acha (0008_rincon_mate.sql). */
+  is_local?: boolean;
 }
 export interface LedgerEntry {
   id: number;

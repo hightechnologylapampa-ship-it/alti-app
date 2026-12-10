@@ -15,7 +15,7 @@ Sin variables de entorno la app corre en **modo demo** con datos de ejemplo: sir
 ## Conectar Supabase (plan gratuito)
 
 1. Crear proyecto en https://supabase.com (región São Paulo, la más cercana).
-2. **SQL Editor** → pegar y ejecutar `supabase/migrations/0001_init.sql`, luego `supabase/seed.sql` y luego `supabase/migrations/0002_comercios_aliados.sql` y luego `supabase/migrations/0003_pulso_de_la_ruta.sql`, `supabase/migrations/0004_login_google.sql` `supabase/migrations/0005_trivia_rutera.sql` y `supabase/migrations/0006_pasaporte_viajero.sql`.
+2. **SQL Editor** → pegar y ejecutar `supabase/migrations/0001_init.sql`, luego `supabase/seed.sql` y luego `supabase/migrations/0002_comercios_aliados.sql` y luego `supabase/migrations/0003_pulso_de_la_ruta.sql`, `supabase/migrations/0004_login_google.sql` `supabase/migrations/0005_trivia_rutera.sql`, `supabase/migrations/0006_pasaporte_viajero.sql`, `supabase/migrations/0007_playlist_tips.sql` y `supabase/migrations/0008_rincon_mate.sql`.
 3. **Authentication → URL Configuration**: Site URL = tu dominio; agregar `https://TU-DOMINIO/auth/callback` (y `http://localhost:3000/auth/callback`) en Redirect URLs.
    - **Login con Google** (opcional, recomendado): seguir [docs/LOGIN-GOOGLE.md](docs/LOGIN-GOOGLE.md). El botón aparece solo cuando el proveedor está activo.
 4. Copiar `.env.example` a `.env.local` y completar URL + anon key (Project Settings → API).
@@ -41,6 +41,16 @@ Los viajeros buscan temas desde `/playlist` y se suman directo a la playlist de 
 
 Sin `SPOTIFY_CLIENT_ID`/`SECRET` la página vuelve al formulario manual (tema + artista).
 
+## Rincón del Mate: avisos a los vecinos de Acha (opcional)
+
+`/rincon` funciona sin nada más. Para que los locales reciban una **notificación push** cuando un viajero lanza una consulta urgente:
+
+1. Generar las claves: `npx web-push generate-vapid-keys`.
+2. Variables en Vercel: `NEXT_PUBLIC_VAPID_PUBLIC_KEY` (Public Key), `VAPID_PRIVATE_KEY` (Private Key), `VAPID_SUBJECT` (`mailto:tu-email`) y `SUPABASE_SERVICE_ROLE_KEY` (Supabase → Project Settings → API → service_role; **nunca** con `NEXT_PUBLIC_`).
+3. Redeploy. Los usuarios que eligieron "Soy de la zona" en su perfil ven el botón **Activar avisos** en `/rincon`. En iPhone, primero tienen que instalar la app en la pantalla de inicio.
+
+Sin esas variables el botón no aparece y la Red de auxilio funciona igual (sin avisos).
+
 ## Qué editar primero
 
 | Qué | Dónde |
@@ -53,6 +63,7 @@ Sin `SPOTIFY_CLIENT_ID`/`SECRET` la página vuelve al formulario manual (tema + 
 | Pulso de la Ruta: tipos de alerta, tramos, rangos | `src/lib/pulso.ts` (textos) + `supabase/migrations/0003_pulso_de_la_ruta.sql` (vencimientos y puntos) |
 | Trivia Rutera: preguntas y reglas de puntaje | `src/lib/trivia.ts` (preguntas, se editan acá) + `supabase/migrations/0005_trivia_rutera.sql` (puntaje, ranking semanal y Alti Puntos) |
 | Pasaporte de Viajero: ciudades, insignias y km | `src/lib/pasaporte.ts` (ciudades e insignias) + `supabase/migrations/0006_pasaporte_viajero.sql` (check-in, insignias, contador del mes, muro) |
+| Rincón del Mate: libro de visitas, red de auxilio, moderación | `src/lib/rincon.ts` (textos y límites) + `supabase/migrations/0008_rincon_mate.sql` (puntos, reglas; para ocultar algo: `visible = false` en `visitas`, `auxilio_preguntas` o `auxilio_respuestas`) |
 | Reseñas de Google (carga manual) | `src/data/googleReviews.ts` |
 | Reseñas de Google (automático) | Variables `NEXT_PUBLIC_GOOGLE_PLACE_ID` y `GOOGLE_PLACES_API_KEY` en Vercel |
 | Colores y tipografía del Brandbook | `src/app/globals.css` y `src/app/layout.tsx` |

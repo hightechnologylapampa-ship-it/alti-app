@@ -2,12 +2,13 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Home, MapPin, MessagesSquare, Star, Trophy } from "lucide-react";
+import { Coffee, Home, MapPin, MessagesSquare, Star, Trophy } from "lucide-react";
 
 const items = [
   { href: "/", label: "Inicio", icon: Home },
   { href: "/mapa", label: "Mapa", icon: MapPin },
   { href: "/comunidad", label: "Bitácora", icon: MessagesSquare },
+  { href: "/rincon", label: "Rincón", icon: Coffee },
   { href: "/resenas", label: "Reseñas", icon: Star },
   { href: "/puntos", label: "Puntos", icon: Trophy },
 ] as const;
@@ -19,7 +20,7 @@ export function BottomNav() {
       aria-label="Navegación principal"
       className="pb-safe fixed inset-x-0 bottom-0 z-[1000] border-t border-black bg-zeus/95 backdrop-blur-xl"
     >
-      <ul className="mx-auto grid max-w-md grid-cols-5">
+      <ul className="mx-auto grid max-w-md grid-cols-6">
         {items.map(({ href, label, icon: Icon }) => {
           const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
           return (
@@ -27,7 +28,7 @@ export function BottomNav() {
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex flex-col items-center gap-1 pt-2.5 pb-1 text-[11px] font-medium transition-colors ${
+                className={`flex flex-col items-center gap-1 pt-2.5 pb-1 text-[10.5px] font-medium transition-colors ${
                   active ? "text-brand" : "text-muted hover:text-ink"
                 }`}
               >

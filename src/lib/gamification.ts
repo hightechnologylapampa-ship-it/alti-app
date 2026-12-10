@@ -6,6 +6,8 @@ export const POINT_RULES = [
   { action: "Publicar en la Bitácora", points: "+5 (3 por día)" },
   { action: "Alerta del Pulso confirmada por otro viajero", points: "+10 (hasta 3 por alerta)" },
   { action: "Sellar el Pasaporte de Viajero", points: "+10 (1 por día)" },
+  { action: "Postal en el Libro de visitas", points: "+10 (1 por día)" },
+  { action: "Local que responde en la Red de auxilio", points: "+5 por pregunta (6 por día)" },
   { action: "Partida de Trivia Rutera", points: "+1 c/ 100 pts (hasta 15, 3 por día)" },
 ] as const;
 

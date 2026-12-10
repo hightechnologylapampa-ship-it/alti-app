@@ -2,6 +2,7 @@ import type { Aliado, News, Poi, Post, Review, ReviewStats, Reward, RouteAlert }
 import type { TriviaRankRow } from "./trivia";
 import type { PlaylistTrack, RouteTip } from "./playlist";
 import { CIUDAD, kmViaje, type InsigniaId, type KmMes, type MuroEntry, type RutaMes } from "./pasaporte";
+import type { Postal, Pregunta } from "./rincon";
 
 /** Datos de ejemplo para el "modo demo" (sin Supabase configurado). */
 export const demoNews: News[] = [
@@ -129,4 +130,47 @@ export function demoTips(): RouteTip[] {
     return { lugar_promedio: Math.round((same.reduce((s, x) => s + x.estrellas, 0) / same.length) * 10) / 10, lugar_tips: same.length };
   };
   return tips.map((t) => ({ ...t, ...stats(t) })).sort((a, b) => b.lugar_promedio - a.lugar_promedio || b.lugar_tips - a.lugar_tips || b.utiles - a.utiles);
+}
+
+// ---------------- Rincón del Mate ----------------
+
+export function demoPostales(): Postal[] {
+  const now = Date.now();
+  const p = (id: number, foto: string, saludo: string, origen: string | null, min: number, display_name: string, kind: "local" | "viajero" = "viajero"): Postal => ({
+    id, foto_url: `/conocenos/${foto}-600.webp`, saludo, origen, created_at: new Date(now - min * 60_000).toISOString(), display_name, kind,
+  });
+  return [
+    p(6, "fachada", "Parada obligada camino a Bariloche. ¡Mate, cargador nuevo y a seguir! 🧉", "Rosario", 25, "Familia Ríos"),
+    p(5, "jbl-boombox", "Nos llevamos el parlante para el camping. Gracias por la buena onda, chicos.", "La Plata", 140, "Lucía M."),
+    p(4, "interior-isotipo", "Tercera vez que paro acá en el año. Ya es tradición.", "Neuquén", 600, "Caro de Neuquén"),
+    p(3, "probattery", "Me salvaron con un cable a las 11 de la noche 🙌", "Mar del Plata", 1500, "Nacho A."),
+    p(2, "jbl-go", "Saludos desde la 152. Volvemos en marzo.", null, 3000, "Tomi y Juli"),
+    p(1, "soul-accesorios", "Bienvenidos a General Acha, ruteros. ¡Buen viaje!", "General Acha", 5000, "Diego", "local"),
+  ];
+}
+
+export function demoAuxilio(): Pregunta[] {
+  const now = Date.now();
+  const t = (min: number) => new Date(now - min * 60_000).toISOString();
+  return [
+    {
+      id: 3, texto: "¿Hay gomero abierto el domingo a la tarde en Acha? Pinché una cubierta entrando.", urgente: true, resuelta: false,
+      created_at: t(8), author_id: "demo-3", display_name: "Martín", kind: "viajero", is_local: false, respuestas: [],
+    },
+    {
+      id: 2, texto: "¿Alguien tiene cable USB-C a Lightning? Se me rompió el mío y el iPhone está en 5%.", urgente: false, resuelta: false,
+      created_at: t(55), author_id: "demo-2", display_name: "Sofi", kind: "viajero", is_local: false,
+      respuestas: [
+        { id: 21, texto: "En Alti tienen, al lado de la Axion. Y mientras tanto te prestan el cargador.", created_at: t(48), author_id: "demo-l1", display_name: "Diego", is_local: true },
+      ],
+    },
+    {
+      id: 1, texto: "¿Farmacia de turno esta noche en General Acha?", urgente: false, resuelta: true,
+      created_at: t(1500), author_id: "demo-1", display_name: "Familia Ríos", kind: "viajero", is_local: false,
+      respuestas: [
+        { id: 11, texto: "Hoy está la de la avenida, a 5 cuadras de la estación.", created_at: t(1490), author_id: "demo-l2", display_name: "Tomi", is_local: true },
+        { id: 12, texto: "¡Gracias! Ya la encontramos.", created_at: t(1470), author_id: "demo-1", display_name: "Familia Ríos", is_local: false },
+      ],
+    },
+  ];
 }

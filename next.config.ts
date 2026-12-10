@@ -6,6 +6,8 @@ const nextConfig: NextConfig = {
   experimental: {
     // Si se corta la señal en ruta, navegaciones y acciones quedan en espera y se reintentan solas.
     useOffline: true,
+    // Fotos del Libro de visitas: se achican en el celular (~300 KB), margen por si no se puede.
+    serverActions: { bodySizeLimit: "3mb" },
   },
   turbopack: {
     rules: {

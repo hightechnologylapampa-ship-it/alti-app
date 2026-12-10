@@ -11,6 +11,7 @@ import { LikeButton } from "./like-button";
 import { PulsoDeLaRuta } from "./pulso";
 import { TriviaBanner } from "@/components/trivia-banner";
 import { PlaylistBanner } from "@/components/playlist-banner";
+import { RinconContador } from "@/components/rincon-contador";
 
 export const metadata: Metadata = { title: "Bitácora de ruta" };
 
@@ -31,7 +32,10 @@ export default function ComunidadPage() {
         <PulsoDeLaRuta />
       </Suspense>
       <TriviaBanner className="mb-3" />
-      <PlaylistBanner className="mb-6" />
+      <PlaylistBanner className="mb-3" />
+      <Suspense fallback={<Skeleton className="mb-6 h-[84px]" />}>
+        <RinconContador className="mb-6" />
+      </Suspense>
       <h2 className="mb-3 text-base font-bold">Conversación de la ruta</h2>
       <Suspense fallback={<Skeleton className="h-24" />}>
         <Composer />

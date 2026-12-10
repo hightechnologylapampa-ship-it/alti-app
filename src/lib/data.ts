@@ -7,6 +7,7 @@ import type { Aliado, News, Poi, Post, Review, ReviewStats, Reward, RouteAlert }
 import type { TriviaRankRow } from "./trivia";
 import type { PlaylistTrack, RouteTip } from "./playlist";
 import { mesActual, type KmMes, type MuroEntry, type RutaMes } from "./pasaporte";
+import type { Postal, Pregunta, VisitasMes } from "./rincon";
 
 /**
  * Capa de datos PÚBLICOS. Todo se cachea en el servidor ("use cache") con
@@ -182,4 +183,40 @@ export async function getRouteTips(): Promise<RouteTip[]> {
   if (isDemo) return demo.demoTips();
   const { data } = await publicClient().rpc("route_tips_publicos", { p_limit: 120 });
   return (data as RouteTip[]) ?? [];
+}
+
+// ---------------- Rincón del Mate ----------------
+
+/** Libro de visitas: postales visibles, de la más nueva a la más vieja. */
+export async function getPostales(limit = 40): Promise<Postal[]> {
+  "use cache";
+  cacheLife("seconds");
+  cacheTag("rincon");
+  if (isDemo) return demo.demoPostales().slice(0, limit);
+  const { data } = await publicClient().rpc("rincon_postales", { p_limit: limit });
+  return (data as Postal[]) ?? [];
+}
+
+/** Contador del Inicio: postales del mes en curso. */
+export async function getVisitasMes(): Promise<VisitasMes> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("rincon");
+  if (isDemo) {
+    const p = demo.demoPostales();
+    return { mes: mesActual(), visitas: 37, viajeros: 31, fotos: p.slice(0, 3).map((x) => x.foto_url) };
+  }
+  const { data } = await publicClient().rpc("rincon_visitas_mes");
+  const row = (data as Omit<VisitasMes, "mes">[] | null)?.[0];
+  return { mes: mesActual(), visitas: row?.visitas ?? 0, viajeros: row?.viajeros ?? 0, fotos: row?.fotos ?? [] };
+}
+
+/** Red de auxilio: activas (false) o archivo (true), con sus respuestas. */
+export async function getAuxilio(archivo = false): Promise<Pregunta[]> {
+  "use cache";
+  cacheLife("seconds");
+  cacheTag("auxilio");
+  if (isDemo) return demo.demoAuxilio().filter((q) => q.resuelta === archivo);
+  const { data } = await publicClient().rpc("auxilio_listado", { p_archivo: archivo, p_limit: archivo ? 20 : 40 });
+  return (data as Pregunta[]) ?? [];
 }
