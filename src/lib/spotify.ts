@@ -105,13 +105,39 @@ const toResult = (t: RawTrack): SpotifyTrackResult => {
   };
 };
 
+/** Error de la Web API con el estado HTTP y el motivo que da Spotify (ej. falta de Premium, cuota agotada). */
+export class SpotifyApiError extends Error {
+  constructor(
+    public status: number,
+    public detail: string,
+    public retryAfter: number,
+  ) {
+    super(`Spotify ${status}: ${detail}`);
+  }
+}
+
+/** Si Spotify rechaza la búsqueda (403 sin Premium, 429 por cuota), dejamos de pegarle un rato. */
+let searchBlockedUntil = 0;
+
 export async function searchTracks(q: string): Promise<SpotifyTrackResult[]> {
+  if (searchBlockedUntil > Date.now()) throw new SpotifyApiError(503, "búsqueda pausada tras un rechazo reciente de Spotify", 0);
   const token = await getAppToken();
   const url = new URL("https://api.spotify.com/v1/search");
   url.search = new URLSearchParams({ q, type: "track", limit: "10", market: "AR" }).toString();
   const res = await fetch(url, { headers: { Authorization: `Bearer ${token}` }, cache: "no-store" });
   if (res.status === 401) appToken = null;
-  if (!res.ok) throw new Error(`Spotify search ${res.status}`);
+  if (!res.ok) {
+    const text = await res.text().catch(() => "");
+    let detail = text.slice(0, 300);
+    try {
+      const j = JSON.parse(text) as { error?: { message?: string; reason?: string }; message?: string; reason?: string };
+      detail = [j.error?.message ?? j.message, j.error?.reason ?? j.reason].filter(Boolean).join(" · ") || detail;
+    } catch {}
+    const retryAfter = Number(res.headers.get("retry-after")) || 0;
+    if (res.status === 403) searchBlockedUntil = Date.now() + 10 * 60_000;
+    if (res.status === 429) searchBlockedUntil = Date.now() + Math.min(Math.max(retryAfter, 30), 3600) * 1000;
+    throw new SpotifyApiError(res.status, detail || res.statusText, retryAfter);
+  }
   const json = (await res.json()) as { tracks?: { items: (RawTrack | null)[] } };
   return (json.tracks?.items ?? []).filter((t): t is RawTrack => !!t?.id).map(toResult);
 }

@@ -6,6 +6,7 @@ import { Check, Loader2, Plus, Search } from "lucide-react";
 import { FormMessage, inputCls } from "@/components/form-bits";
 import type { ActionState } from "@/lib/actions";
 import type { SpotifyTrackResult } from "@/lib/spotify";
+import { TrackForm } from "./track-form";
 
 /** Buscador en vivo de Spotify: tocás un tema y se suma a la playlist de la 152 + a la votación. */
 export function TrackSearch({ restantes: inicial }: { restantes: number }) {
@@ -18,6 +19,8 @@ export function TrackSearch({ restantes: inicial }: { restantes: number }) {
   const [sumados, setSumados] = useState<Set<string>>(new Set());
   const [restantes, setRestantes] = useState(inicial);
   const [msg, setMsg] = useState<ActionState>(null);
+  const [manual, setManual] = useState(false);
+  const [aviso, setAviso] = useState("");
   const ctrl = useRef<AbortController | null>(null);
 
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -45,6 +48,11 @@ export function TrackSearch({ restantes: inicial }: { restantes: number }) {
         const res = await fetch(`/api/spotify/search?q=${encodeURIComponent(term)}`, { signal: c.signal });
         const json = await res.json();
         if (c.signal.aborted) return;
+        if (json.fallback) {
+          setAviso(json.error ?? "");
+          setManual(true);
+          return;
+        }
         setItems(json.items ?? []);
         setError(res.ok ? "" : json.error ?? "No pudimos buscar");
       } catch {
@@ -87,6 +95,15 @@ export function TrackSearch({ restantes: inicial }: { restantes: number }) {
           Ya sumaste tus 2 temas de esta semana 🙌 El lunes podés sumar 2 más. Mientras tanto, ¡votá los de la comunidad!
         </p>
       </>
+    );
+  }
+
+  if (manual) {
+    return (
+      <div>
+        {aviso && <p className="mb-3 text-sm text-muted">{aviso}</p>}
+        <TrackForm loggedIn restantes={restantes} />
+      </div>
     );
   }
 
@@ -150,7 +167,11 @@ export function TrackSearch({ restantes: inicial }: { restantes: number }) {
         <p className="mt-3 text-center text-sm text-muted">No encontramos ese tema. Probá con otro nombre.</p>
       )}
 
-      <p className="mt-3 text-center text-[11px] text-muted">
+      <button type="button" onClick={() => setManual(true)} className="mt-3 block w-full text-center text-xs text-muted underline">
+        ¿No lo encontrás? Cargalo a mano
+      </button>
+
+      <p className="mt-2 text-center text-[11px] text-muted">
         Tocá un tema para sumarlo · Te quedan {restantes} {restantes === 1 ? "tema" : "temas"} esta semana
       </p>
     </div>
