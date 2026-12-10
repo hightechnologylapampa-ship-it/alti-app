@@ -91,7 +91,7 @@ export async function getPois(): Promise<Poi[]> {
 
 export async function getAliados(): Promise<Aliado[]> {
   "use cache";
-  cacheLife("hours");
+  cacheLife("minutes");
   cacheTag("aliados");
   if (isDemo) return demo.demoAliados;
   const { data } = await publicClient()
