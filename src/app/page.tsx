@@ -103,7 +103,7 @@ export default function Home() {
 
       <Card className="mt-3 flex items-center gap-4 overflow-hidden p-3">
         <video
-          className="aspect-[9/16] w-2/5 max-w-[180px] shrink-0 rounded-xl border border-line bg-black object-cover"
+          className="aspect-[27/40] w-2/5 max-w-[180px] shrink-0 rounded-xl border border-line bg-black object-cover"
           src="/charging-station.mp4"
           poster="/charging-station.jpg"
           autoPlay
