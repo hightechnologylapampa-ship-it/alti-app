@@ -23,7 +23,7 @@ export async function PulsoDeLaRuta() {
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-mango opacity-75" />
             <span className="relative inline-flex size-2.5 rounded-full bg-mango" />
           </span>
-          <p className="text-[11px] font-bold tracking-widest text-mango uppercase">En vivo · Ruta 152</p>
+          <p className="text-[11px] font-bold tracking-widest text-mango uppercase">En vivo · RN 152 y RN 35</p>
         </div>
         <h2 id="pulso-title" className="mt-1 flex items-center gap-2 text-xl font-bold tracking-tight">
           <Radio className="size-5 text-mango" /> El Pulso de la Ruta

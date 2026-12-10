@@ -4,14 +4,15 @@ import { useActionState, useState } from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
 import { reportRouteAlert, type ActionState } from "@/lib/actions";
-import { ALERT_GROUPS, ALERT_KIND, TRAMOS, type RouteAlertKind } from "@/lib/pulso";
+import { ALERT_GROUPS, ALERT_KIND, DEFAULT_TRAMO, TRAMO_GROUPS, TRAMOS, type RouteAlertKind } from "@/lib/pulso";
 import { FormMessage, SubmitButton } from "@/components/form-bits";
 
 const LAST_TRAMO = "alti:pulso:tramo";
 
 export function PulsoReporter({ loggedIn }: { loggedIn: boolean }) {
   const [kind, setKind] = useState<RouteAlertKind | null>(null);
-  const [tramo, setTramo] = useState<string>(TRAMOS[0]);
+  const [tramo, setTramo] = useState<string>(DEFAULT_TRAMO);
+  const [ruta, setRuta] = useState<string>(TRAMO_GROUPS[0].ruta);
   const [state, action] = useActionState<ActionState, FormData>(async (prev, fd) => {
     const r = await reportRouteAlert(prev, fd);
     if (r?.ok) setKind(null);
@@ -20,7 +21,12 @@ export function PulsoReporter({ loggedIn }: { loggedIn: boolean }) {
 
   const pickKind = (k: RouteAlertKind | null) => {
     // Recordamos el último tramo usado: así reportar es casi siempre un solo toque + "Avisar".
-    if (k && !kind) setTramo(localStorage.getItem(LAST_TRAMO) ?? TRAMOS[0]);
+    if (k && !kind) {
+      const saved = localStorage.getItem(LAST_TRAMO);
+      const t = saved && TRAMOS.some((x) => x.label === saved) ? saved : DEFAULT_TRAMO;
+      setTramo(t);
+      setRuta(TRAMO_GROUPS.find((g) => g.tramos.some((x) => x.label === t))?.ruta ?? TRAMO_GROUPS[0].ruta);
+    }
     setKind(k);
   };
 
@@ -72,21 +78,50 @@ export function PulsoReporter({ loggedIn }: { loggedIn: boolean }) {
               <X className="size-4" />
             </button>
           </div>
-          <div className="flex flex-wrap gap-1.5">
-            {TRAMOS.map((t) => (
+          <div className="-mx-1 flex gap-1 overflow-x-auto px-1 pb-0.5" role="tablist" aria-label="Ruta">
+            {TRAMO_GROUPS.map((g) => (
               <button
-                key={t}
+                key={g.ruta}
                 type="button"
-                onClick={() => pickTramo(t)}
-                aria-pressed={tramo === t}
-                className={`rounded-full border px-3 py-1.5 text-xs ${
-                  tramo === t ? "border-mango bg-mango/15 font-bold text-mango" : "border-line text-muted"
+                role="tab"
+                aria-selected={ruta === g.ruta}
+                onClick={() => setRuta(g.ruta)}
+                className={`shrink-0 rounded-lg px-3 py-1.5 text-xs font-bold ${
+                  ruta === g.ruta ? "bg-mango text-black" : "bg-surface-2 text-muted"
                 }`}
               >
-                {t}
+                {g.ruta}
               </button>
             ))}
           </div>
+          {TRAMO_GROUPS.filter((g) => g.ruta === ruta).map((g) => (
+            <div key={g.ruta}>
+              <p className="mb-1.5 text-[11px] text-muted">{g.descripcion}</p>
+              <div className="flex flex-wrap gap-1.5">
+                {g.tramos.map((t) => {
+                  const short = t.label.split(" · ")[1] ?? t.label;
+                  return (
+                    <button
+                      key={t.label}
+                      type="button"
+                      onClick={() => pickTramo(t.label)}
+                      aria-pressed={tramo === t.label}
+                      title={t.detalle}
+                      className={`rounded-full border px-3 py-1.5 text-xs ${
+                        tramo === t.label ? "border-mango bg-mango/15 font-bold text-mango" : "border-line text-muted"
+                      }`}
+                    >
+                      {short}
+                      {t.km && <span className="ml-1 opacity-60">~{t.km} km</span>}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+          <p className="text-[11px] text-ink/80">
+            📍 {TRAMOS.find((t) => t.label === tramo)?.detalle ?? tramo}
+          </p>
           <input
             name="note"
             maxLength={80}
