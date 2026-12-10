@@ -12,6 +12,7 @@ import { CIUDAD, CLIMA_ACHA, esLluvia } from "./pasaporte";
 import { spotifyTrackId, TIP_CATEGORIA, TIP_MAX } from "./playlist";
 import { FOTO_MAX_BYTES, ORIGEN_MAX, PREGUNTA_MAX, RESPUESTA_MAX, SALUDO_MAX } from "./rincon";
 import { avisarLocales } from "./push";
+import { NOTE_MAX } from "./pulso";
 
 export type ActionState = { ok: boolean; message: string; data?: Record<string, string | number> } | null;
 
@@ -194,18 +195,31 @@ export async function reportRouteAlert(_: ActionState, form: FormData): Promise<
   if (isDemo) return DEMO;
   const kind = String(form.get("kind") ?? "");
   const tramo = String(form.get("tramo") ?? "").trim();
-  const note = String(form.get("note") ?? "").trim().slice(0, 80);
+  const note = String(form.get("note") ?? "").trim().slice(0, NOTE_MAX);
+  const kmRaw = String(form.get("km") ?? "").trim();
+  const km = kmRaw === "" ? null : Math.round(Number(kmRaw));
   if (!kind) return { ok: false, message: "Elegí qué pasa en la ruta" };
   if (tramo.length < 2) return { ok: false, message: "Elegí el tramo" };
+  if (km !== null && !(km >= 0 && km <= 999)) return { ok: false, message: "El km tiene que estar entre 0 y 999" };
   const supabase = await serverClient();
-  const { data, error } = await supabase.rpc("report_route_alert", { p_kind: kind, p_tramo: tramo, p_note: note || null });
+  const { data, error } = await supabase.rpc("report_route_alert", { p_kind: kind, p_tramo: tramo, p_note: note || null, p_km: km });
   if (error) return fail(error);
   updateTag("pulso");
-  const r = data as { merged: boolean; result: string };
+  const r = data as { merged: boolean; result: string; points?: number };
   if (r.merged) {
     return { ok: true, message: r.result === "renovada" ? VOTE_MSG.renovada : "Ya estaba reportada: sumaste tu confirmación. ¡Gracias!" };
   }
-  return { ok: true, message: "¡Alerta publicada! Sumás +10 pts cada vez que otro viajero la confirme." };
+  const pts = r.points ? `Sumaste +${r.points} pts. ` : "";
+  return { ok: true, message: `¡Alerta publicada! ${pts}Ganás +10 pts más cada vez que otro viajero la confirme.` };
+}
+
+export async function resolveRouteAlert(alertId: number): Promise<ActionState> {
+  if (isDemo) return DEMO;
+  const supabase = await serverClient();
+  const { error } = await supabase.rpc("resolve_route_alert", { p_alert: alertId });
+  if (error) return fail(error);
+  updateTag("pulso");
+  return { ok: true, message: "Marcada como resuelta. ¡Gracias por avisar!" };
 }
 
 export async function voteRouteAlert(alertId: number, vote: "sigue" | "ya_no"): Promise<ActionState> {

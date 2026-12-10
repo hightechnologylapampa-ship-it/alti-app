@@ -57,7 +57,10 @@ export async function PulsoDeLaRuta() {
 
       <div className="border-t border-black/60 p-4">
         <div className="mb-3 flex items-baseline justify-between">
-          <h3 className="text-sm font-bold">Alertas activas</h3>
+          <h3 className="text-sm font-bold">
+            Alertas activas{" "}
+            <Link href="/ruta" className="ml-1 text-xs font-bold text-mango">Ver estado completo →</Link>
+          </h3>
           <span className="text-[11px] text-muted">{live.length === 0 ? "Sin novedades" : `${live.length} vigentes`}</span>
         </div>
         {live.length === 0 ? (
@@ -67,7 +70,7 @@ export async function PulsoDeLaRuta() {
         ) : (
           <ul className="space-y-2.5">
             {live.map((a) => (
-              <PulsoAlertCard key={a.id} alert={a} loggedIn={!!profile} />
+              <PulsoAlertCard key={a.id} alert={a} loggedIn={!!profile} meId={profile?.id ?? null} />
             ))}
           </ul>
         )}

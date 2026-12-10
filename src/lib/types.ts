@@ -87,6 +87,10 @@ export interface RouteAlert {
   kind: import("./pulso").RouteAlertKind;
   tramo: string;
   note: string | null;
+  /** Km aproximado (0009_estado_ruta.sql). */
+  km?: number | null;
+  /** Autor: permite mostrarle "Ya se resolvió". */
+  user_id?: string;
   confirmations: number;
   denials: number;
   created_at: string;

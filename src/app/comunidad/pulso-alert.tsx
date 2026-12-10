@@ -2,8 +2,8 @@
 
 import { useState, useTransition } from "react";
 import Link from "next/link";
-import { Check, Clock, ThumbsUp } from "lucide-react";
-import { voteRouteAlert } from "@/lib/actions";
+import { Check, CircleCheck, Clock, ThumbsUp } from "lucide-react";
+import { resolveRouteAlert, voteRouteAlert } from "@/lib/actions";
 import { ALERT_KIND, pulsoRankFor } from "@/lib/pulso";
 import type { RouteAlert } from "@/lib/types";
 
@@ -26,8 +26,24 @@ function weight(n: number) {
   return { card: "border-line bg-surface/70", tag: "bg-surface-2 text-muted", label: "Sin confirmar" };
 }
 
-export function PulsoAlertCard({ alert, loggedIn }: { alert: RouteAlert; loggedIn: boolean }) {
+export function PulsoAlertCard({
+  alert,
+  loggedIn,
+  meId = null,
+  next = "/comunidad",
+  anchor = false,
+}: {
+  alert: RouteAlert;
+  loggedIn: boolean;
+  /** Usuario actual: si es el autor, ve "Ya se resolvió" en lugar de votar. */
+  meId?: string | null;
+  next?: string;
+  /** Agrega id="alerta-N" para poder saltar a la tarjeta desde el mapa de /ruta. */
+  anchor?: boolean;
+}) {
   const [voted, setVoted] = useState<"sigue" | "ya_no" | null>(null);
+  const [resolved, setResolved] = useState(false);
+  const mine = !!meId && alert.user_id === meId;
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [pending, start] = useTransition();
   const k = ALERT_KIND[alert.kind];
@@ -43,8 +59,15 @@ export function PulsoAlertCard({ alert, loggedIn }: { alert: RouteAlert; loggedI
       setMsg(r ? { ok: r.ok, text: r.message } : null);
     });
 
+  const resolve = () =>
+    start(async () => {
+      const r = await resolveRouteAlert(alert.id);
+      if (r?.ok) setResolved(true);
+      setMsg(r ? { ok: r.ok, text: r.message } : null);
+    });
+
   return (
-    <li className={`rounded-2xl border p-3 transition ${w.card} ${pending ? "opacity-70" : ""}`}>
+    <li id={anchor ? `alerta-${alert.id}` : undefined} className={`scroll-mt-20 rounded-2xl border p-3 transition ${w.card} ${pending ? "opacity-70" : ""}`}>
       <div className="flex items-start gap-3">
         <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-black/50 text-2xl" aria-hidden>
           {k.emoji}
@@ -54,7 +77,10 @@ export function PulsoAlertCard({ alert, loggedIn }: { alert: RouteAlert; loggedI
             <p className="font-bold">{k.label}</p>
             <span className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${w.tag}`}>{w.label}</span>
           </div>
-          <p className="text-sm text-ink/90">{alert.tramo}</p>
+          <p className="text-sm text-ink/90">
+            {alert.tramo}
+            {alert.km != null && <span className="ml-1 font-bold text-mango">· km {alert.km}</span>}
+          </p>
           {alert.note && <p className="mt-0.5 text-sm text-muted">“{alert.note}”</p>}
           <p className="mt-1 flex flex-wrap items-center gap-x-2 text-[11px] text-muted" suppressHydrationWarning>
             <span>{alert.author?.display_name ?? "Viajero"} · {rank}</span>
@@ -67,7 +93,17 @@ export function PulsoAlertCard({ alert, loggedIn }: { alert: RouteAlert; loggedI
       </div>
 
       <div className="mt-2.5 flex gap-2">
-        {loggedIn ? (
+        {mine ? (
+          <button
+            onClick={resolve}
+            disabled={pending || resolved}
+            className={`inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border text-sm font-bold transition active:scale-95 ${
+              resolved ? "border-ok/50 text-ok" : "border-mango/60 text-mango disabled:opacity-60"
+            }`}
+          >
+            <CircleCheck className="size-4" /> {resolved ? "Resuelta" : "Ya se resolvió"}
+          </button>
+        ) : loggedIn ? (
           <>
             <button
               onClick={() => vote("sigue")}
@@ -91,7 +127,7 @@ export function PulsoAlertCard({ alert, loggedIn }: { alert: RouteAlert; loggedI
           </>
         ) : (
           <Link
-            href="/ingresar?next=/comunidad"
+            href={`/ingresar?next=${next}`}
             className="inline-flex h-10 flex-1 items-center justify-center gap-1.5 rounded-xl border border-mango/40 text-sm font-bold text-mango"
           >
             <ThumbsUp className="size-4" /> Ingresá para confirmar

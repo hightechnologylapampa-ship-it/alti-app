@@ -51,6 +51,8 @@ export function demoRouteAlerts(): RouteAlert[] {
   const at = (min: number) => new Date(now + min * 60_000).toISOString();
   return [
     { id: 1, kind: "pozo", tramo: "RN 152 · Padre Buodo – Gral. Acha", note: "Km 12, mano a Acha. Bien profundo", confirmations: 4, denials: 0, created_at: at(-50), expires_at: at(190), author: { display_name: "Caro", kind: "viajero", pulso_validados: 27 } },
+    { id: 4, kind: "animales", tramo: "RN 152 · El Carancho – P. N. Lihué Calel", note: "Vacas sobre la banquina, mano a Neuquén", km: 98, confirmations: 1, denials: 0, created_at: at(-15), expires_at: at(105), author: { display_name: "Marcos", kind: "viajero", pulso_validados: 11 } },
+    { id: 5, kind: "neblina", tramo: "RN 152 · Padre Buodo – Gral. Acha", note: "Visibilidad muy baja, prendan las luces", km: null, confirmations: 0, denials: 0, created_at: at(-5), expires_at: at(115), author: { display_name: "Ana", kind: "local", pulso_validados: 2 } },
     { id: 2, kind: "viento", tramo: "RN 152 · Gral. Acha – El Carancho", note: null, confirmations: 2, denials: 0, created_at: at(-25), expires_at: at(95), author: { display_name: "Diego", kind: "local", pulso_validados: 4 } },
     { id: 3, kind: "fila", tramo: "Gral. Acha · Estaciones de servicio", note: "Unos 15 min de espera", confirmations: 0, denials: 0, created_at: at(-8), expires_at: at(112), author: { display_name: "Sofi", kind: "viajero", pulso_validados: 0 } },
   ];

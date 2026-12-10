@@ -1,26 +1,40 @@
 /** "El Pulso de la Ruta": tipos de alerta, tramos y rangos (espejo de 0003_pulso_de_la_ruta.sql). */
 
-export type RouteAlertKind = "pozo" | "desvio" | "viento" | "animales" | "caminera" | "obras" | "fila";
+export type RouteAlertKind =
+  | "pozo" | "desvio" | "viento" | "animales" | "caminera" | "obras" | "fila"
+  // 0009_estado_ruta.sql
+  | "neblina" | "corte" | "otro";
 
 export const ALERT_GROUPS = [
   {
-    title: "Estado de la calzada",
+    title: "Peligros en la ruta",
     kinds: [
-      { kind: "pozo", label: "Pozos", emoji: "🕳️" },
-      { kind: "desvio", label: "Desvío", emoji: "↪️" },
-      { kind: "viento", label: "Viento cruzado", emoji: "💨" },
       { kind: "animales", label: "Animales sueltos", emoji: "🐄" },
+      { kind: "pozo", label: "Baches", emoji: "🕳️" },
+      { kind: "neblina", label: "Neblina", emoji: "🌫️" },
+      { kind: "viento", label: "Viento cruzado", emoji: "💨" },
     ],
   },
   {
-    title: "Control y demoras",
+    title: "Cortes y demoras",
     kinds: [
-      { kind: "caminera", label: "Caminera", emoji: "🚓" },
+      { kind: "corte", label: "Corte de ruta", emoji: "⛔" },
       { kind: "obras", label: "Obras", emoji: "🚧" },
+      { kind: "desvio", label: "Desvío", emoji: "↪️" },
+      { kind: "caminera", label: "Caminera", emoji: "🚓" },
+    ],
+  },
+  {
+    title: "Otros",
+    kinds: [
       { kind: "fila", label: "Fila en estación", emoji: "⛽" },
+      { kind: "otro", label: "Otro", emoji: "⚠️" },
     ],
   },
 ] as const satisfies readonly { title: string; kinds: readonly { kind: RouteAlertKind; label: string; emoji: string }[] }[];
+
+/** Máximo del detalle opcional (espejo del check de la base). */
+export const NOTE_MAX = 100;
 
 export const ALERT_KIND = Object.fromEntries(
   ALERT_GROUPS.flatMap((g) => g.kinds.map((k) => [k.kind, k])),
