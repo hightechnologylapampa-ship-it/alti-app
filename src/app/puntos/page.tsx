@@ -11,6 +11,7 @@ import { PULSO_RANKS, pulsoRankFor } from "@/lib/pulso";
 import { Card, PageHeader, Pill, SectionTitle, Skeleton, shortDate } from "@/components/ui";
 import { RedeemButton } from "./redeem-button";
 import { ProfileForm } from "./profile-form";
+import { CuponSection } from "./cupon";
 import type { Profile, Reward } from "@/lib/types";
 
 export const metadata: Metadata = { title: "Mis puntos" };
@@ -89,6 +90,7 @@ async function Account() {
   return (
     <>
       <PointsCard profile={profile} />
+      <CuponSection profile={profile} />
       <Link href="/canjear" className="mt-3 flex h-12 items-center justify-center gap-2 rounded-xl border border-brand/40 bg-brand/10 font-bold text-brand">
         <QrCode className="size-5" /> Sumar una compra
       </Link>

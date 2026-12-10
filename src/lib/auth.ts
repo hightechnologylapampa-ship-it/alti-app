@@ -3,6 +3,7 @@ import { serverClient } from "./supabase/server";
 import { isDemo } from "./supabase/env";
 import type { LedgerEntry, Profile } from "./types";
 import type { MiInsignia, MiSello } from "./pasaporte";
+import type { Cupon } from "./cupones";
 import { RANKING_RPC, type RankingPeriodo, type RankingRow } from "./ranking";
 
 /** Usuario actual + perfil. Lee cookies: llamar sólo dentro de <Suspense>. */
@@ -104,6 +105,20 @@ export async function getMyTips(userId: string): Promise<{ utiles: number[]; mio
     utiles: ((utiles.data as { tip_id: number }[]) ?? []).map((u) => u.tip_id),
     mios: ((mios.data as { id: number }[]) ?? []).map((t) => t.id),
   };
+}
+
+/** Último cupón de descuento del usuario (vigente, usado o vencido). */
+export async function getMyCupon(userId: string): Promise<Cupon | null> {
+  if (isDemo) return null;
+  const supabase = await serverClient();
+  const { data } = await supabase
+    .from("cupones")
+    .select("code,discount_pct,points_cost,used,used_at,expires_at,created_at")
+    .eq("user_id", userId)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  return (data as Cupon) ?? null;
 }
 
 /** Mi puesto en el ranking de Alti Puntos (null sin sesión o sin puntos en el período). */
