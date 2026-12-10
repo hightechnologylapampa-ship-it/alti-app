@@ -2,6 +2,7 @@
 
 import { updateTag } from "next/cache";
 import { headers } from "next/headers";
+import { after } from "next/server";
 import { redirect } from "next/navigation";
 import QRCode from "qrcode";
 import { serverClient } from "./supabase/server";
@@ -9,6 +10,8 @@ import { isDemo } from "./supabase/env";
 import { SITE_URL } from "./config";
 import { CIUDAD, CLIMA_ACHA, esLluvia } from "./pasaporte";
 import { spotifyTrackId, TIP_CATEGORIA, TIP_MAX } from "./playlist";
+import { FOTO_MAX_BYTES, ORIGEN_MAX, PREGUNTA_MAX, RESPUESTA_MAX, SALUDO_MAX } from "./rincon";
+import { avisarLocales } from "./push";
 
 export type ActionState = { ok: boolean; message: string; data?: Record<string, string | number> } | null;
 
@@ -383,4 +386,106 @@ export async function toggleTipUtil(tipId: number): Promise<ActionState> {
   if (error) return fail(error);
   updateTag("tips");
   return { ok: true, message: data ? "Marcado como útil" : "Listo" };
+}
+
+// ---------------- Rincón del Mate: Libro de visitas ----------------
+
+const FOTO_TIPOS: Record<string, string> = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp" };
+
+export async function publicarPostal(_: ActionState, form: FormData): Promise<ActionState> {
+  if (isDemo) return DEMO;
+  const foto = form.get("foto");
+  const saludo = String(form.get("saludo") ?? "").trim();
+  const origen = String(form.get("origen") ?? "").trim().slice(0, ORIGEN_MAX);
+  if (!(foto instanceof File) || foto.size === 0) return { ok: false, message: "Sacá o elegí una foto para tu postal" };
+  const ext = FOTO_TIPOS[foto.type];
+  if (!ext) return { ok: false, message: "La foto tiene que ser JPG, PNG o WebP" };
+  if (foto.size > FOTO_MAX_BYTES) return { ok: false, message: "La foto es muy pesada. Probá con otra" };
+  if (saludo.length < 2) return { ok: false, message: "Escribí un saludo" };
+  if (saludo.length > SALUDO_MAX) return { ok: false, message: `El saludo tiene un máximo de ${SALUDO_MAX} caracteres` };
+
+  const supabase = await serverClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { ok: false, message: "Ingresá para dejar tu postal" };
+
+  const path = `${user.id}/${Date.now()}-${crypto.randomUUID().slice(0, 8)}.${ext}`;
+  const up = await supabase.storage.from("rincon").upload(path, foto, { contentType: foto.type, cacheControl: "31536000", upsert: false });
+  if (up.error) return { ok: false, message: "No pudimos subir la foto. Revisá la señal y probá de nuevo." };
+  const fotoUrl = supabase.storage.from("rincon").getPublicUrl(path).data.publicUrl;
+
+  const { data, error } = await supabase.rpc("rincon_publicar_visita", { p_foto_url: fotoUrl, p_saludo: saludo, p_origen: origen || null });
+  if (error) return fail(error);
+  updateTag("rincon");
+  const pts = (data as { points: number }).points;
+  return { ok: true, message: `¡Tu postal ya está en el libro de visitas!${pts ? ` +${pts} pts.` : ""} Buen viaje 🧉` };
+}
+
+// ---------------- Rincón del Mate: Red de auxilio ----------------
+
+export async function preguntarAuxilio(_: ActionState, form: FormData): Promise<ActionState> {
+  if (isDemo) return DEMO;
+  const texto = String(form.get("texto") ?? "").trim();
+  const urgente = form.get("urgente") === "on";
+  if (texto.length < 5) return { ok: false, message: "Contanos un poco más qué necesitás" };
+  if (texto.length > PREGUNTA_MAX) return { ok: false, message: `Máximo ${PREGUNTA_MAX} caracteres` };
+  const supabase = await serverClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return { ok: false, message: "Ingresá para pedir una mano" };
+  const { data, error } = await supabase.rpc("auxilio_preguntar", { p_texto: texto, p_urgente: urgente });
+  if (error) return fail(error);
+  updateTag("auxilio");
+  const r = data as { id: number; notificar: boolean };
+  if (r.notificar) after(() => avisarLocales({ preguntaId: r.id, texto, autorId: user.id }));
+  return {
+    ok: true,
+    message: r.notificar
+      ? "¡Listo! Les avisamos a los vecinos de General Acha. Volvé en un ratito a ver las respuestas."
+      : "¡Listo! Tu consulta ya está publicada. Volvé en un ratito a ver las respuestas.",
+  };
+}
+
+export async function responderAuxilio(_: ActionState, form: FormData): Promise<ActionState> {
+  if (isDemo) return DEMO;
+  const pregunta = Number(form.get("pregunta_id"));
+  const texto = String(form.get("texto") ?? "").trim();
+  if (!Number.isInteger(pregunta) || pregunta <= 0) return { ok: false, message: "Pregunta no encontrada" };
+  if (texto.length < 2) return { ok: false, message: "Escribí tu respuesta" };
+  if (texto.length > RESPUESTA_MAX) return { ok: false, message: `Máximo ${RESPUESTA_MAX} caracteres` };
+  const supabase = await serverClient();
+  const { data, error } = await supabase.rpc("auxilio_responder", { p_pregunta: pregunta, p_texto: texto });
+  if (error) return fail(error);
+  updateTag("auxilio");
+  const pts = (data as { points: number }).points;
+  return { ok: true, message: `¡Gracias por dar una mano!${pts ? ` +${pts} pts.` : ""}` };
+}
+
+export async function resolverAuxilio(preguntaId: number): Promise<ActionState> {
+  if (isDemo) return DEMO;
+  const supabase = await serverClient();
+  const { error } = await supabase.rpc("auxilio_resolver", { p_pregunta: preguntaId });
+  if (error) return fail(error);
+  updateTag("auxilio");
+  return { ok: true, message: "¡Qué bueno que se resolvió! Pasó al archivo." };
+}
+
+// ---------------- Notificaciones push ----------------
+
+export async function guardarSuscripcionPush(sub: { endpoint: string; keys: { p256dh: string; auth: string } }): Promise<ActionState> {
+  if (isDemo) return DEMO;
+  const supabase = await serverClient();
+  const { error } = await supabase.rpc("push_suscribir", {
+    p_endpoint: String(sub?.endpoint ?? "").slice(0, 1000),
+    p_p256dh: String(sub?.keys?.p256dh ?? "").slice(0, 200),
+    p_auth: String(sub?.keys?.auth ?? "").slice(0, 100),
+  });
+  if (error) return fail(error);
+  return { ok: true, message: "Listo: te vamos a avisar cuando un viajero necesite una mano." };
+}
+
+export async function borrarSuscripcionPush(endpoint: string): Promise<ActionState> {
+  if (isDemo) return DEMO;
+  const supabase = await serverClient();
+  const { error } = await supabase.rpc("push_desuscribir", { p_endpoint: String(endpoint).slice(0, 1000) });
+  if (error) return fail(error);
+  return { ok: true, message: "Avisos desactivados en este celular." };
 }

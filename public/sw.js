@@ -3,8 +3,9 @@
  * - Estáticos de Next (_next/static, hasheados): caché primero (inmutables)
  * - Íconos/imágenes: stale-while-revalidate
  * - Nunca cachea Supabase, auth ni Server Actions (POST).
+ * - Push: avisos de la Red de auxilio del Rincón del Mate.
  */
-const VERSION = "alti-v4";
+const VERSION = "alti-v5";
 const PRECACHE = ["/offline.html", "/brand/logo-blanco.svg", "/icons/icon-192.png", "/icons/icon-512.png"];
 
 self.addEventListener("install", (event) => {
@@ -70,4 +71,36 @@ self.addEventListener("fetch", (event) => {
       })
     );
   }
+});
+
+// ---------- Notificaciones push (Red de auxilio) ----------
+self.addEventListener("push", (event) => {
+  let data = {};
+  try { data = event.data ? event.data.json() : {}; } catch { data = { body: event.data && event.data.text() }; }
+  const title = data.title || "Alti Tecnología";
+  event.waitUntil(
+    self.registration.showNotification(title, {
+      body: data.body || "",
+      icon: data.icon || "/icons/icon-192.png",
+      badge: data.badge || "/icons/icon-192.png",
+      tag: data.tag,
+      renotify: !!data.tag,
+      data: { url: data.url || "/rincon#auxilio" },
+    })
+  );
+});
+
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  const target = new URL((event.notification.data && event.notification.data.url) || "/rincon", self.location.origin).href;
+  event.waitUntil(
+    self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
+      for (const c of list) {
+        if ("focus" in c && new URL(c.url).origin === self.location.origin) {
+          return c.focus().then((w) => (w && "navigate" in w ? w.navigate(target) : undefined));
+        }
+      }
+      return self.clients.openWindow(target);
+    })
+  );
 });
