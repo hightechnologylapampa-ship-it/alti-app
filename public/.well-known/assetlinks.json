@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "com.altitecnologia.app",
+        "sha256_cert_fingerprints": ["09:70:71:FC:46:82:B0:68:2E:86:21:E6:9A:60:FE:37:EF:E9:26:E9:AC:28:FD:B4:56:A5:9A:D8:15:B1:B1:84"]
+      }
+    }]
