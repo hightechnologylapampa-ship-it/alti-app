@@ -1,5 +1,6 @@
 import type { Aliado, News, Poi, Post, Review, ReviewStats, Reward, RouteAlert } from "./types";
 import type { TriviaRankRow } from "./trivia";
+import { CIUDAD, kmViaje, type InsigniaId, type KmMes, type MuroEntry, type RutaMes } from "./pasaporte";
 
 /** Datos de ejemplo para el "modo demo" (sin Supabase configurado). */
 export const demoNews: News[] = [
@@ -60,3 +61,37 @@ export const demoTriviaRanking: TriviaRankRow[] = [
   { pos: 4, display_name: "Caro de Neuquén", kind: "viajero", best_score: 1410, games: 2, is_me: false },
   { pos: 5, display_name: "Nacho A.", kind: "local", best_score: 1295, games: 4, is_me: false },
 ];
+
+/** Pasaporte de Viajero: sellos de EJEMPLO (relativos a "ahora"). */
+export function demoMuro(): MuroEntry[] {
+  const now = Date.now();
+  const row = (id: number, origen: string, destino: string, min: number, display_name: string, kind: "local" | "viajero", insignias: InsigniaId[] = []): MuroEntry => ({
+    id, origen, destino, origen_nombre: CIUDAD[origen].nombre, destino_nombre: CIUDAD[destino].nombre,
+    km: kmViaje(origen, destino), created_at: new Date(now - min * 60_000).toISOString(), display_name, kind, insignias,
+  });
+  return [
+    row(6, "neuquen", "caba", 12, "Caro de Neuquén", "viajero", ["verano"]),
+    row(5, "bahia-blanca", "mendoza", 48, "Familia Ríos", "viajero"),
+    row(4, "caba", "bariloche", 130, "Lucía M.", "viajero", ["verano", "nocturno"]),
+    row(3, "santa-rosa", "neuquen", 300, "Tomi", "local"),
+    row(2, "cordoba", "bariloche", 1500, "Nacho A.", "viajero", ["lluvia"]),
+    row(1, "caba", "neuquen", 2900, "Caro de Neuquén", "viajero", ["ida_vuelta"]),
+  ];
+}
+
+export const demoRutasMes: RutaMes[] = [
+  { origen: "neuquen", destino: "caba", viajes: 14 },
+  { origen: "caba", destino: "neuquen", viajes: 11 },
+  { origen: "caba", destino: "bariloche", viajes: 9 },
+  { origen: "bahia-blanca", destino: "mendoza", viajes: 6 },
+  { origen: "cordoba", destino: "bariloche", viajes: 5 },
+  { origen: "santa-rosa", destino: "neuquen", viajes: 4 },
+  { origen: "rosario", destino: "san-martin-andes", viajes: 3 },
+  { origen: "mar-del-plata", destino: "mendoza", viajes: 2 },
+];
+
+export const demoKmMes: Omit<KmMes, "mes"> = {
+  km: demoRutasMes.reduce((s, r) => s + r.viajes * kmViaje(r.origen, r.destino), 0),
+  checkins: demoRutasMes.reduce((s, r) => s + r.viajes, 0),
+  viajeros: 41,
+};

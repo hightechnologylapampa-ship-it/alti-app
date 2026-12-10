@@ -5,6 +5,7 @@ import { isDemo } from "./supabase/env";
 import * as demo from "./demo-data";
 import type { Aliado, News, Poi, Post, Review, ReviewStats, Reward, RouteAlert } from "./types";
 import type { TriviaRankRow } from "./trivia";
+import { mesActual, type KmMes, type MuroEntry, type RutaMes } from "./pasaporte";
 
 /**
  * Capa de datos PÚBLICOS. Todo se cachea en el servidor ("use cache") con
@@ -123,4 +124,37 @@ export async function getTriviaRanking(weekOffset = 0, limit = 5): Promise<Trivi
   if (isDemo) return weekOffset === 0 ? demo.demoTriviaRanking.slice(0, limit) : [];
   const { data } = await publicClient().rpc("trivia_ranking", { p_week_offset: weekOffset, p_limit: limit });
   return ((data as TriviaRankRow[]) ?? []).filter((r) => r.pos <= limit);
+}
+
+// ---------------- Pasaporte de Viajero ----------------
+
+/** Contador comunitario: km de todos los viajeros que pasaron por Alti este mes. */
+export async function getKmMes(): Promise<KmMes> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("pasaporte");
+  if (isDemo) return { ...demo.demoKmMes, mes: mesActual() };
+  const { data } = await publicClient().rpc("pasaporte_km_mes", { p_offset: 0 });
+  const row = (data as KmMes[] | null)?.[0];
+  return { mes: mesActual(), km: Number(row?.km ?? 0), checkins: row?.checkins ?? 0, viajeros: row?.viajeros ?? 0 };
+}
+
+/** Muro de Destinos: últimos sellos (público, sin login). */
+export async function getMuro(limit = 20): Promise<MuroEntry[]> {
+  "use cache";
+  cacheLife("seconds");
+  cacheTag("pasaporte");
+  if (isDemo) return demo.demoMuro().slice(0, limit);
+  const { data } = await publicClient().rpc("pasaporte_muro", { p_limit: limit });
+  return (data as MuroEntry[]) ?? [];
+}
+
+/** Rutas del mes agrupadas (para el mapa). */
+export async function getRutasMes(): Promise<RutaMes[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("pasaporte");
+  if (isDemo) return demo.demoRutasMes;
+  const { data } = await publicClient().rpc("pasaporte_rutas_mes", { p_offset: 0 });
+  return (data as RutaMes[]) ?? [];
 }

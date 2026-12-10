@@ -3,7 +3,8 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { BadgeCheck, LogOut, QrCode, Store, Trophy } from "lucide-react";
 import { getRewards } from "@/lib/data";
-import { getCurrentProfile, getMyLedger, getMyRedemptions } from "@/lib/auth";
+import { getCurrentProfile, getMyLedger, getMyPasaporte, getMyRedemptions } from "@/lib/auth";
+import { InsigniasGrid } from "@/components/insignias";
 import { signOut } from "@/lib/actions";
 import { LEVELS, POINT_RULES, levelFor } from "@/lib/gamification";
 import { PULSO_RANKS, pulsoRankFor } from "@/lib/pulso";
@@ -15,7 +16,7 @@ import type { Profile, Reward } from "@/lib/types";
 export const metadata: Metadata = { title: "Mis puntos" };
 
 const REASON: Record<string, string> = {
-  registro: "Bienvenida", compra: "Compra verificada", resena: "Reseña", comunidad: "Bitácora", pulso: "Pulso de la Ruta", trivia: "Trivia Rutera", canje: "Canje", ajuste: "Ajuste",
+  registro: "Bienvenida", compra: "Compra verificada", resena: "Reseña", comunidad: "Bitácora", pulso: "Pulso de la Ruta", trivia: "Trivia Rutera", pasaporte: "Pasaporte de Viajero", canje: "Canje", ajuste: "Ajuste",
 };
 
 export default function PuntosPage() {
@@ -79,7 +80,7 @@ async function Account() {
       </>
     );
   }
-  const [ledger, redemptions] = await Promise.all([getMyLedger(profile.id), getMyRedemptions(profile.id)]);
+  const [ledger, redemptions, pasaporte] = await Promise.all([getMyLedger(profile.id), getMyRedemptions(profile.id), getMyPasaporte(profile.id)]);
   return (
     <>
       <PointsCard profile={profile} />
@@ -91,6 +92,9 @@ async function Account() {
           <Store className="size-5" /> Panel del mostrador
         </Link>
       )}
+
+      <SectionTitle title="Mis insignias de viajero" href="/pasaporte" cta="Pasaporte" />
+      <InsigniasGrid mias={pasaporte.insignias} />
 
       {redemptions.length > 0 && (
         <>
