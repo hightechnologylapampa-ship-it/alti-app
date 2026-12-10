@@ -1,6 +1,7 @@
 "use server";
 
 import { updateTag } from "next/cache";
+import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import QRCode from "qrcode";
 import { serverClient } from "./supabase/server";
@@ -37,6 +38,28 @@ export async function signInWithEmail(_: ActionState, form: FormData): Promise<A
     message: "Te mandamos un código a tu email. Escribilo acá abajo para entrar.",
     data: { email },
   };
+}
+
+/**
+ * Ingreso con Google (OAuth + PKCE). Guarda el verificador en una cookie y manda
+ * al usuario a elegir su cuenta; vuelve por /auth/callback con `code`.
+ */
+export async function signInWithGoogle(_: ActionState, form: FormData): Promise<ActionState> {
+  if (isDemo) return DEMO;
+  const next = String(form.get("next") ?? "/puntos");
+  const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/puntos";
+  const h = await headers();
+  const origin = h.get("origin") ?? SITE_URL;
+  const supabase = await serverClient();
+  const { data, error } = await supabase.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: `${origin}/auth/callback?via=google&next=${encodeURIComponent(safeNext)}`,
+      queryParams: { prompt: "select_account" },
+    },
+  });
+  if (error || !data.url) return { ok: false, message: "No pudimos abrir Google. Probá de nuevo o entrá con el código por email." };
+  redirect(data.url);
 }
 
 /** Ingreso con el código del email: la sesión queda en la app desde donde se pidió (ideal para la PWA instalada). */
