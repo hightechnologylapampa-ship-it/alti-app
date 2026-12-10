@@ -93,13 +93,33 @@ export default function Home() {
       <section className="mt-6 grid grid-cols-2 gap-3 text-sm">
         <Card className="flex items-start gap-2">
           <BatteryCharging className="mt-0.5 size-5 shrink-0 text-brand" />
-          <p><span className="font-bold">Carga rápida</span><br /><span className="text-muted">Te prestamos enchufe mientras esperás.</span></p>
+          <p><span className="font-bold">Carga rápida</span><br /><span className="text-muted">Estación de carga gratis mientras esperás.</span></p>
         </Card>
         <Card className="flex items-start gap-2">
           <ShieldCheck className="mt-0.5 size-5 shrink-0 text-ok" />
           <p><span className="font-bold">Garantía real</span><br /><span className="text-muted">Productos con factura y respaldo.</span></p>
         </Card>
       </section>
+
+      <Card className="mt-3 overflow-hidden p-3">
+        <div className="flex items-center justify-between px-1 pb-3">
+          <p className="flex items-center gap-1.5 text-sm font-bold">
+            <BatteryCharging className="size-4 text-brand" /> Estación de carga
+          </p>
+          <Pill tone="brand">Gratis</Pill>
+        </div>
+        <video
+          className="mx-auto aspect-[9/16] w-full max-w-[300px] rounded-xl border border-line bg-black object-cover"
+          src="/charging-station.mp4"
+          poster="/charging-station.jpg"
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          aria-label="Video de la estación de carga gratuita en el local"
+        />
+      </Card>
 
       <p className="mt-6 text-center text-xs text-muted">
         <Link href="/privacidad" className="underline underline-offset-4">Política de privacidad</Link>
