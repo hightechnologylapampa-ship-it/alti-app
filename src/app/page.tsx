@@ -14,6 +14,7 @@ import { StoreInfo } from "@/components/store-info";
 import { InstallPrompt } from "@/components/install-prompt";
 import { TodayWeather } from "@/components/today-weather";
 import { TriviaBanner } from "@/components/trivia-banner";
+import { KmComunidad } from "@/components/km-comunidad";
 
 
 /**
@@ -31,6 +32,12 @@ export default function Home() {
 
       <div className="mt-3">
         <TodayWeather />
+      </div>
+
+      <div className="mt-3">
+        <Suspense fallback={<Skeleton className="h-[118px]" />}>
+          <KmComunidad />
+        </Suspense>
       </div>
 
       <section className="mt-4">

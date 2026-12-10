@@ -7,6 +7,7 @@ import QRCode from "qrcode";
 import { serverClient } from "./supabase/server";
 import { isDemo } from "./supabase/env";
 import { SITE_URL } from "./config";
+import { CIUDAD, CLIMA_ACHA, esLluvia } from "./pasaporte";
 
 export type ActionState = { ok: boolean; message: string; data?: Record<string, string | number> } | null;
 
@@ -283,4 +284,43 @@ export async function finishTrivia(gameId: string, answers: { q: string; ok: boo
   if (error) return { ok: false, message: error.message };
   updateTag("trivia");
   return { ok: true, ...(data as Omit<TriviaFinishResult, "ok">) };
+}
+
+// ---------------- Pasaporte de Viajero ----------------
+
+/** ¿Llueve ahora en General Acha? (Open-Meteo, desde el servidor). Si falla, "no". */
+async function lloviendoEnAcha(): Promise<boolean> {
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 3000);
+  try {
+    const url = `https://api.open-meteo.com/v1/forecast?latitude=${CLIMA_ACHA.lat}&longitude=${CLIMA_ACHA.lng}&current=precipitation,weather_code&timezone=America%2FArgentina%2FBuenos_Aires`;
+    const res = await fetch(url, { signal: ctrl.signal, cache: "no-store" });
+    if (!res.ok) return false;
+    const c = (await res.json())?.current;
+    return esLluvia(Number(c?.weather_code) || 0, Number(c?.precipitation) || 0);
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+export async function pasaporteCheckin(_: ActionState, form: FormData): Promise<ActionState> {
+  if (isDemo) return DEMO;
+  const origen = String(form.get("origen") ?? "");
+  const destino = String(form.get("destino") ?? "");
+  if (!CIUDAD[origen] || !CIUDAD[destino]) return { ok: false, message: "Elegí de dónde venís y adónde vas" };
+  if (origen === destino) return { ok: false, message: "El origen y el destino tienen que ser distintos" };
+  const supabase = await serverClient();
+  const llueve = await lloviendoEnAcha();
+  const { data, error } = await supabase.rpc("pasaporte_checkin", { p_origen: origen, p_destino: destino, p_llueve: llueve });
+  if (error) return fail(error);
+  updateTag("pasaporte");
+  const r = data as { km: number; points: number; nuevas: string[] };
+  const extra = r.points > 0 ? ` +${r.points} pts.` : "";
+  return {
+    ok: true,
+    message: `¡Pasaporte sellado! Sumaste ${r.km.toLocaleString("es-AR")} km al contador de la comunidad.${extra}`,
+    data: { km: r.km, points: r.points, nuevas: (r.nuevas ?? []).join(",") },
+  };
 }

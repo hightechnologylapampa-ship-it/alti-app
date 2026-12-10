@@ -2,6 +2,7 @@ import "server-only";
 import { serverClient } from "./supabase/server";
 import { isDemo } from "./supabase/env";
 import type { LedgerEntry, Profile } from "./types";
+import type { MiInsignia, MiSello } from "./pasaporte";
 
 /** Usuario actual + perfil. Lee cookies: llamar sólo dentro de <Suspense>. */
 export async function getCurrentProfile(): Promise<Profile | null> {
@@ -60,4 +61,15 @@ export async function getMyRedemptions(userId: string) {
     .order("created_at", { ascending: false })
     .limit(10);
   return (data as unknown as { code: string; status: string; created_at: string; reward: { title: string } | null }[]) ?? [];
+}
+
+/** Mis sellos y mis insignias del Pasaporte de Viajero. */
+export async function getMyPasaporte(userId: string): Promise<{ sellos: MiSello[]; insignias: MiInsignia[] }> {
+  if (isDemo) return { sellos: [], insignias: [] };
+  const supabase = await serverClient();
+  const [sellos, insignias] = await Promise.all([
+    supabase.from("pasaporte_checkins").select("id,origen,destino,km,created_at").eq("user_id", userId).order("created_at", { ascending: false }).limit(30),
+    supabase.from("pasaporte_insignias").select("insignia,obtenida_at").eq("user_id", userId),
+  ]);
+  return { sellos: (sellos.data as MiSello[]) ?? [], insignias: (insignias.data as MiInsignia[]) ?? [] };
 }
