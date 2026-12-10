@@ -1,5 +1,6 @@
 import type { Aliado, News, Poi, Post, Review, ReviewStats, Reward, RouteAlert } from "./types";
 import type { TriviaRankRow } from "./trivia";
+import type { RankingRow } from "./ranking";
 import type { PlaylistTrack, RouteTip } from "./playlist";
 import { CIUDAD, kmViaje, type InsigniaId, type KmMes, type MuroEntry, type RutaMes } from "./pasaporte";
 import type { Postal, Pregunta } from "./rincon";
@@ -62,6 +63,34 @@ export const demoTriviaRanking: TriviaRankRow[] = [
   { pos: 3, display_name: "Familia Ríos", kind: "viajero", best_score: 1720, games: 3, is_me: false },
   { pos: 4, display_name: "Caro de Neuquén", kind: "viajero", best_score: 1410, games: 2, is_me: false },
   { pos: 5, display_name: "Nacho A.", kind: "local", best_score: 1295, games: 4, is_me: false },
+];
+
+/** Ranking de Alti Puntos de EJEMPLO. */
+const rk = (pos: number, display_name: string, kind: "local" | "viajero", points: number, lifetime_points: number, insignias = 0): RankingRow =>
+  ({ pos, display_name, kind, points, lifetime_points, insignias, is_me: false });
+
+export const demoRankingSemana: RankingRow[] = [
+  rk(1, "Lucía M.", "viajero", 185, 1240, 2),
+  rk(2, "Tomi", "local", 160, 3420, 3),
+  rk(3, "Familia Ríos", "viajero", 120, 410, 1),
+  rk(4, "Caro de Neuquén", "viajero", 95, 330),
+  rk(5, "Nacho A.", "local", 80, 1105, 1),
+  rk(6, "Gaby", "viajero", 65, 150),
+  rk(7, "Ruteros del Sur", "viajero", 50, 50),
+  rk(8, "Mari", "local", 40, 720, 1),
+];
+
+export const demoRankingTotal: RankingRow[] = [
+  rk(1, "Tomi", "local", 3420, 3420, 3),
+  rk(2, "Lucía M.", "viajero", 1240, 1240, 2),
+  rk(3, "Nacho A.", "local", 1105, 1105, 1),
+  rk(4, "Mari", "local", 720, 720, 1),
+  rk(5, "Familia Ríos", "viajero", 410, 410, 1),
+  rk(6, "Caro de Neuquén", "viajero", 330, 330),
+  rk(7, "Don Héctor", "local", 290, 290),
+  rk(8, "Gaby", "viajero", 150, 150),
+  rk(9, "Pato y Vale", "viajero", 120, 120),
+  rk(10, "Ruteros del Sur", "viajero", 50, 50),
 ];
 
 /** Pasaporte de Viajero: sellos de EJEMPLO (relativos a "ahora"). */

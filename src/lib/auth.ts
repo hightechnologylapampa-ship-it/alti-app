@@ -4,6 +4,7 @@ import { isDemo } from "./supabase/env";
 import type { LedgerEntry, Profile } from "./types";
 import type { MiInsignia, MiSello } from "./pasaporte";
 import type { Cupon } from "./cupones";
+import { RANKING_RPC, type RankingPeriodo, type RankingRow } from "./ranking";
 
 /** Usuario actual + perfil. Lee cookies: llamar sólo dentro de <Suspense>. */
 export async function getCurrentProfile(): Promise<Profile | null> {
@@ -118,4 +119,14 @@ export async function getMyCupon(userId: string): Promise<Cupon | null> {
     .limit(1)
     .maybeSingle();
   return (data as Cupon) ?? null;
+}
+
+/** Mi puesto en el ranking de Alti Puntos (null sin sesión o sin puntos en el período). */
+export async function getMyRanking(periodo: RankingPeriodo): Promise<RankingRow | null> {
+  if (isDemo) return null;
+  const supabase = await serverClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return null;
+  const { data } = await supabase.rpc(RANKING_RPC[periodo], { p_limit: 1 });
+  return ((data as RankingRow[]) ?? []).find((r) => r.is_me) ?? null;
 }
