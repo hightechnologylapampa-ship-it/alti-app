@@ -101,9 +101,15 @@ export default function Home() {
         </Card>
       </section>
 
-      <Card className="mt-3 flex items-center gap-4 overflow-hidden p-3">
+      <Card className="mt-3 overflow-hidden p-3">
+        <div className="flex items-center justify-between px-1 pb-3">
+          <p className="flex items-center gap-1.5 text-sm font-bold">
+            <BatteryCharging className="size-4 text-brand" /> Estación de carga
+          </p>
+          <Pill tone="brand">Gratis</Pill>
+        </div>
         <video
-          className="aspect-[27/40] w-2/5 max-w-[180px] shrink-0 rounded-xl border border-line bg-black object-cover"
+          className="mx-auto aspect-[9/16] w-full max-w-[300px] rounded-xl border border-line bg-black object-cover"
           src="/charging-station.mp4"
           poster="/charging-station.jpg"
           autoPlay
@@ -113,15 +119,6 @@ export default function Home() {
           preload="metadata"
           aria-label="Video de la estación de carga gratuita en el local"
         />
-        <div className="text-sm">
-          <Pill tone="brand">Gratis</Pill>
-          <p className="mt-2 flex items-center gap-1.5 font-bold">
-            <BatteryCharging className="size-4 text-brand" /> Estación de carga
-          </p>
-          <p className="mt-1 text-muted">
-            ¿Te quedaste sin batería en la ruta? Cargá tu celular gratis en el local mientras cargás combustible.
-          </p>
-        </div>
       </Card>
 
       <p className="mt-6 text-center text-xs text-muted">
