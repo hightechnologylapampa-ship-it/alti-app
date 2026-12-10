@@ -152,6 +152,43 @@ export async function toggleLike(postId: number): Promise<ActionState> {
   return { ok: true, message: "" };
 }
 
+// ---------------- Pulso de la Ruta ----------------
+
+const VOTE_MSG: Record<string, string> = {
+  confirmada: "¡Gracias! Confirmaste la alerta y le sumaste puntos a quien la reportó.",
+  renovada: "Alerta renovada: sigue visible para los que vienen.",
+  cerrada: "Cerraste tu alerta. ¡Gracias por avisar!",
+  anotado: "Anotado. Si otro viajero confirma, la alerta se cierra.",
+  descartada: "Listo, la alerta se cerró.",
+};
+
+export async function reportRouteAlert(_: ActionState, form: FormData): Promise<ActionState> {
+  if (isDemo) return DEMO;
+  const kind = String(form.get("kind") ?? "");
+  const tramo = String(form.get("tramo") ?? "").trim();
+  const note = String(form.get("note") ?? "").trim().slice(0, 80);
+  if (!kind) return { ok: false, message: "Elegí qué pasa en la ruta" };
+  if (tramo.length < 2) return { ok: false, message: "Elegí el tramo" };
+  const supabase = await serverClient();
+  const { data, error } = await supabase.rpc("report_route_alert", { p_kind: kind, p_tramo: tramo, p_note: note || null });
+  if (error) return fail(error);
+  updateTag("pulso");
+  const r = data as { merged: boolean; result: string };
+  if (r.merged) {
+    return { ok: true, message: r.result === "renovada" ? VOTE_MSG.renovada : "Ya estaba reportada: sumaste tu confirmación. ¡Gracias!" };
+  }
+  return { ok: true, message: "¡Alerta publicada! Sumás +10 pts cada vez que otro viajero la confirme." };
+}
+
+export async function voteRouteAlert(alertId: number, vote: "sigue" | "ya_no"): Promise<ActionState> {
+  if (isDemo) return DEMO;
+  const supabase = await serverClient();
+  const { data, error } = await supabase.rpc("vote_route_alert", { p_alert: alertId, p_vote: vote });
+  if (error) return fail(error);
+  updateTag("pulso");
+  return { ok: true, message: VOTE_MSG[data as string] ?? "Listo" };
+}
+
 // ---------------- Mostrador (staff) ----------------
 
 export async function staffCreatePurchaseCode(_: ActionState, form: FormData): Promise<ActionState> {

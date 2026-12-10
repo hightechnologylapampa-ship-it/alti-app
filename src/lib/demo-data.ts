@@ -1,4 +1,4 @@
-import type { Aliado, News, Poi, Post, Review, ReviewStats, Reward } from "./types";
+import type { Aliado, News, Poi, Post, Review, ReviewStats, Reward, RouteAlert } from "./types";
 
 /** Datos de ejemplo para el "modo demo" (sin Supabase configurado). */
 export const demoNews: News[] = [
@@ -40,3 +40,14 @@ export const demoAliados: Aliado[] = [
   { id: 1, nombre: "Parador (ejemplo)", rubro: "gastronomía", logo_url: null, descripcion: "Comida al paso, café y baños para viajeros. Ejemplo de comercio aliado con spot destacado en el mapa.", whatsapp: null, horarios: "Todos los días 7 a 23", link: null, direccion: "Ruta 152, General Acha", lat: -37.3672, lng: -64.5985, destacado_mapa: true },
   { id: 2, nombre: "Gomería (ejemplo)", rubro: "auto", logo_url: null, descripcion: "Reparación de cubiertas y auxilio. Ejemplo de comercio aliado sin spot en el mapa.", whatsapp: null, horarios: "Lun a Sáb 8 a 20", link: null, direccion: "General Acha", lat: null, lng: null, destacado_mapa: false },
 ];
+
+/** Alertas de EJEMPLO del Pulso de la Ruta (relativas a "ahora" para que nunca venzan en demo). */
+export function demoRouteAlerts(): RouteAlert[] {
+  const now = Date.now();
+  const at = (min: number) => new Date(now + min * 60_000).toISOString();
+  return [
+    { id: 1, kind: "pozo", tramo: "Padre Buodo ↔ Gral. Acha", note: "Km 12, mano a Acha. Bien profundo", confirmations: 4, denials: 0, created_at: at(-50), expires_at: at(190), author: { display_name: "Caro", kind: "viajero", pulso_validados: 27 } },
+    { id: 2, kind: "viento", tramo: "Gral. Acha ↔ Chacharramendi", note: null, confirmations: 2, denials: 0, created_at: at(-25), expires_at: at(95), author: { display_name: "Diego", kind: "local", pulso_validados: 4 } },
+    { id: 3, kind: "fila", tramo: "Estaciones de Gral. Acha", note: "Unos 15 min de espera", confirmations: 0, denials: 0, created_at: at(-8), expires_at: at(112), author: { display_name: "Sofi", kind: "viajero", pulso_validados: 0 } },
+  ];
+}

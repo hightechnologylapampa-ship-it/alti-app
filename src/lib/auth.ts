@@ -13,7 +13,7 @@ export async function getCurrentProfile(): Promise<Profile | null> {
   if (!user) return null;
   const { data } = await supabase
     .from("profiles")
-    .select("id,display_name,kind,city,role,points,lifetime_points")
+    .select("id,display_name,kind,city,role,points,lifetime_points,pulso_validados")
     .eq("id", user.id)
     .single();
   return (data as Profile) ?? null;
