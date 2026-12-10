@@ -54,20 +54,28 @@ export default function MapView({ store, pois, aliados = [] }: { store: { lat: n
         L.marker([p.lat, p.lng], { icon }).addTo(map!).bindPopup(el);
       });
 
-      // Spots destacados de comercios aliados: logo + aro Mango
+      // Spots destacados de comercios aliados: pin tipo gota con logo, aro y brillo Mango,
+      // estrella de "destacado" y pulso suave (misma familia visual que el pin de Alti).
+      const star = `<svg viewBox="0 0 24 24" width="11" height="11" fill="#000"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3l-5.9 3.3 1.3-6.6-4.9-4.6 6.6-.8z"/></svg>`;
       aliados.forEach((a) => {
         if (a.lat === null || a.lng === null) return;
         const inner = a.logo_url
           ? `<img src="${encodeURI(a.logo_url)}" alt="" style="width:100%;height:100%;object-fit:contain;border-radius:9999px;background:#fdfdfd"/>`
-          : `<span style="display:grid;place-items:center;width:100%;height:100%;border-radius:9999px;background:#ff8f15;color:#000;font-weight:700;font-size:14px"></span>`;
+          : `<span data-initial style="display:grid;place-items:center;width:100%;height:100%;border-radius:9999px;background:#ff8f15;color:#000;font-weight:800;font-size:16px"></span>`;
         const icon = L.divIcon({
           className: "",
-          html: `<div style="width:38px;height:38px;padding:3px;border-radius:9999px;background:#000;box-shadow:0 0 0 2px #ff8f15">${inner}</div>`,
-          iconSize: [38, 38],
-          iconAnchor: [19, 19],
+          html: `<div style="position:relative;width:48px;height:58px">
+            <span style="position:absolute;left:4px;top:4px;width:40px;height:40px;border-radius:9999px;background:rgb(255 143 21 / .28);animation:ping 2.2s infinite"></span>
+            <span style="position:absolute;left:18px;top:38px;width:12px;height:12px;background:#ff8f15;transform:rotate(45deg);border-radius:2px"></span>
+            <div style="position:absolute;left:4px;top:4px;width:40px;height:40px;padding:3px;border-radius:9999px;background:#000;box-shadow:0 0 0 3px #ff8f15,0 0 16px #ff8f15;box-sizing:border-box">${inner}</div>
+            <span style="position:absolute;right:0;top:0;width:18px;height:18px;border-radius:9999px;background:#ff8f15;border:2px solid #000;display:grid;place-items:center;box-sizing:border-box">${star}</span>
+          </div><style>@keyframes ping{75%,100%{transform:scale(1.8);opacity:0}}</style>`,
+          iconSize: [48, 58],
+          iconAnchor: [24, 52],
+          popupAnchor: [0, -48],
         });
         const marker = L.marker([a.lat, a.lng], { icon, zIndexOffset: 500 }).addTo(map!);
-        const initial = marker.getElement()?.querySelector("span");
+        const initial = marker.getElement()?.querySelector("[data-initial]");
         if (initial) initial.textContent = a.nombre.trim()[0]?.toUpperCase() ?? "";
         const el = document.createElement("div");
         el.innerHTML = `<b></b><br/><span style="color:#ff8f15;font-size:11px">Aliado verificado</span><br/><a style="color:#ff8f15">Ver perfil →</a>`;
