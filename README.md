@@ -30,6 +30,17 @@ Sin variables de entorno la app corre en **modo demo** con datos de ejemplo: sir
 Vercel → "Import project" → cargar las 3 variables de `.env.example` → Deploy.
 Imprimí un QR grande que apunte a `https://TU-DOMINIO/` para pegar en el surtidor, la puerta y el mostrador.
 
+## Playlist de la 152 con Spotify
+
+Los viajeros buscan temas desde `/playlist` y se suman directo a la playlist de Spotify, con la cuenta del dueño (nadie más necesita Spotify).
+
+1. Variables en Vercel: `SPOTIFY_CLIENT_ID`, `SPOTIFY_CLIENT_SECRET`, `NEXT_PUBLIC_SPOTIFY_PLAYLIST_ID`.
+2. En el Spotify Developer Dashboard, Redirect URI: `https://TU-DOMINIO/api/spotify/callback`.
+3. Con un usuario staff/admin de la app, abrir `https://TU-DOMINIO/api/spotify/auth` y entrar con la cuenta de Spotify **dueña de la playlist**. La pantalla muestra un token.
+4. Cargarlo en Vercel como `SPOTIFY_PLAYLIST_OWNER_REFRESH_TOKEN` y redeploy. Desde ahí `/api/spotify/auth` queda apagado (para regenerarlo: `SPOTIFY_AUTH_ENABLED=1`).
+
+Sin `SPOTIFY_CLIENT_ID`/`SECRET` la página vuelve al formulario manual (tema + artista).
+
 ## Qué editar primero
 
 | Qué | Dónde |

@@ -6,7 +6,9 @@ import { getCurrentProfile, getMyPlaylist } from "@/lib/auth";
 import { isDemo } from "@/lib/supabase/env";
 import { SPOTIFY_PLAYLIST_ID, SPOTIFY_PLAYLIST_URL, TEMAS_POR_SEMANA, PUNTOS_TEMA, type PlaylistTrack } from "@/lib/playlist";
 import { Card, DemoNotice, PageHeader, SectionTitle, Skeleton } from "@/components/ui";
+import { spotifyConfigured } from "@/lib/spotify";
 import { TrackForm } from "./track-form";
+import { TrackSearch } from "./track-search";
 import { VoteButton } from "./vote-button";
 import { TrackLink } from "./track-link";
 
@@ -47,7 +49,6 @@ export default function PlaylistPage() {
 }
 
 function SpotifyCard() {
-  const href = SPOTIFY_PLAYLIST_URL || "#sumar";
   const external = !!SPOTIFY_PLAYLIST_URL;
   return (
     <Card className="relative overflow-hidden border-mango/40 bg-zeus">
@@ -72,8 +73,7 @@ function SpotifyCard() {
       )}
       <div className="relative mt-4 grid grid-cols-2 gap-2 text-sm font-bold">
         <a
-          href={href}
-          {...(external ? { target: "_blank", rel: "noopener" } : {})}
+          href="#sumar"
           className="col-span-2 flex h-12 items-center justify-center gap-2 rounded-xl bg-[#1ed760] text-black active:scale-[0.98]"
         >
           Sumá tu tema 🎵
@@ -126,9 +126,14 @@ async function Podio() {
 async function Sumar() {
   const profile = await getCurrentProfile();
   const mio = profile ? await getMyPlaylist(profile.id) : null;
+  const restantes = mio ? Math.max(0, TEMAS_POR_SEMANA - mio.sumadosSemana) : TEMAS_POR_SEMANA;
   return (
     <Card>
-      <TrackForm loggedIn={!!profile} restantes={mio ? Math.max(0, TEMAS_POR_SEMANA - mio.sumadosSemana) : TEMAS_POR_SEMANA} />
+      {profile && spotifyConfigured() ? (
+        <TrackSearch restantes={restantes} />
+      ) : (
+        <TrackForm loggedIn={!!profile} restantes={restantes} />
+      )}
       <p className="mt-3 text-center text-[11px] text-muted">+{PUNTOS_TEMA} Alti Puntos por tema · {TEMAS_POR_SEMANA} temas por semana</p>
     </Card>
   );
