@@ -12,6 +12,7 @@ import { BrandLockup } from "@/components/logo";
 import { BrandsStrip } from "@/components/brands-strip";
 import { StoreInfo } from "@/components/store-info";
 import { InstallPrompt } from "@/components/install-prompt";
+import { TodayWeather } from "@/components/today-weather";
 
 
 /**
@@ -27,7 +28,11 @@ export default function Home() {
         <OpenStatus />
       </header>
 
-      <section className="mt-6">
+      <div className="mt-3">
+        <TodayWeather />
+      </div>
+
+      <section className="mt-4">
         <h1 className="text-[28px] leading-[1.1] font-bold tracking-tight">
           ¿Parando a cargar?
           <br />
