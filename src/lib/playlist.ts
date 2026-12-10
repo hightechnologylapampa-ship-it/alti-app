@@ -3,16 +3,18 @@
  */
 
 /**
- * Playlist colaborativa de Spotify que suena en el local.
- * Pegá acá (o en la variable NEXT_PUBLIC_SPOTIFY_PLAYLIST_URL de Vercel) el link
- * de invitación de la playlist: en Spotify → la playlist → "Invitar colaboradores"
- * → copiar link. Queda algo como https://open.spotify.com/playlist/XXXX?pt=YYYY
- * Sin link, la app igual funciona: los temas se suman y votan desde acá.
+ * Playlist de Spotify que suena en el local.
+ * NEXT_PUBLIC_SPOTIFY_PLAYLIST_ID (en Vercel) es el ID de la playlist: los temas que
+ * se buscan desde la app se agregan ahí con la cuenta del dueño (ver src/lib/spotify.ts).
+ * NEXT_PUBLIC_SPOTIFY_PLAYLIST_URL sigue funcionando como alternativa (se saca el ID del link).
  */
-export const SPOTIFY_PLAYLIST_URL = process.env.NEXT_PUBLIC_SPOTIFY_PLAYLIST_URL ?? "";
+const URL_ENV = process.env.NEXT_PUBLIC_SPOTIFY_PLAYLIST_URL ?? "";
 
 /** ID de la playlist (para el reproductor embebido, que no requiere login). */
-export const SPOTIFY_PLAYLIST_ID = SPOTIFY_PLAYLIST_URL.match(/playlist[/:]([A-Za-z0-9]{22})/)?.[1] ?? null;
+export const SPOTIFY_PLAYLIST_ID =
+  process.env.NEXT_PUBLIC_SPOTIFY_PLAYLIST_ID || URL_ENV.match(/playlist[/:]([A-Za-z0-9]{22})/)?.[1] || null;
+
+export const SPOTIFY_PLAYLIST_URL = URL_ENV || (SPOTIFY_PLAYLIST_ID ? `https://open.spotify.com/playlist/${SPOTIFY_PLAYLIST_ID}` : "");
 
 export const TEMAS_POR_SEMANA = 2;
 export const PUNTOS_TEMA = 5;
