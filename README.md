@@ -15,7 +15,7 @@ Sin variables de entorno la app corre en **modo demo** con datos de ejemplo: sir
 ## Conectar Supabase (plan gratuito)
 
 1. Crear proyecto en https://supabase.com (región São Paulo, la más cercana).
-2. **SQL Editor** → pegar y ejecutar `supabase/migrations/0001_init.sql`, luego `supabase/seed.sql` y luego `supabase/migrations/0002_comercios_aliados.sql` y luego `supabase/migrations/0003_pulso_de_la_ruta.sql`, `supabase/migrations/0004_login_google.sql` `supabase/migrations/0005_trivia_rutera.sql`, `supabase/migrations/0006_pasaporte_viajero.sql`, `supabase/migrations/0007_playlist_tips.sql` `supabase/migrations/0008_rincon_mate.sql` y `supabase/migrations/0012_cupones.sql`.
+2. **SQL Editor** → pegar y ejecutar `supabase/migrations/0001_init.sql`, luego `supabase/seed.sql` y luego `supabase/migrations/0002_comercios_aliados.sql` y luego `supabase/migrations/0003_pulso_de_la_ruta.sql`, `supabase/migrations/0004_login_google.sql` `supabase/migrations/0005_trivia_rutera.sql`, `supabase/migrations/0006_pasaporte_viajero.sql`, `supabase/migrations/0007_playlist_tips.sql` `supabase/migrations/0008_rincon_mate.sql`, `supabase/migrations/0009_estado_ruta.sql`, `supabase/migrations/0010_ranking.sql` y `supabase/migrations/0012_cupones.sql`.
 3. **Authentication → URL Configuration**: Site URL = tu dominio; agregar `https://TU-DOMINIO/auth/callback` (y `http://localhost:3000/auth/callback`) en Redirect URLs.
    - **Login con Google** (opcional, recomendado): seguir [docs/LOGIN-GOOGLE.md](docs/LOGIN-GOOGLE.md). El botón aparece solo cuando el proveedor está activo.
 4. Copiar `.env.example` a `.env.local` y completar URL + anon key (Project Settings → API).
@@ -68,7 +68,7 @@ Con 100+ puntos el cliente genera en **Mis puntos** (`/puntos`, atajo `/mi-cuent
 | Puntos del mapa, premios, novedades | Supabase → Table Editor (`pois`, `rewards`, `news`) |
 | Reglas de puntos | `supabase/migrations/0001_init.sql` (fuente de verdad) + `src/lib/gamification.ts` (textos) |
 | Comercios aliados, spots del mapa, novedades patrocinadas y premios de aliados | Supabase → `comercios_aliados`, `news.aliado_id`, `rewards.aliado_id` (ver ejemplos en `0002_comercios_aliados.sql`) |
-| Pulso de la Ruta: tipos de alerta, tramos, rangos | `src/lib/pulso.ts` (textos) + `supabase/migrations/0003_pulso_de_la_ruta.sql` (vencimientos y puntos) |
+| Pulso / Estado de la Ruta (`/ruta`): tipos de alerta, tramos, rangos | `src/lib/pulso.ts` (textos) + `supabase/migrations/0003_pulso_de_la_ruta.sql` (vencimientos y votos) + `supabase/migrations/0009_estado_ruta.sql` (neblina/corte/otro, km, resolver, +5 pts por reporte) |
 | Trivia Rutera: preguntas y reglas de puntaje | `src/lib/trivia.ts` (preguntas, se editan acá) + `supabase/migrations/0005_trivia_rutera.sql` (puntaje, ranking semanal y Alti Puntos) |
 | Pasaporte de Viajero: ciudades, insignias y km | `src/lib/pasaporte.ts` (ciudades e insignias) + `supabase/migrations/0006_pasaporte_viajero.sql` (check-in, insignias, contador del mes, muro) |
 | Rincón del Mate: libro de visitas, red de auxilio, moderación | `src/lib/rincon.ts` (textos y límites) + `supabase/migrations/0008_rincon_mate.sql` (puntos, reglas; para ocultar algo: `visible = false` en `visitas`, `auxilio_preguntas` o `auxilio_respuestas`) |

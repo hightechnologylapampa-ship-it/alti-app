@@ -4,12 +4,12 @@ import { useActionState, useState } from "react";
 import Link from "next/link";
 import { X } from "lucide-react";
 import { reportRouteAlert, type ActionState } from "@/lib/actions";
-import { ALERT_GROUPS, ALERT_KIND, DEFAULT_TRAMO, TRAMO_GROUPS, TRAMOS, type RouteAlertKind } from "@/lib/pulso";
+import { ALERT_GROUPS, ALERT_KIND, DEFAULT_TRAMO, NOTE_MAX, TRAMO_GROUPS, TRAMOS, type RouteAlertKind } from "@/lib/pulso";
 import { FormMessage, SubmitButton } from "@/components/form-bits";
 
 const LAST_TRAMO = "alti:pulso:tramo";
 
-export function PulsoReporter({ loggedIn }: { loggedIn: boolean }) {
+export function PulsoReporter({ loggedIn, next = "/comunidad" }: { loggedIn: boolean; next?: string }) {
   const [kind, setKind] = useState<RouteAlertKind | null>(null);
   const [tramo, setTramo] = useState<string>(DEFAULT_TRAMO);
   const [ruta, setRuta] = useState<string>(TRAMO_GROUPS[0].ruta);
@@ -57,7 +57,7 @@ export function PulsoReporter({ loggedIn }: { loggedIn: boolean }) {
                   {inner}
                 </button>
               ) : (
-                <Link key={k.kind} href="/ingresar?next=/comunidad" className={cls}>
+                <Link key={k.kind} href={`/ingresar?next=${next}`} className={cls}>
                   {inner}
                 </Link>
               );
@@ -122,12 +122,25 @@ export function PulsoReporter({ loggedIn }: { loggedIn: boolean }) {
           <p className="text-[11px] text-ink/80">
             📍 {TRAMOS.find((t) => t.label === tramo)?.detalle ?? tramo}
           </p>
-          <input
-            name="note"
-            maxLength={80}
-            placeholder="Detalle opcional (ej: km 12, mano a Acha)"
-            className="h-11 w-full rounded-xl border border-line bg-surface-2 px-3 text-base outline-none placeholder:text-muted/70 focus:border-mango"
-          />
+          <div className="flex gap-2">
+            <input
+              name="note"
+              maxLength={NOTE_MAX}
+              placeholder={kind === "otro" ? "¿Qué pasa? (ej: auto detenido en la banquina)" : "Detalle opcional (ej: mano a Acha)"}
+              required={kind === "otro"}
+              className="h-11 min-w-0 flex-1 rounded-xl border border-line bg-surface-2 px-3 text-base outline-none placeholder:text-muted/70 focus:border-mango"
+            />
+            <input
+              name="km"
+              type="number"
+              inputMode="numeric"
+              min={0}
+              max={999}
+              placeholder="Km"
+              aria-label="Km aproximado (opcional)"
+              className="h-11 w-20 shrink-0 rounded-xl border border-line bg-surface-2 px-3 text-base outline-none placeholder:text-muted/70 focus:border-mango"
+            />
+          </div>
           <SubmitButton className="h-11">Avisar a la ruta</SubmitButton>
         </form>
       )}

@@ -111,7 +111,8 @@ export async function getRouteAlerts(): Promise<RouteAlert[]> {
   if (isDemo) return demo.demoRouteAlerts();
   const { data } = await publicClient()
     .from("route_alerts")
-    .select("id,kind,tramo,note,confirmations,denials,created_at,expires_at,author:profiles(display_name,kind,pulso_validados)")
+    // "*": sigue andando aunque todavía no se haya corrido 0009_estado_ruta.sql (km)
+    .select("*,author:profiles(display_name,kind,pulso_validados)")
     .gt("expires_at", new Date().toISOString())
     .order("confirmations", { ascending: false })
     .order("created_at", { ascending: false })

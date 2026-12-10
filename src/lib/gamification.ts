@@ -4,6 +4,7 @@ export const POINT_RULES = [
   { action: "Compra verificada", points: "+10 c/ $1.000" },
   { action: "Reseña verificada", points: "+30" },
   { action: "Publicar en la Bitácora", points: "+5 (3 por día)" },
+  { action: "Reportar el estado de la ruta", points: "+5 (3 por día)" },
   { action: "Alerta del Pulso confirmada por otro viajero", points: "+10 (hasta 3 por alerta)" },
   { action: "Sellar el Pasaporte de Viajero", points: "+10 (1 por día)" },
   { action: "Postal en el Libro de visitas", points: "+10 (1 por día)" },

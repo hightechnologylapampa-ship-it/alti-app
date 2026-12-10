@@ -16,6 +16,7 @@ import { TodayWeather } from "@/components/today-weather";
 import { TriviaBanner } from "@/components/trivia-banner";
 import { PlaylistBanner } from "@/components/playlist-banner";
 import { KmComunidad } from "@/components/km-comunidad";
+import { RutaBanner } from "@/components/ruta-banner";
 import { RinconContador } from "@/components/rincon-contador";
 import { RankingWidget } from "@/components/ranking-widget";
 
@@ -68,6 +69,9 @@ export default function Home() {
         <QuickAction href="/aliados" icon={<Store className="size-5" />} title="Aliados y tips" desc="Dónde comer, baños, mate" tone="brand" />
       </section>
 
+      <Suspense fallback={<Skeleton className="mt-3 h-[78px]" />}>
+        <RutaBanner className="mt-3" />
+      </Suspense>
       <Suspense fallback={<Skeleton className="mt-3 h-[84px]" />}>
         <RinconContador className="mt-3" />
       </Suspense>
