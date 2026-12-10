@@ -73,3 +73,34 @@ export async function getMyPasaporte(userId: string): Promise<{ sellos: MiSello[
   ]);
   return { sellos: (sellos.data as MiSello[]) ?? [], insignias: (insignias.data as MiInsignia[]) ?? [] };
 }
+
+/** Temas que voté esta semana y temas que sumé esta semana (Playlist de la 152). */
+export async function getMyPlaylist(userId: string): Promise<{ votados: number[]; mios: number[]; sumadosSemana: number }> {
+  if (isDemo) return { votados: [], mios: [], sumadosSemana: 0 };
+  const supabase = await serverClient();
+  const { data: semana } = await supabase.rpc("playlist_week", { p_offset: 0 });
+  const [votos, mios] = await Promise.all([
+    supabase.from("playlist_votes").select("track_id").eq("user_id", userId).eq("semana", semana as string),
+    supabase.from("playlist_tracks").select("id,semana").eq("user_id", userId),
+  ]);
+  const misTemas = (mios.data as { id: number; semana: string }[]) ?? [];
+  return {
+    votados: ((votos.data as { track_id: number }[]) ?? []).map((v) => v.track_id),
+    mios: misTemas.map((t) => t.id),
+    sumadosSemana: misTemas.filter((t) => t.semana === semana).length,
+  };
+}
+
+/** Tips que marqué como útiles y tips propios. */
+export async function getMyTips(userId: string): Promise<{ utiles: number[]; mios: number[] }> {
+  if (isDemo) return { utiles: [], mios: [] };
+  const supabase = await serverClient();
+  const [utiles, mios] = await Promise.all([
+    supabase.from("route_tip_utiles").select("tip_id").eq("user_id", userId),
+    supabase.from("route_tips").select("id").eq("user_id", userId),
+  ]);
+  return {
+    utiles: ((utiles.data as { tip_id: number }[]) ?? []).map((u) => u.tip_id),
+    mios: ((mios.data as { id: number }[]) ?? []).map((t) => t.id),
+  };
+}

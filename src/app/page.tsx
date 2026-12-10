@@ -14,6 +14,7 @@ import { StoreInfo } from "@/components/store-info";
 import { InstallPrompt } from "@/components/install-prompt";
 import { TodayWeather } from "@/components/today-weather";
 import { TriviaBanner } from "@/components/trivia-banner";
+import { PlaylistBanner } from "@/components/playlist-banner";
 import { KmComunidad } from "@/components/km-comunidad";
 
 
@@ -62,10 +63,11 @@ export default function Home() {
         <QuickAction href="/novedades" icon={<Gift className="size-5" />} title="Beneficios" desc="Descuentos de hoy" tone="points" />
         <QuickAction href="/canjear" icon={<QrCode className="size-5" />} title="Sumar puntos" desc="Escaneá tu ticket" tone="brand" />
         <QuickAction href={links.whatsapp} external icon={<MessageCircle className="size-5" />} title="Consultar" desc="Por WhatsApp" tone="ok" />
-        <QuickAction href="/aliados" icon={<Store className="size-5" />} title="Aliados" desc="Comercios de la ruta" tone="brand" />
+        <QuickAction href="/aliados" icon={<Store className="size-5" />} title="Aliados y tips" desc="Dónde comer, baños, mate" tone="brand" />
       </section>
 
       <TriviaBanner className="mt-3" />
+      <PlaylistBanner className="mt-3" />
 
       <Link href="/conocenos" className="relative mt-3 flex h-28 items-end overflow-hidden rounded-2xl border border-line">
         {/* eslint-disable-next-line @next/next/no-img-element */}

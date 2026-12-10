@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BadgeCheck, Clock, ExternalLink, MapPin, MessageCircle, Navigation, Store } from "lucide-react";
-import { getAliados } from "@/lib/data";
+import { getAliados, getRouteTips } from "@/lib/data";
+import { getCurrentProfile, getMyTips } from "@/lib/auth";
+import { PUNTOS_TIP } from "@/lib/playlist";
 import { links, STORE } from "@/lib/config";
 import { isDemo } from "@/lib/supabase/env";
 import { AliadoLogo } from "@/components/aliado-logo";
-import { DemoNotice, PageHeader, Pill, Skeleton } from "@/components/ui";
+import { Card, DemoNotice, PageHeader, Pill, Skeleton } from "@/components/ui";
+import { TipForm } from "./tip-form";
+import { TipsList } from "./tips-list";
 import type { Aliado } from "@/lib/types";
 
-export const metadata: Metadata = { title: "Comercios aliados" };
+export const metadata: Metadata = { title: "Comercios aliados y Tips de Viajeros" };
 
 const sumate = `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent("Hola Alti! Tengo un comercio y quiero sumarme como aliado en la app.")}`;
 
@@ -19,6 +23,10 @@ export default function AliadosPage() {
         Comercios de la zona verificados por nosotros. Mostrá la app y aprovechá sus beneficios.
       </PageHeader>
       {isDemo && <div className="mb-4"><DemoNotice /></div>}
+      <a href="#tips" className="mb-4 flex items-center justify-between rounded-2xl border border-line bg-surface px-4 py-3 text-sm">
+        <span>🧉 <span className="font-bold">Tips de Viajeros:</span> <span className="text-muted">dónde comer, baños, mate…</span></span>
+        <span className="font-bold text-mango">Ver ↓</span>
+      </a>
       <Suspense fallback={<Skeleton className="h-64" />}>
         <List />
       </Suspense>
@@ -35,6 +43,31 @@ export default function AliadosPage() {
           <span className="text-muted">Sumate como aliado y llegá a los viajeros que paran en Ruta 152.</span>
         </span>
       </a>
+
+      <section id="tips" className="mt-8 scroll-mt-4">
+        <p className="text-xs font-bold tracking-widest text-brand uppercase">De viajero a viajero</p>
+        <h2 className="mt-1 text-xl font-bold tracking-tight">Tips de Viajeros</h2>
+        <p className="mt-1 mb-4 text-sm text-muted">
+          Dónde comer bien, qué parador tiene los mejores baños, dónde comprar algo rico para el mate. Recomendaciones reales de la comunidad: nadie paga por aparecer acá.
+        </p>
+        <Suspense fallback={<Skeleton className="h-96" />}>
+          <Tips />
+        </Suspense>
+      </section>
+    </>
+  );
+}
+
+async function Tips() {
+  const [tips, profile] = await Promise.all([getRouteTips(), getCurrentProfile()]);
+  const mio = profile ? await getMyTips(profile.id) : { utiles: [], mios: [] };
+  return (
+    <>
+      <Card className="mb-5 border-mango/40">
+        <TipForm loggedIn={!!profile} />
+        <p className="mt-3 text-center text-[11px] text-muted">+{PUNTOS_TIP} Alti Puntos por tip (hasta 2 por día)</p>
+      </Card>
+      <TipsList tips={tips} utiles={mio.utiles} mios={mio.mios} loggedIn={!!profile} />
     </>
   );
 }
