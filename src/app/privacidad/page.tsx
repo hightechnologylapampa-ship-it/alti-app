@@ -34,6 +34,7 @@ export default function PrivacidadPage() {
         <H>Qué datos recolectamos</H>
         <ul>
           <li><b>Email</b>: para que puedas ingresar con un código, sin contraseña.</li>
+          <li><b>Cuenta de Google</b> (si elegís “Continuar con Google”): solo tu nombre, email y foto de perfil. Nunca vemos tu contraseña.</li>
           <li><b>Perfil</b>: el nombre que elijas mostrar, si sos viajero o de la zona y, si querés, tu ciudad.</li>
           <li><b>Actividad en la app</b>: puntos, compras que registrás con el código del mostrador, canjes, reseñas, publicaciones y “me gusta” en la comunidad.</li>
           <li><b>Datos técnicos mínimos</b>: una cookie de sesión para mantenerte conectado y registros técnicos del servidor (como dirección IP y tipo de navegador) que usamos solo para seguridad y para que la app funcione.</li>

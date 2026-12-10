@@ -15,8 +15,9 @@ Sin variables de entorno la app corre en **modo demo** con datos de ejemplo: sir
 ## Conectar Supabase (plan gratuito)
 
 1. Crear proyecto en https://supabase.com (región São Paulo, la más cercana).
-2. **SQL Editor** → pegar y ejecutar `supabase/migrations/0001_init.sql`, luego `supabase/seed.sql` y luego `supabase/migrations/0002_comercios_aliados.sql` y luego `supabase/migrations/0003_pulso_de_la_ruta.sql`.
+2. **SQL Editor** → pegar y ejecutar `supabase/migrations/0001_init.sql`, luego `supabase/seed.sql` y luego `supabase/migrations/0002_comercios_aliados.sql` y luego `supabase/migrations/0003_pulso_de_la_ruta.sql` y `supabase/migrations/0004_login_google.sql`.
 3. **Authentication → URL Configuration**: Site URL = tu dominio; agregar `https://TU-DOMINIO/auth/callback` (y `http://localhost:3000/auth/callback`) en Redirect URLs.
+   - **Login con Google** (opcional, recomendado): seguir [docs/LOGIN-GOOGLE.md](docs/LOGIN-GOOGLE.md). El botón aparece solo cuando el proveedor está activo.
 4. Copiar `.env.example` a `.env.local` y completar URL + anon key (Project Settings → API).
 5. Ingresar en la app con tu email y, en **SQL Editor**, convertirte en staff:
    ```sql

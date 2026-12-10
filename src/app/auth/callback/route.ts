@@ -3,7 +3,8 @@ import type { EmailOtpType } from "@supabase/supabase-js";
 import { serverClient } from "@/lib/supabase/server";
 
 /**
- * Destino del enlace del email (alternativa al código de 6 dígitos).
+ * Destino del ingreso con Google y del enlace del email (alternativa al código de 6 dígitos).
+ * - Google (`via=google`): vuelve con `code` (PKCE) o con `error` si la persona canceló.
  * - `token_hash` + `type`: funciona en cualquier navegador (plantilla recomendada).
  * - `code` (PKCE): solo funciona en el mismo navegador donde se pidió el ingreso.
  * Si falla, vuelve a /ingresar sugiriendo usar el código.
@@ -16,6 +17,7 @@ export async function GET(request: NextRequest) {
   const next = searchParams.get("next") ?? "/puntos";
   const safeNext = next.startsWith("/") && !next.startsWith("//") ? next : "/puntos";
 
+  const fromGoogle = searchParams.get("via") === "google";
   const supabase = await serverClient();
   let ok = false;
   if (tokenHash) {
@@ -28,6 +30,6 @@ export async function GET(request: NextRequest) {
   if (ok) return NextResponse.redirect(new URL(safeNext, origin));
   const back = new URL("/ingresar", origin);
   back.searchParams.set("next", safeNext);
-  back.searchParams.set("error", "link");
+  back.searchParams.set("error", fromGoogle ? "google" : "link");
   return NextResponse.redirect(back);
 }
