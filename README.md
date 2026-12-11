@@ -15,7 +15,7 @@ Sin variables de entorno la app corre en **modo demo** con datos de ejemplo: sir
 ## Conectar Supabase (plan gratuito)
 
 1. Crear proyecto en https://supabase.com (región São Paulo, la más cercana).
-2. **SQL Editor** → pegar y ejecutar `supabase/migrations/0001_init.sql`, luego `supabase/seed.sql` y luego `supabase/migrations/0002_comercios_aliados.sql` y luego `supabase/migrations/0003_pulso_de_la_ruta.sql`, `supabase/migrations/0004_login_google.sql` `supabase/migrations/0005_trivia_rutera.sql`, `supabase/migrations/0006_pasaporte_viajero.sql`, `supabase/migrations/0007_playlist_tips.sql` `supabase/migrations/0008_rincon_mate.sql`, `supabase/migrations/0009_estado_ruta.sql`, `supabase/migrations/0010_ranking.sql` y `supabase/migrations/0012_cupones.sql`.
+2. **SQL Editor** → pegar y ejecutar `supabase/migrations/0001_init.sql`, luego `supabase/seed.sql` y luego `supabase/migrations/0002_comercios_aliados.sql` y luego `supabase/migrations/0003_pulso_de_la_ruta.sql`, `supabase/migrations/0004_login_google.sql` `supabase/migrations/0005_trivia_rutera.sql`, `supabase/migrations/0006_pasaporte_viajero.sql`, `supabase/migrations/0007_playlist_tips.sql` `supabase/migrations/0008_rincon_mate.sql`, `supabase/migrations/0009_estado_ruta.sql`, `supabase/migrations/0010_ranking.sql`, `supabase/migrations/0012_cupones.sql` y `supabase/migrations/0014_resenas_app.sql`.
 3. **Authentication → URL Configuration**: Site URL = tu dominio; agregar `https://TU-DOMINIO/auth/callback` (y `http://localhost:3000/auth/callback`) en Redirect URLs.
    - **Login con Google** (opcional, recomendado): seguir [docs/LOGIN-GOOGLE.md](docs/LOGIN-GOOGLE.md). El botón aparece solo cuando el proveedor está activo.
 4. Copiar `.env.example` a `.env.local` y completar URL + anon key (Project Settings → API).
@@ -72,6 +72,7 @@ Con 100+ puntos el cliente genera en **Mis puntos** (`/puntos`, atajo `/mi-cuent
 | Trivia Rutera: preguntas y reglas de puntaje | `src/lib/trivia.ts` (preguntas, se editan acá) + `supabase/migrations/0005_trivia_rutera.sql` (puntaje, ranking semanal y Alti Puntos) |
 | Pasaporte de Viajero: ciudades, insignias y km | `src/lib/pasaporte.ts` (ciudades e insignias) + `supabase/migrations/0006_pasaporte_viajero.sql` (check-in, insignias, contador del mes, muro) |
 | Rincón del Mate: libro de visitas, red de auxilio, moderación | `src/lib/rincon.ts` (textos y límites) + `supabase/migrations/0008_rincon_mate.sql` (puntos, reglas; para ocultar algo: `visible = false` en `visitas`, `auxilio_preguntas` o `auxilio_respuestas`) |
+| Reseñas de la app (`/opiniones`): 1 por usuario, editable, moderación | `src/app/opiniones/` + `supabase/migrations/0014_resenas_app.sql` (para ocultar una: `hidden = true` en `app_reviews`) |
 | Reseñas de Google (carga manual) | `src/data/googleReviews.ts` |
 | Reseñas de Google (automático) | Variables `NEXT_PUBLIC_GOOGLE_PLACE_ID` y `GOOGLE_PLACES_API_KEY` en Vercel |
 | Colores y tipografía del Brandbook | `src/app/globals.css` y `src/app/layout.tsx` |

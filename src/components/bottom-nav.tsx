@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Coffee, Home, MapPin, MessagesSquare, Star, Trophy } from "lucide-react";
+import { Coffee, Home, MapPin, MessagesSquare, Smartphone, Star, Trophy } from "lucide-react";
 
 const items = [
   { href: "/", label: "Inicio", icon: Home },
@@ -10,6 +10,7 @@ const items = [
   { href: "/comunidad", label: "Bitácora", icon: MessagesSquare },
   { href: "/rincon", label: "Rincón", icon: Coffee },
   { href: "/resenas", label: "Reseñas", icon: Star },
+  { href: "/opiniones", label: "Calificá", icon: Smartphone },
   { href: "/puntos", label: "Puntos", icon: Trophy },
 ] as const;
 
@@ -20,7 +21,7 @@ export function BottomNav() {
       aria-label="Navegación principal"
       className="pb-safe fixed inset-x-0 bottom-0 z-[1000] border-t border-black bg-zeus/95 backdrop-blur-xl"
     >
-      <ul className="mx-auto grid max-w-md grid-cols-6">
+      <ul className="mx-auto grid max-w-md grid-cols-7">
         {items.map(({ href, label, icon: Icon }) => {
           const active = href === "/" ? pathname === "/" : pathname.startsWith(href);
           return (

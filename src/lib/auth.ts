@@ -1,7 +1,7 @@
 import "server-only";
 import { serverClient } from "./supabase/server";
 import { isDemo } from "./supabase/env";
-import type { LedgerEntry, Profile } from "./types";
+import type { AppReview, LedgerEntry, Profile } from "./types";
 import type { MiInsignia, MiSello } from "./pasaporte";
 import type { Cupon } from "./cupones";
 import { RANKING_RPC, type RankingPeriodo, type RankingRow } from "./ranking";
@@ -20,6 +20,18 @@ export async function getCurrentProfile(): Promise<Profile | null> {
     .eq("id", user.id)
     .single();
   return (data as Profile) ?? null;
+}
+
+/** La reseña de la app del usuario actual (para editarla), o null. */
+export async function getMyAppReview(userId: string): Promise<Pick<AppReview, "rating" | "comment" | "created_at" | "updated_at"> | null> {
+  if (isDemo) return null;
+  const supabase = await serverClient();
+  const { data } = await supabase
+    .from("app_reviews")
+    .select("rating,comment,created_at,updated_at")
+    .eq("user_id", userId)
+    .maybeSingle();
+  return data ?? null;
 }
 
 export async function getMyLedger(userId: string): Promise<LedgerEntry[]> {

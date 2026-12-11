@@ -3,7 +3,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { publicClient } from "./supabase/public";
 import { isDemo } from "./supabase/env";
 import * as demo from "./demo-data";
-import type { Aliado, News, Poi, Post, Review, ReviewStats, Reward, RouteAlert } from "./types";
+import type { Aliado, AppReview, AppReviewStats, News, Poi, Post, Review, ReviewStats, Reward, RouteAlert } from "./types";
 import type { TriviaRankRow } from "./trivia";
 import { RANKING_RPC, type RankingPeriodo, type RankingRow } from "./ranking";
 import type { PlaylistTrack, RouteTip } from "./playlist";
@@ -49,6 +49,33 @@ export async function getReviewStats(): Promise<ReviewStats> {
   if (isDemo) return demo.demoStats;
   const { data } = await publicClient().from("review_stats").select("*").single();
   return (data as ReviewStats) ?? { total: 0, avg_service: null, avg_product: null };
+}
+
+/** Reseñas de la app (página /opiniones): más recientes primero. */
+export async function getAppReviews(limit = 50): Promise<AppReview[]> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("app-reviews");
+  if (isDemo) return demo.demoAppReviews.slice(0, limit);
+  const { data } = await publicClient()
+    .from("app_reviews")
+    .select("id,rating,comment,created_at,updated_at,author:profiles(display_name,kind)")
+    .eq("hidden", false)
+    .order("created_at", { ascending: false })
+    .limit(limit);
+  return (data as unknown as AppReview[]) ?? [];
+}
+
+export async function getAppReviewStats(): Promise<AppReviewStats> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("app-reviews");
+  if (isDemo) {
+    const r = demo.demoAppReviews;
+    return { total: r.length, promedio: r.length ? Math.round((r.reduce((a, b) => a + b.rating, 0) / r.length) * 10) / 10 : null };
+  }
+  const { data } = await publicClient().from("app_review_stats").select("*").single();
+  return (data as AppReviewStats) ?? { total: 0, promedio: null };
 }
 
 export async function getPosts(limit = 30): Promise<Post[]> {
