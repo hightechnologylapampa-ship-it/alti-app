@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Suspense } from "react";
-import { BatteryCharging, Gift, MessageCircle, QrCode, ShieldCheck, Sparkles, Store } from "lucide-react";
+import { BatteryCharging, ChevronRight, Gift, MessageCircle, QrCode, ShieldCheck, Smartphone, Sparkles, Store } from "lucide-react";
 import { getNews } from "@/lib/data";
 import { getGoogleReviews } from "@/lib/google-reviews";
 import { GoogleRatingSummary } from "@/components/google-reviews";
@@ -110,6 +110,19 @@ export default function Home() {
       <Suspense fallback={<Skeleton className="h-20" />}>
         <RatingSummary />
       </Suspense>
+      <Link
+        href="/opiniones"
+        className="mt-3 flex items-center gap-3 rounded-2xl border border-line bg-surface/90 p-4 transition active:scale-[0.98]"
+      >
+        <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-brand/15 text-brand">
+          <Smartphone className="size-5" />
+        </span>
+        <span className="flex-1">
+          <span className="block font-bold">Calificá la app</span>
+          <span className="block text-xs text-muted">Contanos qué te sirvió en el viaje</span>
+        </span>
+        <ChevronRight className="size-5 text-muted" />
+      </Link>
 
       <SectionTitle title="Seguí tu ruta" />
       <StoreInfo />
