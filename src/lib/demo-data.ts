@@ -1,4 +1,4 @@
-import type { Aliado, News, Poi, Post, Review, ReviewStats, Reward, RouteAlert } from "./types";
+import type { Aliado, AppReview, News, Poi, Post, Review, ReviewStats, Reward, RouteAlert } from "./types";
 import type { TriviaRankRow } from "./trivia";
 import type { RankingRow } from "./ranking";
 import type { PlaylistTrack, RouteTip } from "./playlist";
@@ -14,6 +14,11 @@ export const demoNews: News[] = [
 ];
 
 export const demoReviews: Review[] = []; // Las reseñas reales vienen de Google (src/data/googleReviews.ts)
+
+export const demoAppReviews: AppReview[] = [
+  { id: 2, rating: 5, comment: "Re práctica para ver cómo está la ruta antes de salir. El mapa con la Axion me salvó.", created_at: "2026-12-10T14:00:00Z", updated_at: "2026-12-10T14:00:00Z", author: { display_name: "Caro", kind: "viajero" } },
+  { id: 1, rating: 4, comment: "Liviana y rápida. Me gustaría más premios para canjear.", created_at: "2026-12-07T18:30:00Z", updated_at: "2026-12-07T18:30:00Z", author: { display_name: "Diego", kind: "local" } },
+];
 
 export const demoStats: ReviewStats = { total: 0, avg_service: null, avg_product: null };
 

@@ -97,3 +97,17 @@ export interface RouteAlert {
   expires_at: string;
   author: { display_name: string; kind: "local" | "viajero"; pulso_validados: number } | null;
 }
+
+/** Reseña de la experiencia con Alti App (independiente de Google y de `reviews`). */
+export interface AppReview {
+  id: number;
+  rating: number;
+  comment: string;
+  created_at: string;
+  updated_at: string;
+  author: { display_name: string; kind: "local" | "viajero" } | null;
+}
+export interface AppReviewStats {
+  total: number;
+  promedio: number | null;
+}

@@ -14,6 +14,7 @@ import { FOTO_MAX_BYTES, ORIGEN_MAX, PREGUNTA_MAX, RESPUESTA_MAX, SALUDO_MAX } f
 import { avisarLocales } from "./push";
 import { NOTE_MAX } from "./pulso";
 import { CUPON_COSTO, verificarToken } from "./cupones";
+import { APP_REVIEW_MAX } from "./app-reviews";
 
 export type ActionState = { ok: boolean; message: string; data?: Record<string, string | number> } | null;
 
@@ -150,6 +151,23 @@ export async function submitReview(_: ActionState, form: FormData): Promise<Acti
   if (error) return fail(error);
   updateTag("reviews");
   return { ok: true, message: "¡Gracias! Tu reseña verificada ya está publicada (+30 pts)." };
+}
+
+// ---------------- Reseñas de la app ----------------
+
+export async function guardarResenaApp(_: ActionState, form: FormData): Promise<ActionState> {
+  if (isDemo) return DEMO;
+  const rating = Number(form.get("rating"));
+  const comment = String(form.get("comment") ?? "").trim();
+  if (!(rating >= 1 && rating <= 5)) return { ok: false, message: "Elegí de 1 a 5 estrellas" };
+  if (comment.length < 3) return { ok: false, message: "Contanos en un comentario qué te pareció la app" };
+  if (comment.length > APP_REVIEW_MAX) return { ok: false, message: `El comentario es muy largo (máx. ${APP_REVIEW_MAX})` };
+  const supabase = await serverClient();
+  const { data: nueva, error } = await supabase.rpc("guardar_resena_app", { p_rating: rating, p_comment: comment });
+  if (error) return fail(error);
+  updateTag("app-reviews");
+  refresh();
+  return { ok: true, message: nueva ? "¡Gracias! Tu reseña ya está publicada." : "Listo, actualizamos tu reseña." };
 }
 
 // ---------------- Comunidad ----------------
