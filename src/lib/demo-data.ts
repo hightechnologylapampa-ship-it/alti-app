@@ -1,3 +1,4 @@
+import type { Evento, ProdeFila } from "./eventos";
 import type { Aliado, AppReview, News, Poi, Post, PromoBanner, Review, ReviewStats, Reward, RouteAlert } from "./types";
 import type { TriviaRankRow } from "./trivia";
 import type { RankingRow } from "./ranking";
@@ -233,4 +234,33 @@ export const demoPromoBanners: PromoBanner[] = [
     solo_imagen: true,
     link_url: null,
   },
+];
+
+// ---------------- Eventos en vivo + Prode (demo) ----------------
+export const demoEventos: Evento[] = [
+  {
+    id: 1,
+    titulo: "River vs Rosario Central",
+    subtitulo: "Final · Torneo Clausura 2026",
+    emoji: "⚽",
+    local: "River",
+    visitante: "Rosario Central",
+    empieza: "2026-12-12T22:00:00Z",
+    visible_desde: "2026-12-11T15:00:00Z",
+    visible_hasta: "2026-12-13T00:45:00Z",
+    link_url: "https://www.promiedos.com.ar/",
+    link_texto: "Seguir minuto a minuto",
+    color: "#E30613",
+    prode: true,
+    goles_local: null,
+    goles_visitante: null,
+    estado_texto: null,
+    finalizado: false,
+  },
+];
+
+export const demoProdeTabla: ProdeFila[] = [
+  { pos: 1, display_name: "Martín (Bahía Blanca)", kind: "viajero", goles_local: 2, goles_visitante: 1, puntos: null, is_me: false },
+  { pos: 2, display_name: "Caro", kind: "local", goles_local: 1, goles_visitante: 0, puntos: null, is_me: false },
+  { pos: 3, display_name: "Lucho", kind: "local", goles_local: 0, goles_visitante: 1, puntos: null, is_me: false },
 ];

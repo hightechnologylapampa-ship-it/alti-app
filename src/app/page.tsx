@@ -20,6 +20,7 @@ import { RutaBanner } from "@/components/ruta-banner";
 import { RinconContador } from "@/components/rincon-contador";
 import { RankingWidget } from "@/components/ranking-widget";
 import { PromoBanner } from "@/components/promo-banner";
+import { EventoBanner } from "@/components/evento-banner";
 
 
 /**
@@ -38,6 +39,10 @@ export default function Home() {
         <BrandLockup />
         <OpenStatus />
       </header>
+
+      <Suspense fallback={null}>
+        <EventoBanner className="mt-3" />
+      </Suspense>
 
       <div className="mt-3">
         <TodayWeather />

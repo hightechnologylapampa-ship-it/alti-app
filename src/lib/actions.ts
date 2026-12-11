@@ -547,3 +547,58 @@ export async function canjearCupon(_: ActionState, form: FormData): Promise<Acti
   refresh();
   return { ok: true, message: `Cupón canjeado: aplicá ${data}% de descuento. Se descontaron ${CUPON_COSTO} puntos al cliente.` };
 }
+
+// ---------------- Eventos en vivo + Prode ----------------
+
+function goles(v: FormDataEntryValue | null) {
+  const n = Number(v);
+  return Number.isInteger(n) && n >= 0 && n <= 20 ? n : null;
+}
+
+/** Guarda (o cambia) mi predicción. La base rechaza si el partido ya empezó. */
+export async function guardarProde(_: ActionState, form: FormData): Promise<ActionState> {
+  if (isDemo) return DEMO;
+  const evento = Number(form.get("evento"));
+  const local = goles(form.get("local"));
+  const visitante = goles(form.get("visitante"));
+  if (!evento || local === null || visitante === null) return { ok: false, message: "Elegí cuántos goles hace cada equipo" };
+  const supabase = await serverClient();
+  const { data: nueva, error } = await supabase.rpc("prode_predecir", { p_evento: evento, p_local: local, p_visitante: visitante });
+  if (error) return fail(error);
+  updateTag("eventos");
+  refresh();
+  return { ok: true, message: nueva ? "¡Listo! Tu prode quedó guardado. Podés cambiarlo hasta que empiece." : "Actualizamos tu prode." };
+}
+
+/** Personal: actualiza el marcador en vivo. */
+export async function staffMarcador(_: ActionState, form: FormData): Promise<ActionState> {
+  if (isDemo) return DEMO;
+  const evento = Number(form.get("evento"));
+  const local = Number(form.get("local"));
+  const visitante = Number(form.get("visitante"));
+  const estado = String(form.get("estado") ?? "").trim().slice(0, 30);
+  if (!evento || !(local >= 0) || !(visitante >= 0)) return { ok: false, message: "Marcador inválido" };
+  const supabase = await serverClient();
+  const { error } = await supabase.rpc("evento_marcador", { p_evento: evento, p_local: local, p_visitante: visitante, p_estado: estado || null });
+  if (error) return fail(error);
+  updateTag("eventos");
+  refresh();
+  return { ok: true, message: `Marcador: ${local} - ${visitante}${estado ? ` · ${estado}` : ""}` };
+}
+
+/** Personal: termina el evento con el resultado final y reparte los puntos del prode. */
+export async function staffTerminarEvento(_: ActionState, form: FormData): Promise<ActionState> {
+  if (isDemo) return DEMO;
+  const evento = Number(form.get("evento"));
+  const local = Number(form.get("local"));
+  const visitante = Number(form.get("visitante"));
+  if (form.get("confirmar") !== "on") return { ok: false, message: "Tildá la confirmación: el resultado no se puede cambiar después" };
+  if (!evento || !(local >= 0) || !(visitante >= 0)) return { ok: false, message: "Resultado inválido" };
+  const supabase = await serverClient();
+  const { data, error } = await supabase.rpc("evento_terminar", { p_evento: evento, p_local: local, p_visitante: visitante });
+  if (error) return fail(error);
+  updateTag("eventos");
+  updateTag("ranking");
+  refresh();
+  return { ok: true, message: `Final ${local} - ${visitante}. ${data ?? 0} personas sumaron puntos del prode.` };
+}

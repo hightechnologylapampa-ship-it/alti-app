@@ -4,7 +4,8 @@ import { Suspense } from "react";
 import { getCurrentProfile } from "@/lib/auth";
 import { Card, PageHeader, Skeleton } from "@/components/ui";
 import { DeliverForm, NewsForm, PurchaseCodeForm } from "./staff-forms";
-import { getTriviaRanking } from "@/lib/data";
+import { getEventos, getTriviaRanking } from "@/lib/data";
+import { EventoStaff } from "./evento-staff";
 
 export const metadata: Metadata = { title: "Mostrador", robots: { index: false } };
 
@@ -32,6 +33,7 @@ async function Gate() {
   }
   return (
     <div className="space-y-4">
+      <EventosEnCurso />
       <PurchaseCodeForm />
       <DeliverForm />
       <TriviaWinners />
@@ -63,5 +65,16 @@ async function TriviaWinners() {
         {now[0] && <> Esta semana va primero {now[0].display_name} ({now[0].best_score}).</>}
       </p>
     </Card>
+  );
+}
+
+/** Eventos sin terminar (partidos): marcador en vivo y cierre del prode. */
+async function EventosEnCurso() {
+  const eventos = (await getEventos()).filter((e) => !e.finalizado);
+  if (!eventos.length) return null;
+  return (
+    <>
+      {eventos.map((e) => <EventoStaff key={e.id} e={e} />)}
+    </>
   );
 }

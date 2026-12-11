@@ -9,6 +9,7 @@ import { RANKING_RPC, type RankingPeriodo, type RankingRow } from "./ranking";
 import type { PlaylistTrack, RouteTip } from "./playlist";
 import { mesActual, type KmMes, type MuroEntry, type RutaMes } from "./pasaporte";
 import type { Postal, Pregunta, VisitasMes } from "./rincon";
+import type { Evento, ProdeFila, ProdeResumen } from "./eventos";
 
 /**
  * Capa de datos PÚBLICOS. Todo se cachea en el servidor ("use cache") con
@@ -277,4 +278,43 @@ export async function getAuxilio(archivo = false): Promise<Pregunta[]> {
   if (isDemo) return demo.demoAuxilio().filter((q) => q.resuelta === archivo);
   const { data } = await publicClient().rpc("auxilio_listado", { p_archivo: archivo, p_limit: archivo ? 20 : 40 });
   return (data as Pregunta[]) ?? [];
+}
+
+// ---------------- Eventos en vivo + Prode ----------------
+
+/** Eventos activos ya publicados y de los últimos 3 días (el de Inicio se filtra por horario en el cliente). */
+export async function getEventos(): Promise<Evento[]> {
+  "use cache";
+  cacheLife("seconds");
+  cacheTag("eventos");
+  if (isDemo) return demo.demoEventos;
+  const desde = new Date(Date.now() - 3 * 24 * 3600 * 1000).toISOString();
+  const { data } = await publicClient()
+    .from("eventos")
+    .select("id,titulo,subtitulo,emoji,local,visitante,empieza,visible_desde,visible_hasta,link_url,link_texto,color,prode,goles_local,goles_visitante,estado_texto,finalizado")
+    .eq("activo", true)
+    .gt("visible_hasta", desde)
+    .order("empieza", { ascending: true })
+    .limit(10);
+  return (data as Evento[] | null) ?? [];
+}
+
+/** Predicciones de la comunidad para un evento (sin la marca "is_me": eso sale de getMiPrediccion). */
+export async function getProdeTabla(eventoId: number, limit = 50): Promise<ProdeFila[]> {
+  "use cache";
+  cacheLife("seconds");
+  cacheTag("eventos");
+  if (isDemo) return demo.demoProdeTabla;
+  const { data } = await publicClient().rpc("prode_tabla", { p_evento: eventoId, p_limit: limit });
+  return (data as ProdeFila[] | null) ?? [];
+}
+
+export async function getProdeResumen(eventoId: number): Promise<ProdeResumen> {
+  "use cache";
+  cacheLife("seconds");
+  cacheTag("eventos");
+  if (isDemo) return { total: 3, gana_local: 2, empate: 0, gana_visitante: 1 };
+  const { data } = await publicClient().rpc("prode_resumen", { p_evento: eventoId });
+  const r = (data as ProdeResumen[] | null)?.[0];
+  return r ?? { total: 0, gana_local: 0, empate: 0, gana_visitante: 0 };
 }
