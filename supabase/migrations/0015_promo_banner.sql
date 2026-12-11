@@ -7,7 +7,9 @@
 --     titulo       texto corto en negrita (obligatorio, hasta 60)
 --     descripcion  una línea de detalle (opcional, hasta 140)
 --     emoji        ej. 🔌 🎧 🔥 (opcional; se usa si no hay imagen)
---     imagen_url   foto del producto (opcional, URL pública https://…)
+--     imagen_url   foto del producto (opcional): URL pública https://…
+--                  o una imagen de la app, ej. /promo/cargador-magsafe-5000.webp
+--                  (cuadrada; se ve chiquita, ~56 px: mejor el producto recortado)
 --     link_url     a dónde lleva al tocarlo (opcional): "/novedades",
 --                  "https://wa.me/…", etc. Vacío = no es clickeable.
 --     activo       true = se muestra. Si no hay ninguno activo, no sale nada.
@@ -25,7 +27,7 @@ create table if not exists public.promo_banner (
   titulo       text not null check (char_length(trim(titulo)) between 1 and 60),
   descripcion  text check (descripcion is null or char_length(descripcion) <= 140),
   emoji        text check (emoji is null or char_length(emoji) <= 8),
-  imagen_url   text check (imagen_url is null or imagen_url ~* '^https://'),
+  imagen_url   text check (imagen_url is null or imagen_url ~* '^(/|https://)'),
   link_url     text check (link_url is null or link_url ~* '^(/|https://)'),
   activo       boolean not null default true,
   desde        timestamptz,
@@ -53,9 +55,18 @@ grant select on public.promo_banner to anon, authenticated;
 grant insert, update, delete on public.promo_banner to authenticated; -- sólo staff pasa la policy
 grant usage, select on sequence public.promo_banner_id_seq to authenticated;
 
--- Banner de ejemplo (activado). Editalo o desactivalo desde el Table Editor.
-insert into public.promo_banner (titulo, descripcion, emoji, link_url, activo)
-select '15% OFF en cargadores para auto',
-       'Mostrá la app en caja. Cargador USB-C rápido para seguir viaje con batería.',
-       '🔌', '/novedades', true
+-- Si la tabla ya existía de una versión anterior de este archivo, actualizar la regla de imagen_url.
+alter table public.promo_banner drop constraint if exists promo_banner_imagen_url_check;
+alter table public.promo_banner add constraint promo_banner_imagen_url_check
+  check (imagen_url is null or imagen_url ~* '^(/|https://)');
+
+-- Banner de ejemplo (activado): powerbank magnético. Editalo o desactivalo desde el Table Editor.
+-- Si ya habías corrido la versión anterior (cargadores 15% OFF), lo reemplaza.
+delete from public.promo_banner where titulo = '15% OFF en cargadores para auto';
+insert into public.promo_banner (titulo, descripcion, imagen_url, link_url, activo)
+select '🔋 Cargador MagSafe 5000mAh',
+       'Energía para todo el día · Conseguilo en Alti',
+       '/promo/cargador-magsafe-5000.webp',
+       'https://wa.me/5492954524991?text=Hola%20Alti!%20Quiero%20el%20cargador%20MagSafe%205000mAh',
+       true
 where not exists (select 1 from public.promo_banner);

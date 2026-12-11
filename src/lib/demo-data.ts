@@ -213,9 +213,9 @@ export function demoAuxilio(): Pregunta[] {
 
 export const demoPromoBanner: PromoBanner = {
   id: 1,
-  titulo: "15% OFF en cargadores para auto",
-  descripcion: "Mostrá la app en caja. Cargador USB-C rápido para seguir viaje con batería.",
-  emoji: "🔌",
-  imagen_url: null,
-  link_url: "/novedades",
+  titulo: "🔋 Cargador MagSafe 5000mAh",
+  descripcion: "Energía para todo el día · Conseguilo en Alti",
+  emoji: null,
+  imagen_url: "/promo/cargador-magsafe-5000.webp",
+  link_url: "https://wa.me/5492954524991?text=Hola%20Alti!%20Quiero%20el%20cargador%20MagSafe%205000mAh",
 };

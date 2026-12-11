@@ -49,7 +49,7 @@ export function PromoToast({ promo }: { promo: PromoBanner }) {
     <>
       {promo.imagen_url ? (
         // eslint-disable-next-line @next/next/no-img-element
-        <img src={promo.imagen_url} alt="" className="size-14 shrink-0 rounded-xl border border-line bg-black object-cover" />
+        <img src={promo.imagen_url} alt="" className="size-16 shrink-0 rounded-xl border border-line bg-black object-cover" />
       ) : (
         <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-mango/15 text-2xl leading-none text-mango" aria-hidden>
           {promo.emoji || <Gift className="size-6" />}
@@ -67,7 +67,7 @@ export function PromoToast({ promo }: { promo: PromoBanner }) {
   const link = promo.link_url;
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 top-0 z-[1100] mx-auto max-w-md px-3 pt-[max(env(safe-area-inset-top),0.75rem)]">
+    <div className="pointer-events-none fixed inset-x-0 top-0 z-[1200] mx-auto max-w-md px-3 pt-[max(env(safe-area-inset-top),0.75rem)]">
       <div
         role="status"
         aria-live="polite"
