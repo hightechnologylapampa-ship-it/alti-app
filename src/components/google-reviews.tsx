@@ -70,6 +70,12 @@ export function GoogleReviews({ data }: { data: GoogleReviewsData }) {
         </a>
       </div>
 
+      {data.source === "fallback" && data.reviews.length === 0 && (
+        <p className="mt-4 rounded-2xl border border-line bg-surface p-4 text-sm text-muted">
+          No pudimos traer las opiniones de Google en este momento. Podés leerlas todas en Google Maps.
+        </p>
+      )}
+
       {/* Listado */}
       {data.reviews.length > 0 && (
         <ul className="mt-4 space-y-3">

@@ -26,10 +26,10 @@ export interface ManualGoogleReview {
 }
 
 export const googleSummary = {
-  /** Promedio que muestra Google, ej: 4.9 */
-  rating: 0,
+  /** Promedio que muestra Google, ej: 4.9 (respaldo si la API falla; dato de Maps al 10/12/2026) */
+  rating: 5.0,
   /** Cantidad total de opiniones en Google, ej: 37 */
-  total: 0,
+  total: 10,
 };
 
 export const reviews: ManualGoogleReview[] = [
