@@ -111,3 +111,15 @@ export interface AppReviewStats {
   total: number;
   promedio: number | null;
 }
+
+/** Banner promocional de Inicio (0015_promo_banner.sql). */
+export interface PromoBanner {
+  id: number;
+  titulo: string;
+  descripcion: string | null;
+  emoji: string | null;
+  imagen_url: string | null;
+  /** true = la imagen es el banner completo (a lo ancho). */
+  solo_imagen: boolean;
+  link_url: string | null;
+}

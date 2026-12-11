@@ -19,6 +19,7 @@ import { KmComunidad } from "@/components/km-comunidad";
 import { RutaBanner } from "@/components/ruta-banner";
 import { RinconContador } from "@/components/rincon-contador";
 import { RankingWidget } from "@/components/ranking-widget";
+import { PromoBanner } from "@/components/promo-banner";
 
 
 /**
@@ -29,6 +30,10 @@ import { RankingWidget } from "@/components/ranking-widget";
 export default function Home() {
   return (
     <>
+      <Suspense fallback={null}>
+        <PromoBanner />
+      </Suspense>
+
       <header className="-mx-4 -mt-4 flex items-center justify-between border-b border-zeus bg-black px-4 pt-[max(env(safe-area-inset-top),1rem)] pb-4">
         <BrandLockup />
         <OpenStatus />

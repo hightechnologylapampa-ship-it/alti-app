@@ -1,4 +1,4 @@
-import type { Aliado, AppReview, News, Poi, Post, Review, ReviewStats, Reward, RouteAlert } from "./types";
+import type { Aliado, AppReview, News, Poi, Post, PromoBanner, Review, ReviewStats, Reward, RouteAlert } from "./types";
 import type { TriviaRankRow } from "./trivia";
 import type { RankingRow } from "./ranking";
 import type { PlaylistTrack, RouteTip } from "./playlist";
@@ -210,3 +210,13 @@ export function demoAuxilio(): Pregunta[] {
     },
   ];
 }
+
+export const demoPromoBanner: PromoBanner = {
+  id: 1,
+  titulo: "Viernes y sábado: 10% OFF pagando en efectivo",
+  descripcion: "Todos los viernes y sábados, 10% de descuento abonando en efectivo en el local.",
+  emoji: null,
+  imagen_url: "/promo/finde-efectivo-10.webp",
+  solo_imagen: true,
+  link_url: null,
+};
