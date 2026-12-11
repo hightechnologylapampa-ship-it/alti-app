@@ -213,9 +213,10 @@ export function demoAuxilio(): Pregunta[] {
 
 export const demoPromoBanner: PromoBanner = {
   id: 1,
-  titulo: "🔋 Cargador MagSafe 5000mAh",
-  descripcion: "Energía para todo el día · Conseguilo en Alti",
+  titulo: "Viernes y sábado: 10% OFF pagando en efectivo",
+  descripcion: "Todos los viernes y sábados, 10% de descuento abonando en efectivo en el local.",
   emoji: null,
-  imagen_url: "/promo/cargador-magsafe-5000.webp",
-  link_url: "https://wa.me/5492954524991?text=Hola%20Alti!%20Quiero%20el%20cargador%20MagSafe%205000mAh",
+  imagen_url: "/promo/finde-efectivo-10.webp",
+  solo_imagen: true,
+  link_url: null,
 };

@@ -35,10 +35,10 @@ export async function getPromoBanner(): Promise<PromoBanner | null> {
   cacheLife("minutes");
   cacheTag("promo");
   if (isDemo) return demo.demoPromoBanner;
-  // La policy de RLS ya filtra activo + desde/hasta; se repite activo por si el que lee es staff.
+  // La policy de RLS ya filtra activo, días y desde/hasta (hora de Argentina).
   const { data } = await publicClient()
     .from("promo_banner")
-    .select("id,titulo,descripcion,emoji,imagen_url,link_url")
+    .select("id,titulo,descripcion,emoji,imagen_url,solo_imagen,link_url")
     .eq("activo", true)
     .order("created_at", { ascending: false })
     .limit(1)

@@ -73,7 +73,7 @@ Con 100+ puntos el cliente genera en **Mis puntos** (`/puntos`, atajo `/mi-cuent
 | Pasaporte de Viajero: ciudades, insignias y km | `src/lib/pasaporte.ts` (ciudades e insignias) + `supabase/migrations/0006_pasaporte_viajero.sql` (check-in, insignias, contador del mes, muro) |
 | Rincón del Mate: libro de visitas, red de auxilio, moderación | `src/lib/rincon.ts` (textos y límites) + `supabase/migrations/0008_rincon_mate.sql` (puntos, reglas; para ocultar algo: `visible = false` en `visitas`, `auxilio_preguntas` o `auxilio_respuestas`) |
 | Reseñas de la app (`/opiniones`): 1 por usuario, editable, moderación | `src/app/opiniones/` + `supabase/migrations/0014_resenas_app.sql` (para ocultar una: `hidden = true` en `app_reviews`) |
-| Banner promocional al abrir Inicio (4 s, se cierra solo o con la X, 1 vez por sesión) | `src/components/promo-banner.tsx` + `promo-toast.tsx` + `supabase/migrations/0015_promo_banner.sql` (se edita en Table Editor → `promo_banner`; `activo = false` lo apaga) |
+| Banner promocional al abrir Inicio (4 s, se cierra solo o con la X, 1 vez por sesión) | `src/components/promo-banner.tsx` + `promo-toast.tsx` + `supabase/migrations/0015_promo_banner.sql` (se edita en Table Editor → `promo_banner`; `activo = false` lo apaga; `dias` = {5,6} para viernes y sábado; `solo_imagen` = la imagen es el banner completo) |
 | Reseñas de Google (carga manual) | `src/data/googleReviews.ts` |
 | Reseñas de Google (automático) | Variables `NEXT_PUBLIC_GOOGLE_PLACE_ID` y `GOOGLE_PLACES_API_KEY` en Vercel |
 | Colores y tipografía del Brandbook | `src/app/globals.css` y `src/app/layout.tsx` |

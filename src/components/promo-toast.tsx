@@ -45,7 +45,7 @@ export function PromoToast({ promo }: { promo: PromoBanner }) {
 
   if (fase === "oculto") return null;
 
-  const contenido = (
+  let contenido = (
     <>
       {promo.imagen_url ? (
         // eslint-disable-next-line @next/next/no-img-element
@@ -63,7 +63,16 @@ export function PromoToast({ promo }: { promo: PromoBanner }) {
     </>
   );
 
-  const cls = "flex items-center gap-3 p-3";
+  // Modo "solo imagen": el diseño completo es el banner (12:5), el título queda como texto alternativo.
+  const soloImagen = promo.solo_imagen && !!promo.imagen_url;
+  if (soloImagen) {
+    contenido = (
+      // eslint-disable-next-line @next/next/no-img-element
+      <img src={promo.imagen_url!} alt={promo.titulo} className="block aspect-[12/5] w-full bg-black object-cover" />
+    );
+  }
+
+  const cls = soloImagen ? "block" : "flex items-center gap-3 p-3";
   const link = promo.link_url;
 
   return (
@@ -88,7 +97,9 @@ export function PromoToast({ promo }: { promo: PromoBanner }) {
           type="button"
           onClick={cerrar}
           aria-label="Cerrar oferta"
-          className="absolute top-1.5 right-1.5 grid size-8 place-items-center rounded-full text-muted transition hover:bg-white/10 hover:text-ink active:scale-90"
+          className={`absolute top-1.5 right-1.5 grid size-8 place-items-center rounded-full transition active:scale-90 ${
+            soloImagen ? "bg-black/60 text-offwhite backdrop-blur" : "text-muted hover:bg-white/10 hover:text-ink"
+          }`}
         >
           <X className="size-4" />
         </button>
