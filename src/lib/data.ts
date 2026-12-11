@@ -3,7 +3,7 @@ import { cacheLife, cacheTag } from "next/cache";
 import { publicClient } from "./supabase/public";
 import { isDemo } from "./supabase/env";
 import * as demo from "./demo-data";
-import type { Aliado, AppReview, AppReviewStats, News, Poi, Post, Review, ReviewStats, Reward, RouteAlert } from "./types";
+import type { Aliado, AppReview, AppReviewStats, News, Poi, Post, PromoBanner, Review, ReviewStats, Reward, RouteAlert } from "./types";
 import type { TriviaRankRow } from "./trivia";
 import { RANKING_RPC, type RankingPeriodo, type RankingRow } from "./ranking";
 import type { PlaylistTrack, RouteTip } from "./playlist";
@@ -27,6 +27,23 @@ export async function getNews(limit = 20): Promise<News[]> {
     .order("published_at", { ascending: false })
     .limit(limit);
   return (data as unknown as News[]) ?? [];
+}
+
+/** Banner promocional de Inicio: el activo y vigente más nuevo, o null. */
+export async function getPromoBanner(): Promise<PromoBanner | null> {
+  "use cache";
+  cacheLife("minutes");
+  cacheTag("promo");
+  if (isDemo) return demo.demoPromoBanner;
+  // La policy de RLS ya filtra activo + desde/hasta; se repite activo por si el que lee es staff.
+  const { data } = await publicClient()
+    .from("promo_banner")
+    .select("id,titulo,descripcion,emoji,imagen_url,link_url")
+    .eq("activo", true)
+    .order("created_at", { ascending: false })
+    .limit(1)
+    .maybeSingle();
+  return (data as PromoBanner | null) ?? null;
 }
 
 export async function getReviews(limit = 20): Promise<Review[]> {

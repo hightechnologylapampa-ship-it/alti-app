@@ -93,3 +93,16 @@ body {
 }
 .sheet-up { animation: sheet-up 220ms cubic-bezier(0.2, 0.8, 0.2, 1); }
 @media (prefers-reduced-motion: reduce) { .sheet-up { animation: none; } }
+
+/* Banner promocional de Inicio: entra desde arriba, sale hacia arriba */
+@keyframes promo-in { from { transform: translateY(-120%); opacity: 0 } to { transform: none; opacity: 1 } }
+@keyframes promo-out { from { transform: none; opacity: 1 } to { transform: translateY(-120%); opacity: 0 } }
+@keyframes promo-timer { from { transform: scaleX(1) } to { transform: scaleX(0) } }
+.promo-in { animation: promo-in 380ms cubic-bezier(0.2, 0.9, 0.25, 1.15) both; }
+.promo-out { animation: promo-out 300ms ease-in forwards; }
+.promo-timer { animation: promo-timer linear forwards; }
+@media (prefers-reduced-motion: reduce) {
+  .promo-in { animation: none; }
+  .promo-out { animation: none; opacity: 0; }
+  .promo-timer { animation: none; }
+}

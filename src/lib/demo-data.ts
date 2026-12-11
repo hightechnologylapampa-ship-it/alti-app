@@ -1,4 +1,4 @@
-import type { Aliado, AppReview, News, Poi, Post, Review, ReviewStats, Reward, RouteAlert } from "./types";
+import type { Aliado, AppReview, News, Poi, Post, PromoBanner, Review, ReviewStats, Reward, RouteAlert } from "./types";
 import type { TriviaRankRow } from "./trivia";
 import type { RankingRow } from "./ranking";
 import type { PlaylistTrack, RouteTip } from "./playlist";
@@ -210,3 +210,12 @@ export function demoAuxilio(): Pregunta[] {
     },
   ];
 }
+
+export const demoPromoBanner: PromoBanner = {
+  id: 1,
+  titulo: "15% OFF en cargadores para auto",
+  descripcion: "Mostrá la app en caja. Cargador USB-C rápido para seguir viaje con batería.",
+  emoji: "🔌",
+  imagen_url: null,
+  link_url: "/novedades",
+};
