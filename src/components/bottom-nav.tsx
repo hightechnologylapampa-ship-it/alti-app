@@ -6,6 +6,7 @@ import { useEffect, useState } from "react";
 import {
   Coffee,
   Gift,
+  Goal,
   Home,
   LayoutGrid,
   MapPin,
@@ -32,6 +33,7 @@ const tabs = [
 
 /** Todo lo demás vive en "Más": una hoja que sube desde abajo. */
 const more: { href: string; label: string; desc: string; icon: LucideIcon }[] = [
+  { href: "/evento", label: "Prode", desc: "Partidos en vivo", icon: Goal },
   { href: "/rincon", label: "Rincón del Mate", desc: "Postales de viajeros", icon: Coffee },
   { href: "/opiniones", label: "Calificá", desc: "Opiná sobre la app", icon: Smartphone },
   { href: "/resenas", label: "Reseñas", desc: "Lo que dicen en Google", icon: Star },

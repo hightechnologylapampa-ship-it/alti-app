@@ -142,3 +142,18 @@ export async function getMyRanking(periodo: RankingPeriodo): Promise<RankingRow 
   const { data } = await supabase.rpc(RANKING_RPC[periodo], { p_limit: 1 });
   return ((data as RankingRow[]) ?? []).find((r) => r.is_me) ?? null;
 }
+
+/** Mi predicción del prode para un evento, o null. */
+export async function getMiPrediccion(eventoId: number): Promise<import("./eventos").MiPrediccion | null> {
+  if (isDemo) return null;
+  const supabase = await serverClient();
+  const { data: { user } } = await supabase.auth.getUser();
+  if (!user) return null;
+  const { data } = await supabase
+    .from("prode_predicciones")
+    .select("goles_local,goles_visitante,puntos")
+    .eq("evento_id", eventoId)
+    .eq("user_id", user.id)
+    .maybeSingle();
+  return data ?? null;
+}
