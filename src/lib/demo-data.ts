@@ -211,12 +211,26 @@ export function demoAuxilio(): Pregunta[] {
   ];
 }
 
-export const demoPromoBanner: PromoBanner = {
-  id: 1,
-  titulo: "Viernes y sábado: 10% OFF pagando en efectivo",
-  descripcion: "Todos los viernes y sábados, 10% de descuento abonando en efectivo en el local.",
-  emoji: null,
-  imagen_url: "/promo/finde-efectivo-10.webp",
-  solo_imagen: true,
-  link_url: null,
-};
+export const demoPromoBanners: PromoBanner[] = [
+  {
+    id: 2,
+    titulo: "12.12 · High Technology · 12% OFF en todos los productos hoy",
+    descripcion: "Sábado 12/12: 12% de descuento en todos los productos de High Technology.",
+    emoji: null,
+    imagen_url: "/promo/high-tech-12-12.webp",
+    solo_imagen: true,
+    link_url: "https://www.instagram.com/hightech.accesorios/",
+    duracion_seg: 5,
+    color: "#32D9C5",
+    prioridad: 10,
+  },
+  {
+    id: 1,
+    titulo: "Viernes y sábado: 10% OFF pagando en efectivo",
+    descripcion: "Todos los viernes y sábados, 10% de descuento abonando en efectivo en el local.",
+    emoji: null,
+    imagen_url: "/promo/finde-efectivo-10.webp",
+    solo_imagen: true,
+    link_url: null,
+  },
+];

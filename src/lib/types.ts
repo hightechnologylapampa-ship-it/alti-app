@@ -122,4 +122,10 @@ export interface PromoBanner {
   /** true = la imagen es el banner completo (a lo ancho). */
   solo_imagen: boolean;
   link_url: string | null;
+  /** Segundos en pantalla (0016). Sin valor = 4. */
+  duracion_seg?: number | null;
+  /** Color de acento (borde y barra de tiempo), ej. #32D9C5 (0016). Sin valor = Mango. */
+  color?: string | null;
+  /** Mayor prioridad se muestra primero (0016). */
+  prioridad?: number | null;
 }

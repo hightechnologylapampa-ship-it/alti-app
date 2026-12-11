@@ -29,21 +29,23 @@ export async function getNews(limit = 20): Promise<News[]> {
   return (data as unknown as News[]) ?? [];
 }
 
-/** Banner promocional de Inicio: el activo y vigente más nuevo, o null. */
-export async function getPromoBanner(): Promise<PromoBanner | null> {
+/** Banners promocionales de Inicio vigentes hoy: hasta 2, el de más prioridad primero. */
+export async function getPromoBanners(): Promise<PromoBanner[]> {
   "use cache";
   cacheLife("minutes");
   cacheTag("promo");
-  if (isDemo) return demo.demoPromoBanner;
+  if (isDemo) return demo.demoPromoBanners;
   // La policy de RLS ya filtra activo, días y desde/hasta (hora de Argentina).
+  // "*": sigue andando aunque todavía no se haya corrido 0016 (duracion_seg, color, prioridad).
   const { data } = await publicClient()
     .from("promo_banner")
-    .select("id,titulo,descripcion,emoji,imagen_url,solo_imagen,link_url")
+    .select("*")
     .eq("activo", true)
     .order("created_at", { ascending: false })
-    .limit(1)
-    .maybeSingle();
-  return (data as PromoBanner | null) ?? null;
+    .limit(10);
+  return ((data as PromoBanner[] | null) ?? [])
+    .sort((x, y) => (y.prioridad ?? 0) - (x.prioridad ?? 0))
+    .slice(0, 2);
 }
 
 export async function getReviews(limit = 20): Promise<Review[]> {
