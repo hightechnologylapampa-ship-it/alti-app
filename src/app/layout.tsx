@@ -4,6 +4,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { BottomNav } from "@/components/bottom-nav";
 import { SWRegister } from "@/components/sw-register";
 import { IosInstallGuide } from "@/components/ios-install-guide";
+import { PwaTracking } from "@/components/pwa-tracking";
 import { SITE_URL, STORE } from "@/lib/config";
 import "./globals.css";
 
@@ -46,6 +47,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <SWRegister />
         <IosInstallGuide />
         <Analytics />
+        <PwaTracking />
       </body>
     </html>
   );
