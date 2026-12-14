@@ -15,14 +15,31 @@ export const STORE = {
   mapsUrl: "https://maps.app.goo.gl/itout2mjyr8nEB9W8", // ficha oficial en Google Maps
   hours: [
     { days: "Lun a Sáb", time: "9:00 – 00:00" },
-    { days: "Domingo", time: "9:00 – 13:00 · 17:00 – 21:00" },
+    { days: "Domingo", time: "Cerrado" },
   ],
+  /**
+   * Horario real que usan el indicador "Abierto/Cerrado" y el botón de emergencia
+   * (0 = domingo … 6 = sábado; [desde, hasta] en horas, 24 = medianoche). Día sin tramos = cerrado.
+   * Si cambiás esto, actualizá también `hours` (el texto que se muestra).
+   */
+  openHours: {
+    0: [], // domingo: cerrado
+    1: [[9, 24]], 2: [[9, 24]], 3: [[9, 24]], 4: [[9, 24]], 5: [[9, 24]], 6: [[9, 24]],
+  } as Record<number, readonly (readonly [number, number])[]>,
+  /**
+   * WhatsApp para emergencias en ruta (cuando el local está cerrado).
+   * Formato internacional sin "+": 54 9 + característica + número.
+   */
+  emergencyWhatsapp: "5492954675642", // WhatsApp personal de Joel: 2954-675642
 } as const;
 
 export const links = {
   googleMaps: STORE.mapsUrl,
   waze: `https://waze.com/ul?ll=${STORE.lat},${STORE.lng}&navigate=yes`,
   whatsapp: `https://wa.me/${STORE.whatsapp}?text=${encodeURIComponent("Hola Alti! Estoy en ruta y quería consultar…")}`,
+  emergencia: `https://wa.me/${STORE.emergencyWhatsapp}?text=${encodeURIComponent(
+    "🆘 Hola! Estoy en ruta cerca de General Acha y tengo una emergencia. Necesito: ",
+  )}`,
   instagram: `https://instagram.com/${STORE.instagram}`,
   directionsTo: (lat: number, lng: number) =>
     `https://www.google.com/maps/dir/?api=1&destination=${lat},${lng}`,
