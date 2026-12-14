@@ -30,7 +30,7 @@ export const STORE = {
    * WhatsApp para emergencias en ruta (cuando el local está cerrado).
    * Formato internacional sin "+": 54 9 + característica + número.
    */
-  emergencyWhatsapp: "5492954524991",
+  emergencyWhatsapp: "5492954675642", // WhatsApp personal de Joel: 2954-675642
 } as const;
 
 export const links = {
