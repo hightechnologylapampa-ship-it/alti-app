@@ -8,6 +8,7 @@ import { links } from "@/lib/config";
 import { isDemo } from "@/lib/supabase/env";
 import { Card, DemoNotice, Pill, SectionTitle, Skeleton, SponsoredBadge } from "@/components/ui";
 import { OpenStatus } from "@/components/open-status";
+import { EmergencyButton } from "@/components/emergency-button";
 import { BrandLockup } from "@/components/logo";
 import { BrandsStrip } from "@/components/brands-strip";
 import { StoreInfo } from "@/components/store-info";
@@ -39,6 +40,8 @@ export default function Home() {
         <BrandLockup />
         <OpenStatus />
       </header>
+
+      <EmergencyButton className="mt-3" />
 
       <Suspense fallback={null}>
         <EventoBanner className="mt-3" />

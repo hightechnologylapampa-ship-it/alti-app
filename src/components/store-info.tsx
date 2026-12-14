@@ -1,6 +1,7 @@
 import { AtSign, Car, MessageCircle, Navigation } from "lucide-react";
 import { links, STORE } from "@/lib/config";
 import { Card } from "./ui";
+import { EmergencyButton } from "./emergency-button";
 
 /** Dirección, cómo llegar, contacto y horarios del local. */
 export function StoreInfo() {
@@ -31,6 +32,7 @@ export function StoreInfo() {
               </li>
             ))}
           </ul>
+          <EmergencyButton always="compact" />
         </Card>
   );
 }
