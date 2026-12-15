@@ -215,6 +215,18 @@ export function demoAuxilio(): Pregunta[] {
 
 export const demoPromoBanners: PromoBanner[] = [
   {
+    id: 3,
+    titulo: "6 cuotas sin interés · Visa y Mastercard Banco Nación",
+    descripcion: "6 cuotas sin interés con tarjetas de crédito Visa y Mastercard del Banco de la Nación Argentina.",
+    emoji: null,
+    imagen_url: "/promo/6-cuotas-bna-popup.webp",
+    solo_imagen: true,
+    link_url: "/novedades",
+    duracion_seg: 6,
+    color: null,
+    prioridad: 5,
+  },
+  {
     id: 2,
     titulo: "12.12 · High Technology · 12% OFF en todos los productos hoy",
     descripcion: "Sábado 12/12: 12% de descuento en todos los productos de High Technology.",
