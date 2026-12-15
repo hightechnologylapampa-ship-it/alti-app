@@ -214,6 +214,10 @@ async function NewsStrip() {
             </Pill>
             {n.highlight && <span className="ml-auto text-lg font-bold text-mango">{n.highlight}</span>}
           </div>
+          {n.image_url && (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={n.image_url} alt="" loading="lazy" className="mt-3 aspect-video w-full rounded-xl object-cover" />
+          )}
           {n.aliado && (
             <div className="mt-2">
               <SponsoredBadge nombre={n.aliado.nombre} onLight />
