@@ -8,6 +8,7 @@ import type { Postal, Pregunta } from "./rincon";
 
 /** Datos de ejemplo para el "modo demo" (sin Supabase configurado). */
 export const demoNews: News[] = [
+  { id: 5, kind: "beneficio", title: "6 cuotas sin interés con Visa y Mastercard del Banco Nación", body: "Pagá en 6 cuotas sin interés con tus tarjetas de crédito Visa o Mastercard del Banco de la Nación Argentina. Consultá condiciones en caja.", image_url: "/promo/6-cuotas-bna.webp", highlight: "6 cuotas", members_only: false, published_at: "2026-12-15T12:00:00Z", aliado: null },
   { id: 4, kind: "beneficio", title: "Mostrando la app: 10% OFF en tu almuerzo", body: "Beneficio de un comercio aliado de ejemplo. Así se ve una novedad patrocinada.", image_url: null, highlight: "-10%", members_only: false, published_at: "2026-12-09T10:00:00Z", aliado: { id: 1, nombre: "Parador (ejemplo)" } },
   { id: 1, kind: "beneficio", title: "Viajero: 15% OFF en cargadores para auto", body: "Mostrá la app en caja y llevate tu cargador USB-C para auto con descuento.", image_url: null, highlight: "-15%", members_only: true, published_at: "2026-12-08T12:00:00Z", aliado: null },
   { id: 2, kind: "lanzamiento", title: "Llegaron auriculares con cancelación de ruido", body: "Ideales para el viaje largo. Probalos en el local mientras cargás combustible.", image_url: null, highlight: "NUEVO", members_only: false, published_at: "2026-12-06T12:00:00Z", aliado: null },
