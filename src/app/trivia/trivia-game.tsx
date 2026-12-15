@@ -304,10 +304,10 @@ function Result({ score, answers, result, saving, loggedIn, onAgain, onClose }: 
             <>
               <p className="flex items-center justify-center gap-2 text-base font-bold">
                 <Trophy className="size-5 text-mango" />
-                {result.pos ? <>Estás #{result.pos} en el ranking semanal</> : "Puntaje guardado"}
+                {result.pos ? <>Estás #{result.pos} en el ranking histórico</> : "Puntaje guardado"}
               </p>
               {result.best != null && result.best > finalScore && (
-                <p className="mt-1 text-muted">Tu mejor de la semana: {result.best}</p>
+                <p className="mt-1 text-muted">Tu mejor partida: {result.best}</p>
               )}
               <p className="mt-2 text-mango">
                 {result.points ? <>+{result.points} Alti Puntos</> : "Ya sumaste los Alti Puntos de hoy (3 partidas). El ranking sigue contando."}

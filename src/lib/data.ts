@@ -167,13 +167,13 @@ export async function getRouteAlerts(): Promise<RouteAlert[]> {
   return (data as unknown as RouteAlert[]) ?? [];
 }
 
-/** Trivia Rutera: podio de la semana (0 = actual, 1 = la anterior). */
-export async function getTriviaRanking(weekOffset = 0, limit = 5): Promise<TriviaRankRow[]> {
+/** Trivia Rutera: ranking histórico (de siempre, sin reset semanal). */
+export async function getTriviaRanking(limit = 5): Promise<TriviaRankRow[]> {
   "use cache";
   cacheLife("seconds");
   cacheTag("trivia");
-  if (isDemo) return weekOffset === 0 ? demo.demoTriviaRanking.slice(0, limit) : [];
-  const { data } = await publicClient().rpc("trivia_ranking", { p_week_offset: weekOffset, p_limit: limit });
+  if (isDemo) return demo.demoTriviaRanking.slice(0, limit);
+  const { data } = await publicClient().rpc("trivia_ranking", { p_week_offset: null, p_limit: limit });
   return ((data as TriviaRankRow[]) ?? []).filter((r) => r.pos <= limit);
 }
 

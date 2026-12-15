@@ -69,7 +69,7 @@ Con 100+ puntos el cliente genera en **Mis puntos** (`/puntos`, atajo `/mi-cuent
 | Reglas de puntos | `supabase/migrations/0001_init.sql` (fuente de verdad) + `src/lib/gamification.ts` (textos) |
 | Comercios aliados, spots del mapa, novedades patrocinadas y premios de aliados | Supabase → `comercios_aliados`, `news.aliado_id`, `rewards.aliado_id` (ver ejemplos en `0002_comercios_aliados.sql`) |
 | Pulso / Estado de la Ruta (`/ruta`): tipos de alerta, tramos, rangos | `src/lib/pulso.ts` (textos) + `supabase/migrations/0003_pulso_de_la_ruta.sql` (vencimientos y votos) + `supabase/migrations/0009_estado_ruta.sql` (neblina/corte/otro, km, resolver, +5 pts por reporte) |
-| Trivia Rutera: preguntas y reglas de puntaje | `src/lib/trivia.ts` (preguntas, se editan acá) + `supabase/migrations/0005_trivia_rutera.sql` (puntaje, ranking semanal y Alti Puntos) |
+| Trivia Rutera: preguntas y reglas de puntaje | `src/lib/trivia.ts` (preguntas, se editan acá) + `supabase/migrations/0005_trivia_rutera.sql` (puntaje y Alti Puntos) + `0018_trivia_ranking_historico.sql` (ranking histórico, sin reset) |
 | Pasaporte de Viajero: ciudades, insignias y km | `src/lib/pasaporte.ts` (ciudades e insignias) + `supabase/migrations/0006_pasaporte_viajero.sql` (check-in, insignias, contador del mes, muro) |
 | Rincón del Mate: libro de visitas, red de auxilio, moderación | `src/lib/rincon.ts` (textos y límites) + `supabase/migrations/0008_rincon_mate.sql` (puntos, reglas; para ocultar algo: `visible = false` en `visitas`, `auxilio_preguntas` o `auxilio_respuestas`) |
 | Reseñas de la app (`/opiniones`): 1 por usuario, editable, moderación | `src/app/opiniones/` + `supabase/migrations/0014_resenas_app.sql` (para ocultar una: `hidden = true` en `app_reviews`) |

@@ -42,17 +42,17 @@ async function Gate() {
   );
 }
 
-/** Podio de la semana pasada de la Trivia Rutera: para entregar el premio al #1. */
+/** Podio histórico de la Trivia Rutera (el ranking ya no se reinicia). */
 async function TriviaWinners() {
-  const [last, now] = await Promise.all([getTriviaRanking(1, 3), getTriviaRanking(0, 1)]);
+  const top = await getTriviaRanking(3);
   return (
     <Card className="text-sm">
-      <p className="font-bold">🏆 Trivia Rutera · ganadores de la semana pasada</p>
-      {last.length === 0 ? (
-        <p className="mt-1 text-muted">Nadie jugó la semana pasada.</p>
+      <p className="font-bold">🏆 Trivia Rutera · podio histórico</p>
+      {top.length === 0 ? (
+        <p className="mt-1 text-muted">Todavía nadie jugó.</p>
       ) : (
         <ol className="mt-2 space-y-1">
-          {last.map((r) => (
+          {top.map((r) => (
             <li key={r.pos} className="flex justify-between">
               <span>#{r.pos} {r.display_name}</span>
               <span className="font-bold text-mango">{r.best_score} pts</span>
@@ -60,10 +60,6 @@ async function TriviaWinners() {
           ))}
         </ol>
       )}
-      <p className="mt-2 text-xs text-muted">
-        El #1 retira su premio mostrando su perfil.
-        {now[0] && <> Esta semana va primero {now[0].display_name} ({now[0].best_score}).</>}
-      </p>
     </Card>
   );
 }
