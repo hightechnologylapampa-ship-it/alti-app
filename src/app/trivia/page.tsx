@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { Crown, Gift } from "lucide-react";
+import { Crown } from "lucide-react";
 import { getTriviaRanking } from "@/lib/data";
 import { getCurrentProfile } from "@/lib/auth";
 import { serverClient } from "@/lib/supabase/server";
@@ -12,7 +12,7 @@ import { TriviaGame } from "./trivia-game";
 
 export const metadata: Metadata = {
   title: "Trivia Rutera",
-  description: "Partidas de 60 segundos sobre La Pampa, rutas y tecnología. Ranking semanal con premio en Alti.",
+  description: "Partidas de 60 segundos sobre La Pampa, rutas y tecnología. Ranking histórico: tu mejor partida queda para siempre.",
 };
 
 export default function TriviaPage() {
@@ -28,7 +28,6 @@ export default function TriviaPage() {
       <Suspense fallback={<Skeleton className="mt-6 h-72" />}>
         <Podio />
       </Suspense>
-      <Prize />
     </>
   );
 }
@@ -40,7 +39,7 @@ async function Game() {
 
 /** Podio en vivo (se refresca solo) + tu puesto si estás fuera del top 5. */
 async function Podio() {
-  const [top, me] = await Promise.all([getTriviaRanking(0, 5), getMyRow()]);
+  const [top, me] = await Promise.all([getTriviaRanking(5), getMyRow()]);
   const meInTop = me && me.pos <= 5;
   return (
     <section aria-labelledby="podio-title" className="mt-6">
@@ -51,13 +50,13 @@ async function Podio() {
             <span className="absolute inline-flex size-full animate-ping rounded-full bg-mango opacity-75" />
             <span className="relative inline-flex size-2.5 rounded-full bg-mango" />
           </span>
-          Ranking de la semana
+          Ranking histórico
         </h2>
-        <span className="text-xs text-muted">Se reinicia el lunes 00:00</span>
+        <span className="text-xs text-muted">Tu mejor partida de siempre</span>
       </div>
 
       {top.length === 0 ? (
-        <Card className="text-center text-sm text-muted">Todavía nadie jugó esta semana. ¡El podio es tuyo!</Card>
+        <Card className="text-center text-sm text-muted">Todavía nadie jugó. ¡El podio es tuyo!</Card>
       ) : (
         <>
           <Podium rows={top.slice(0, 3)} myPos={me?.pos} />
@@ -82,7 +81,7 @@ async function getMyRow(): Promise<TriviaRankRow | null> {
   const supabase = await serverClient();
   const { data: { user } } = await supabase.auth.getUser();
   if (!user) return null;
-  const { data } = await supabase.rpc("trivia_ranking", { p_week_offset: 0, p_limit: 1 });
+  const { data } = await supabase.rpc("trivia_ranking", { p_week_offset: null, p_limit: 1 });
   return ((data as TriviaRankRow[]) ?? []).find((r) => r.is_me) ?? null;
 }
 
@@ -130,22 +129,5 @@ function Row({ r, me }: { r: TriviaRankRow; me?: boolean }) {
       <span className="text-[11px] text-muted">{r.games} {r.games === 1 ? "partida" : "partidas"}</span>
       <span className="w-14 text-right font-bold text-mango tabular-nums">{r.best_score}</span>
     </li>
-  );
-}
-
-function Prize() {
-  return (
-    <Card className="mt-4 flex gap-3 text-sm">
-      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-mango/15 text-mango">
-        <Gift className="size-5" />
-      </span>
-      <div>
-        <p className="font-bold">Premio para el #1 de la semana</p>
-        <p className="mt-0.5 text-muted">
-          Quien quede primero el domingo a la noche se lleva un café, un sticker coleccionable de Alti o un acceso VIP a
-          sorteos. Retiralo en el local mostrando tu perfil. Cuenta tu mejor partida de la semana.
-        </p>
-      </div>
-    </Card>
   );
 }

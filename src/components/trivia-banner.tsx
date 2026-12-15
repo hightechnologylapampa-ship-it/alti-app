@@ -14,7 +14,7 @@ export function TriviaBanner({ className = "" }: { className?: string }) {
       </span>
       <span className="min-w-0 flex-1">
         <span className="block font-bold">Trivia Rutera · 60 segundos</span>
-        <span className="block text-xs text-muted">Jugá mientras cargás. El #1 de la semana gana premio en Alti.</span>
+        <span className="block text-xs text-muted">Jugá mientras cargás y dejá tu marca en el ranking histórico.</span>
       </span>
       <span className="font-bold text-mango">Jugar →</span>
     </Link>
