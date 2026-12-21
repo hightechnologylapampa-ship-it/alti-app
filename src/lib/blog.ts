@@ -19,8 +19,13 @@ export type Post = {
   keyword: string;
   keywords?: string[];
   category?: string;
-  /** Foto destacada opcional en public/blog/ (ej. "/blog/foto.webp"). Sin foto se usa la portada generada. */
+  /**
+   * Foto destacada opcional en public/blog/, en PNG o JPG (ej. "/blog/foto.png"): es la que se ve al compartir.
+   * Sin foto se usa la portada generada con el título.
+   */
   image?: string;
+  /** Versión liviana (WebP) de la misma foto para mostrar en la página. Si falta se usa `image`. */
+  imageWebp?: string;
   imageAlt?: string;
   /** Contenido en Markdown (con tablas). Los títulos de sección van con ##. */
   body: string;
@@ -32,6 +37,9 @@ const ALL: Post[] = [bateria];
 export function getPosts(): Post[] {
   return [...ALL].sort((a, b) => b.publishedAt.localeCompare(a.publishedAt));
 }
+
+/** Imagen para compartir y para Google: la foto del artículo o la portada generada. */
+export const shareImage = (post: Post) => post.image ?? `/blog/${post.slug}/portada`;
 
 export function getPost(slug: string): Post | undefined {
   return ALL.find((p) => p.slug === slug);

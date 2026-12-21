@@ -10,7 +10,9 @@ const post: Post = {
   keyword: "cargar el celular toda la noche",
   keywords: ["cuidar la batería del celular", "carga optimizada", "celular caliente en el auto", "salud de la batería"],
   category: "Baterías",
-  imageAlt: "Celular cargando en una mesa de luz, con luz cálida de noche",
+  image: "/blog/cargar-celular-toda-la-noche-bateria.png",
+  imageWebp: "/blog/cargar-celular-toda-la-noche-bateria.webp",
+  imageAlt: "Celular cargando de noche al 100% con carga optimizada, junto al título ¿Cargar el celular toda la noche lo arruina?",
   body: `
 Dejar el celular cargando toda la noche no lo arruina. Lo que de verdad le acorta la vida a la batería es el calor, pasar muchas horas clavada en 100% y dejarla llegar a cero seguido.
 

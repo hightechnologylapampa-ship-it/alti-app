@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BatteryCharging, CalendarDays, ChevronRight, Clock, Globe, MapPin, MessageCircle } from "lucide-react";
 import { SITE_URL, STORE, links } from "@/lib/config";
-import { formatDate, getPost, getPosts, readingMinutes, renderBody } from "@/lib/blog";
+import { formatDate, getPost, getPosts, readingMinutes, renderBody, shareImage } from "@/lib/blog";
 
 export function generateStaticParams() {
   return getPosts().map((p) => ({ slug: p.slug }));
@@ -28,9 +28,9 @@ export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): P
       modifiedTime: post.updatedAt ?? post.publishedAt,
       locale: "es_AR",
       siteName: STORE.name,
-      ...(post.image && { images: [{ url: post.image, alt: post.imageAlt }] }),
+      images: [{ url: shareImage(post), alt: post.imageAlt ?? post.title }],
     },
-    twitter: { card: "summary_large_image" },
+    twitter: { card: "summary_large_image", images: [shareImage(post)] },
   };
 }
 
@@ -53,7 +53,7 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
   if (!post) notFound();
 
   const url = `${SITE_URL}/blog/${post.slug}`;
-  const image = post.image ? `${SITE_URL}${post.image}` : `${url}/opengraph-image`;
+  const image = `${SITE_URL}${shareImage(post)}`;
   const minutes = readingMinutes(post);
   const jsonLd = [
     {
@@ -129,8 +129,10 @@ export default async function BlogPostPage({ params }: PageProps<"/blog/[slug]">
       {post.image ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
-          src={post.image}
+          src={post.imageWebp ?? post.image}
           alt={post.imageAlt ?? ""}
+          width={1200}
+          height={675}
           fetchPriority="high"
           className="mt-5 aspect-[16/9] w-full rounded-2xl border border-line object-cover"
         />
