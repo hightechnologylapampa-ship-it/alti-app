@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
+  BookOpen,
   Coffee,
   Gift,
   Goal,
@@ -43,6 +44,7 @@ const more: { href: string; label: string; desc: string; icon: LucideIcon }[] = 
   { href: "/playlist", label: "Playlist 152", desc: "Música para el viaje", icon: Music },
   { href: "/novedades", label: "Beneficios", desc: "Novedades y descuentos", icon: Gift },
   { href: "/aliados", label: "Aliados y tips", desc: "Comer, baños, mate", icon: Store },
+  { href: "/blog", label: "Blog", desc: "Consejos de tecnología", icon: BookOpen },
 ];
 
 const isActive = (pathname: string, href: string) =>
